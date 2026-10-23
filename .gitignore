@@ -1,2 +1,5 @@
 .DS_Store
 ~$*.pptx
+~$*.docx
+.chronos-lab-revision/
+.chronos-presentation-build/
