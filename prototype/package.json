@@ -1,0 +1,14 @@
+{
+  "name": "chronos-lab2-prototype",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build && node scripts/standalone.mjs",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {"vue": "^3.5.0"},
+  "devDependencies": {"vite": "^7.1.0", "@vitejs/plugin-vue": "^6.0.0"}
+}

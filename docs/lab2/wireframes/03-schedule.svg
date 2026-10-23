@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="780" viewBox="0 0 1080 780">
+<rect width="1080" height="780" fill="white"/>
+<rect x="1" y="1" width="1078" height="778" rx="4" fill="white" stroke="#777777"/>
+<rect x="1" y="1" width="1078" height="65" rx="4" fill="#eeeeee" stroke="#777777"/>
+<text x="22" y="42" font-family="Arial, sans-serif" font-size="25" fill="#222222" font-weight="bold">CHRONOS</text>
+<text x="720" y="41" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="normal">Сотрудник · Выход</text>
+<rect x="1" y="66" width="210" height="713" rx="4" fill="#f7f7f7" stroke="#777777"/>
+<text x="20" y="115" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="normal">План недели</text>
+<rect x="10" y="142" width="190" height="43" rx="4" fill="#dddddd" stroke="#777777"/>
+<text x="20" y="170" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="bold">Мой график</text>
+<text x="20" y="225" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="normal">Задачи</text>
+<text x="20" y="280" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="normal">Учёт времени</text>
+<text x="236" y="112" font-family="Arial, sans-serif" font-size="27" fill="#222222" font-weight="bold">Мой график</text>
+<text x="236" y="156" font-family="Arial, sans-serif" font-size="22" fill="#222222" font-weight="normal">Недельный шаблон · повторяется каждую неделю</text>
+<rect x="236" y="177" width="140" height="49" rx="4" fill="#eeeeee" stroke="#777777"/>
+<text x="246" y="209" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="bold">День</text>
+<rect x="376" y="177" width="500" height="49" rx="4" fill="#eeeeee" stroke="#777777"/>
+<text x="386" y="209" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="bold">Рабочие интервалы</text>
+<rect x="876" y="177" width="160" height="49" rx="4" fill="#eeeeee" stroke="#777777"/>
+<text x="886" y="209" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="bold">Часы</text>
+<rect x="236" y="226" width="140" height="49" rx="4" fill="#ffffff" stroke="#777777"/>
+<text x="246" y="258" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">Пн, Вт</text>
+<rect x="376" y="226" width="500" height="49" rx="4" fill="#ffffff" stroke="#777777"/>
+<text x="386" y="258" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">09:00–11:00; 13:00–15:00</text>
+<rect x="876" y="226" width="160" height="49" rx="4" fill="#ffffff" stroke="#777777"/>
+<text x="886" y="258" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">4 ч / день</text>
+<rect x="236" y="275" width="140" height="49" rx="4" fill="#ffffff" stroke="#777777"/>
+<text x="246" y="307" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">Ср</text>
+<rect x="376" y="275" width="500" height="49" rx="4" fill="#ffffff" stroke="#777777"/>
+<text x="386" y="307" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">Нет рабочих интервалов</text>
+<rect x="876" y="275" width="160" height="49" rx="4" fill="#ffffff" stroke="#777777"/>
+<text x="886" y="307" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">0 ч</text>
+<rect x="236" y="324" width="140" height="49" rx="4" fill="#ffffff" stroke="#777777"/>
+<text x="246" y="356" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">Чт, Пт</text>
+<rect x="376" y="324" width="500" height="49" rx="4" fill="#ffffff" stroke="#777777"/>
+<text x="386" y="356" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">09:00–11:00; 13:00–15:00</text>
+<rect x="876" y="324" width="160" height="49" rx="4" fill="#ffffff" stroke="#777777"/>
+<text x="886" y="356" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">4 ч / день</text>
+<rect x="236" y="373" width="140" height="49" rx="4" fill="#ffffff" stroke="#777777"/>
+<text x="246" y="405" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">Сб, Вс</text>
+<rect x="376" y="373" width="500" height="49" rx="4" fill="#ffffff" stroke="#777777"/>
+<text x="386" y="405" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">Нет рабочих интервалов</text>
+<rect x="876" y="373" width="160" height="49" rx="4" fill="#ffffff" stroke="#777777"/>
+<text x="886" y="405" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">0 ч</text>
+<rect x="236" y="441" width="315" height="43" rx="4" fill="#ffffff" stroke="#777777"/>
+<text x="248" y="470" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="normal">Добавить интервал</text>
+<rect x="572" y="441" width="464" height="43" rx="4" fill="#dddddd" stroke="#777777"/>
+<text x="584" y="470" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="bold">Сохранить недельный график</text>
+<text x="236" y="532" font-family="Arial, sans-serif" font-size="25" fill="#222222" font-weight="bold">Изменения только на дату</text>
+<text x="236" y="570" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">Дата</text>
+<rect x="236" y="580" width="230" height="43" rx="4" fill="#fafafa" stroke="#777777"/>
+<text x="246" y="610" font-family="Arial, sans-serif" font-size="22" fill="#222222" font-weight="normal">21.10.2026</text>
+<text x="483" y="570" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">Тип изменения</text>
+<rect x="483" y="580" width="245" height="43" rx="4" fill="#fafafa" stroke="#777777"/>
+<text x="493" y="610" font-family="Arial, sans-serif" font-size="22" fill="#222222" font-weight="normal">Разовые часы</text>
+<text x="745" y="570" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">Интервал</text>
+<rect x="745" y="580" width="291" height="43" rx="4" fill="#fafafa" stroke="#777777"/>
+<text x="755" y="610" font-family="Arial, sans-serif" font-size="22" fill="#222222" font-weight="normal">09:00–12:00</text>
+<rect x="236" y="647" width="360" height="43" rx="4" fill="#dddddd" stroke="#777777"/>
+<text x="248" y="676" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="bold">Предпросмотр: 16 → 19 ч</text>
+<rect x="620" y="647" width="416" height="43" rx="4" fill="#ffffff" stroke="#777777"/>
+<text x="632" y="676" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="normal">Отменить изменение</text>
+<text x="236" y="737" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">Отсутствие: весь день или интервал; изменить / удалить.</text>
+</svg>

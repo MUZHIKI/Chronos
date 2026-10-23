@@ -3,3 +3,6 @@
 ~$*.docx
 .chronos-lab-revision/
 .chronos-presentation-build/
+prototype/node_modules/
+prototype/dist/
+__pycache__/

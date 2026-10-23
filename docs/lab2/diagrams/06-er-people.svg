@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1160" viewBox="0 0 1080 1160"><defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0 L10 4 L0 8 Z" fill="#42576a"/></marker></defs><rect width="100%" height="100%" fill="white"/>
+<text x="25" y="36" font-family="Arial,sans-serif" font-size="24" font-weight="bold" fill="#172b40">ER модель участники и доступность</text>
+<rect x="25" y="75" width="490" height="180" rx="10" fill="#f2f7f7" stroke="#42576a" stroke-width="2"/>
+<text x="41" y="106" font-family="Arial,sans-serif" font-size="21" font-weight="bold" fill="#172b40">users</text>
+<text x="41" y="139" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">PK id uuid</text>
+<text x="41" y="166" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">email text UNIQUE</text>
+<text x="41" y="193" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">password_hash text</text>
+<text x="41" y="220" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">name text</text>
+<rect x="25" y="405" width="490" height="180" rx="10" fill="#f2f7f7" stroke="#42576a" stroke-width="2"/>
+<text x="41" y="436" font-family="Arial,sans-serif" font-size="21" font-weight="bold" fill="#172b40">teams</text>
+<text x="41" y="469" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">PK id uuid</text>
+<text x="41" y="496" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">name text</text>
+<text x="41" y="523" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">timezone text</text>
+<text x="41" y="550" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">plan_revision bigint</text>
+<rect x="25" y="735" width="490" height="208" rx="10" fill="#f2f7f7" stroke="#42576a" stroke-width="2"/>
+<text x="41" y="766" font-family="Arial,sans-serif" font-size="21" font-weight="bold" fill="#172b40">memberships</text>
+<text x="41" y="799" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">PK id uuid</text>
+<text x="41" y="826" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">FK team_id → teams</text>
+<text x="41" y="853" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">FK user_id → users</text>
+<text x="41" y="880" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">roles text[]</text>
+<text x="41" y="907" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">active boolean</text>
+<rect x="590" y="75" width="490" height="208" rx="10" fill="#f2f7f7" stroke="#42576a" stroke-width="2"/>
+<text x="606" y="106" font-family="Arial,sans-serif" font-size="21" font-weight="bold" fill="#172b40">weekly_intervals</text>
+<text x="606" y="139" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">PK id uuid</text>
+<text x="606" y="166" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">FK member_id → memberships</text>
+<text x="606" y="193" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">weekday smallint</text>
+<text x="606" y="220" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">start_minute smallint</text>
+<text x="606" y="247" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">end_minute smallint</text>
+<rect x="590" y="405" width="490" height="208" rx="10" fill="#f2f7f7" stroke="#42576a" stroke-width="2"/>
+<text x="606" y="436" font-family="Arial,sans-serif" font-size="21" font-weight="bold" fill="#172b40">date_changes</text>
+<text x="606" y="469" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">PK id uuid</text>
+<text x="606" y="496" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">FK member_id → memberships</text>
+<text x="606" y="523" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">date date; kind text</text>
+<text x="606" y="550" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">full_day boolean</text>
+<text x="606" y="577" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">start_minute / end_minute</text>
+<rect x="590" y="735" width="490" height="208" rx="10" fill="#f2f7f7" stroke="#42576a" stroke-width="2"/>
+<text x="606" y="766" font-family="Arial,sans-serif" font-size="21" font-weight="bold" fill="#172b40">invitations</text>
+<text x="606" y="799" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">PK id uuid</text>
+<text x="606" y="826" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">FK team_id → teams</text>
+<text x="606" y="853" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">email text; roles text[]</text>
+<text x="606" y="880" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">token_hash text UNIQUE</text>
+<text x="606" y="907" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">expires_at, accepted_at timestamptz</text>
+<polyline points="515,921 535,921 535,261 590,261" fill="none" stroke="#42576a" stroke-width="2"/>
+<text x="405" y="913" font-family="Arial,sans-serif" font-size="18" font-weight="bold" fill="#172b40">1</text>
+<text x="1025" y="279" font-family="Arial,sans-serif" font-size="18" font-weight="bold" fill="#172b40">0..*</text>
+<polyline points="515,921 540,921 540,591 590,591" fill="none" stroke="#42576a" stroke-width="2"/>
+<text x="405" y="913" font-family="Arial,sans-serif" font-size="18" font-weight="bold" fill="#172b40">1</text>
+<text x="1025" y="609" font-family="Arial,sans-serif" font-size="18" font-weight="bold" fill="#172b40">0..*</text>
+<polyline points="515,563 545,563 545,921 590,921" fill="none" stroke="#42576a" stroke-width="2"/>
+<text x="405" y="555" font-family="Arial,sans-serif" font-size="18" font-weight="bold" fill="#172b40">1</text>
+<text x="1025" y="939" font-family="Arial,sans-serif" font-size="18" font-weight="bold" fill="#172b40">0..*</text>
+<text x="25" y="1115" font-family="Arial,sans-serif" font-size="18" font-weight="normal" fill="#172b40">memberships → users и teams: много к одному; UNIQUE(team_id, user_id).</text>
+</svg>

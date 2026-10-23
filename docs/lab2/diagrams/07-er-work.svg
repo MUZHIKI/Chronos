@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1160" viewBox="0 0 1080 1160"><defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0 L10 4 L0 8 Z" fill="#42576a"/></marker></defs><rect width="100%" height="100%" fill="white"/>
+<text x="25" y="36" font-family="Arial,sans-serif" font-size="24" font-weight="bold" fill="#172b40">ER модель задачи и учёт времени</text>
+<rect x="25" y="75" width="490" height="264" rx="10" fill="#f2f7f7" stroke="#42576a" stroke-width="2"/>
+<text x="41" y="106" font-family="Arial,sans-serif" font-size="21" font-weight="bold" fill="#172b40">tasks</text>
+<text x="41" y="139" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">PK id uuid</text>
+<text x="41" y="166" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">FK team_id → teams</text>
+<text x="41" y="193" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">FK assignee_id → memberships</text>
+<text x="41" y="220" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">title, description text</text>
+<text x="41" y="247" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">estimate_minutes integer</text>
+<text x="41" y="274" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">due_date date</text>
+<text x="41" y="301" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">priority, status text</text>
+<rect x="25" y="405" width="490" height="236" rx="10" fill="#f2f7f7" stroke="#42576a" stroke-width="2"/>
+<text x="41" y="436" font-family="Arial,sans-serif" font-size="21" font-weight="bold" fill="#172b40">time_entries</text>
+<text x="41" y="469" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">PK id uuid</text>
+<text x="41" y="496" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">FK task_id → tasks</text>
+<text x="41" y="523" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">FK author_id → memberships</text>
+<text x="41" y="550" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">FK timer_id → timers NULL UNIQUE</text>
+<text x="41" y="577" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">start_at, end_at timestamptz</text>
+<text x="41" y="604" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">source text</text>
+<rect x="25" y="735" width="490" height="264" rx="10" fill="#f2f7f7" stroke="#42576a" stroke-width="2"/>
+<text x="41" y="766" font-family="Arial,sans-serif" font-size="21" font-weight="bold" fill="#172b40">ai_proposals</text>
+<text x="41" y="799" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">PK id uuid</text>
+<text x="41" y="826" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">FK requester_id → memberships</text>
+<text x="41" y="853" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">FK task_id → tasks</text>
+<text x="41" y="880" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">kind, status text</text>
+<text x="41" y="907" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">payload jsonb; explanation text</text>
+<text x="41" y="934" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">base_revision bigint</text>
+<text x="41" y="961" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">expires_at timestamptz</text>
+<rect x="590" y="75" width="490" height="152" rx="10" fill="#f2f7f7" stroke="#42576a" stroke-width="2"/>
+<text x="606" y="106" font-family="Arial,sans-serif" font-size="21" font-weight="bold" fill="#172b40">task_days</text>
+<text x="606" y="139" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">PK FK task_id → tasks</text>
+<text x="606" y="166" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">PK date date</text>
+<text x="606" y="193" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">planned_minutes integer</text>
+<rect x="590" y="405" width="490" height="208" rx="10" fill="#f2f7f7" stroke="#42576a" stroke-width="2"/>
+<text x="606" y="436" font-family="Arial,sans-serif" font-size="21" font-weight="bold" fill="#172b40">timers</text>
+<text x="606" y="469" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">PK id uuid</text>
+<text x="606" y="496" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">FK member_id → memberships</text>
+<text x="606" y="523" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">FK task_id → tasks</text>
+<text x="606" y="550" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">started_at timestamptz</text>
+<text x="606" y="577" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">stopped_at timestamptz NULL</text>
+<rect x="590" y="735" width="490" height="208" rx="10" fill="#f2f7f7" stroke="#42576a" stroke-width="2"/>
+<text x="606" y="766" font-family="Arial,sans-serif" font-size="21" font-weight="bold" fill="#172b40">notifications</text>
+<text x="606" y="799" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">PK id uuid</text>
+<text x="606" y="826" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">FK recipient_id → memberships</text>
+<text x="606" y="853" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">dedup_key text UNIQUE</text>
+<text x="606" y="880" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">type text; payload jsonb</text>
+<text x="606" y="907" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">created_at, read_at timestamptz</text>
+<polyline points="515,317 535,317 535,205 590,205" fill="none" stroke="#42576a" stroke-width="2"/>
+<text x="405" y="309" font-family="Arial,sans-serif" font-size="18" font-weight="bold" fill="#172b40">1</text>
+<text x="1025" y="223" font-family="Arial,sans-serif" font-size="18" font-weight="bold" fill="#172b40">0..*</text>
+<polyline points="515,317 540,317 540,591 590,591" fill="none" stroke="#42576a" stroke-width="2"/>
+<text x="405" y="309" font-family="Arial,sans-serif" font-size="18" font-weight="bold" fill="#172b40">1</text>
+<text x="1025" y="609" font-family="Arial,sans-serif" font-size="18" font-weight="bold" fill="#172b40">0..*</text>
+<text x="25" y="1115" font-family="Arial,sans-serif" font-size="18" font-weight="normal" fill="#172b40">Остальные FK направлены к сущностям первого листа; полная кратность приведена в документе.</text>
+</svg>

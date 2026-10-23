@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="780" viewBox="0 0 1080 780">
+<rect width="1080" height="780" fill="white"/>
+<rect x="1" y="1" width="1078" height="778" rx="4" fill="white" stroke="#777777"/>
+<rect x="1" y="1" width="1078" height="65" rx="4" fill="#eeeeee" stroke="#777777"/>
+<text x="22" y="42" font-family="Arial, sans-serif" font-size="25" fill="#222222" font-weight="bold">CHRONOS</text>
+<text x="720" y="41" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="normal">Доступ по email</text>
+<text x="236" y="112" font-family="Arial, sans-serif" font-size="27" fill="#222222" font-weight="bold">Вход в рабочую область</text>
+<rect x="230" y="165" width="620" height="440" rx="4" fill="#fafafa" stroke="#777777"/>
+<text x="265" y="213" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">Email</text>
+<rect x="265" y="223" width="545" height="43" rx="4" fill="#fafafa" stroke="#777777"/>
+<text x="275" y="253" font-family="Arial, sans-serif" font-size="22" fill="#222222" font-weight="normal">name@example.test</text>
+<text x="265" y="315" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">Пароль</text>
+<rect x="265" y="325" width="545" height="43" rx="4" fill="#fafafa" stroke="#777777"/>
+<text x="275" y="355" font-family="Arial, sans-serif" font-size="22" fill="#222222" font-weight="normal">••••••••••</text>
+<rect x="265" y="406" width="545" height="43" rx="4" fill="#dddddd" stroke="#777777"/>
+<text x="277" y="435" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="bold">Войти</text>
+<text x="265" y="501" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">Ошибка: неверный email или пароль.</text>
+<text x="265" y="532" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">После 5 ошибок вход заблокирован на 15 минут.</text>
+<text x="236" y="680" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="normal">После входа открывается раздел по роли.</text>
+<text x="236" y="711" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="normal">Администратор видит участников, без рабочих данных.</text>
+</svg>

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="780" viewBox="0 0 1080 780">
+<rect width="1080" height="780" fill="white"/>
+<rect x="1" y="1" width="1078" height="778" rx="4" fill="white" stroke="#777777"/>
+<rect x="1" y="1" width="1078" height="65" rx="4" fill="#eeeeee" stroke="#777777"/>
+<text x="22" y="42" font-family="Arial, sans-serif" font-size="25" fill="#222222" font-weight="bold">CHRONOS</text>
+<text x="720" y="41" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="normal">Сотрудник · Выход</text>
+<rect x="1" y="66" width="210" height="713" rx="4" fill="#f7f7f7" stroke="#777777"/>
+<text x="20" y="115" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="normal">План недели</text>
+<text x="20" y="170" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="normal">Мой график</text>
+<text x="20" y="225" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="normal">Задачи</text>
+<rect x="10" y="252" width="190" height="43" rx="4" fill="#dddddd" stroke="#777777"/>
+<text x="20" y="280" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="bold">Учёт времени</text>
+<text x="236" y="112" font-family="Arial, sans-serif" font-size="27" fill="#222222" font-weight="bold">Учёт времени</text>
+<text x="236" y="156" font-family="Arial, sans-serif" font-size="23" fill="#222222" font-weight="normal">CHR-12 · Настроить интеграцию API</text>
+<rect x="236" y="183" width="800" height="114" rx="4" fill="#f5f5f5" stroke="#777777"/>
+<text x="258" y="229" font-family="Arial, sans-serif" font-size="28" fill="#222222" font-weight="bold">Активный таймер · 00:42:15</text>
+<rect x="688" y="215" width="325" height="43" rx="4" fill="#dddddd" stroke="#777777"/>
+<text x="700" y="244" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="bold">Остановить и записать</text>
+<text x="236" y="344" font-family="Arial, sans-serif" font-size="23" fill="#222222" font-weight="normal">Оценка 5 ч · факт 3 ч · отклонение −2 ч (−40%)</text>
+<rect x="236" y="373" width="150" height="49" rx="4" fill="#eeeeee" stroke="#777777"/>
+<text x="246" y="405" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="bold">Дата</text>
+<rect x="386" y="373" width="280" height="49" rx="4" fill="#eeeeee" stroke="#777777"/>
+<text x="396" y="405" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="bold">Начало / конец</text>
+<rect x="666" y="373" width="100" height="49" rx="4" fill="#eeeeee" stroke="#777777"/>
+<text x="676" y="405" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="bold">Часы</text>
+<rect x="766" y="373" width="270" height="49" rx="4" fill="#eeeeee" stroke="#777777"/>
+<text x="776" y="405" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="bold">Действия</text>
+<rect x="236" y="422" width="150" height="49" rx="4" fill="#ffffff" stroke="#777777"/>
+<text x="246" y="454" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">22.10</text>
+<rect x="386" y="422" width="280" height="49" rx="4" fill="#ffffff" stroke="#777777"/>
+<text x="396" y="454" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">09:00–11:00</text>
+<rect x="666" y="422" width="100" height="49" rx="4" fill="#ffffff" stroke="#777777"/>
+<text x="676" y="454" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">2,00</text>
+<rect x="766" y="422" width="270" height="49" rx="4" fill="#ffffff" stroke="#777777"/>
+<text x="776" y="454" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">Изменить / удалить</text>
+<rect x="236" y="471" width="150" height="49" rx="4" fill="#ffffff" stroke="#777777"/>
+<text x="246" y="503" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">23.10</text>
+<rect x="386" y="471" width="280" height="49" rx="4" fill="#ffffff" stroke="#777777"/>
+<text x="396" y="503" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">09:00–10:00</text>
+<rect x="666" y="471" width="100" height="49" rx="4" fill="#ffffff" stroke="#777777"/>
+<text x="676" y="503" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">1,00</text>
+<rect x="766" y="471" width="270" height="49" rx="4" fill="#ffffff" stroke="#777777"/>
+<text x="776" y="503" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">Изменить / удалить</text>
+<text x="236" y="570" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">Дата</text>
+<rect x="236" y="580" width="240" height="43" rx="4" fill="#fafafa" stroke="#777777"/>
+<text x="246" y="610" font-family="Arial, sans-serif" font-size="22" fill="#222222" font-weight="normal">23.10.2026</text>
+<text x="494" y="570" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">Начало</text>
+<rect x="494" y="580" width="250" height="43" rx="4" fill="#fafafa" stroke="#777777"/>
+<text x="504" y="610" font-family="Arial, sans-serif" font-size="22" fill="#222222" font-weight="normal">13:00</text>
+<text x="763" y="570" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">Конец</text>
+<rect x="763" y="580" width="273" height="43" rx="4" fill="#fafafa" stroke="#777777"/>
+<text x="773" y="610" font-family="Arial, sans-serif" font-size="22" fill="#222222" font-weight="normal">14:00</text>
+<rect x="236" y="650" width="475" height="43" rx="4" fill="#dddddd" stroke="#777777"/>
+<text x="248" y="679" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="bold">Добавить ручную запись</text>
+<rect x="735" y="650" width="301" height="43" rx="4" fill="#ffffff" stroke="#777777"/>
+<text x="747" y="679" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="normal">Отменить</text>
+<text x="236" y="743" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">Факт меняется после сохранения; план остаётся прежним.</text>
+</svg>

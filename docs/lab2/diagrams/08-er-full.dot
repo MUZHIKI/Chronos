@@ -1,0 +1,33 @@
+digraph Chronos {
+graph [rankdir=LR, bgcolor="white", nodesep=.55, ranksep=1.4, splines=polyline];
+node [shape=record,fontname="Arial",fontsize=18,style=filled,fillcolor="#f2f7f7",color="#42576a",margin=".16,.12"];
+edge [fontname="Arial",fontsize=13,color="#42576a",arrowhead=none];
+teams [label="{teams|PK id uuid\lname text\ltimezone text\lplan_revision bigint\l}"];
+users [label="{users|PK id uuid\lemail text UNIQUE\lpassword_hash text\lname text\l}"];
+memberships [label="{memberships|PK id uuid\lFK team_id to teams\lFK user_id to users\lroles text array\lactive boolean\l}"];
+weekly_intervals [label="{weekly_intervals|PK id uuid\lFK member_id to memberships\lweekday smallint\lstart_minute smallint\lend_minute smallint\l}"];
+date_changes [label="{date_changes|PK id uuid\lFK member_id to memberships\ldate date; kind text\lfull_day boolean\lstart_minute / end_minute\l}"];
+tasks [label="{tasks|PK id uuid\lFK team_id to teams\lFK assignee_id to memberships\ltitle, description text\lestimate_minutes integer\ldue_date date\lpriority, status text\l}"];
+task_days [label="{task_days|PK FK task_id to tasks\lPK date date\lplanned_minutes integer\l}"];
+time_entries [label="{time_entries|PK id uuid\lFK task_id to tasks\lFK author_id to memberships\lFK timer_id to timers NULL UNIQUE\lstart_at, end_at timestamptz\lsource text\l}"];
+timers [label="{timers|PK id uuid\lFK member_id to memberships\lFK task_id to tasks\lstarted_at timestamptz\lstopped_at timestamptz NULL\l}"];
+ai_proposals [label="{ai_proposals|PK id uuid\lFK requester_id to memberships\lFK task_id to tasks\lkind, status text\lpayload jsonb; explanation text\lbase_revision bigint\lexpires_at timestamptz\l}"];
+invitations [label="{invitations|PK id uuid\lFK team_id to teams\lemail text; roles text array\ltoken_hash text UNIQUE\lexpires_at, accepted_at timestamptz\l}"];
+notifications [label="{notifications|PK id uuid\lFK recipient_id to memberships\ldedup_key text UNIQUE\ltype text; payload jsonb\lcreated_at, read_at timestamptz\l}"];
+teams -> memberships [label="team_id",taillabel="1",headlabel="0..*",labeldistance=2];
+users -> memberships [label="user_id",taillabel="1",headlabel="0..*",labeldistance=2];
+memberships -> weekly_intervals [label="member_id",taillabel="1",headlabel="0..*",labeldistance=2];
+memberships -> date_changes [label="member_id",taillabel="1",headlabel="0..*",labeldistance=2];
+teams -> tasks [label="team_id",taillabel="1",headlabel="0..*",labeldistance=2];
+memberships -> tasks [label="assignee_id",taillabel="1",headlabel="0..*",labeldistance=2];
+tasks -> task_days [label="task_id",taillabel="1",headlabel="0..*",labeldistance=2];
+tasks -> time_entries [label="task_id",taillabel="1",headlabel="0..*",labeldistance=2];
+memberships -> time_entries [label="author_id",taillabel="1",headlabel="0..*",labeldistance=2];
+timers -> time_entries [label="timer_id · 0..1 : 0..1",taillabel="0..1",headlabel="0..1",labeldistance=2];
+memberships -> timers [label="member_id",taillabel="1",headlabel="0..*",labeldistance=2];
+tasks -> timers [label="task_id",taillabel="1",headlabel="0..*",labeldistance=2];
+tasks -> ai_proposals [label="task_id",taillabel="1",headlabel="0..*",labeldistance=2];
+memberships -> ai_proposals [label="requester_id",taillabel="1",headlabel="0..*",labeldistance=2];
+teams -> invitations [label="team_id",taillabel="1",headlabel="0..*",labeldistance=2];
+memberships -> notifications [label="recipient_id",taillabel="1",headlabel="0..*",labeldistance=2];
+}

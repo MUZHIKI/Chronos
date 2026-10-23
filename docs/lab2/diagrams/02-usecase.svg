@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1120" viewBox="0 0 1080 1120"><defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0 L10 4 L0 8 Z" fill="#42576a"/></marker></defs><rect width="100%" height="100%" fill="white"/>
+<text x="25" y="36" font-family="Arial,sans-serif" font-size="24" font-weight="bold" fill="#172b40">UML варианты использования Chronos</text>
+<rect x="200" y="65" width="680" height="1000" rx="5" fill="none" stroke="#42576a" stroke-width="2"/>
+<text x="475" y="95" font-family="Arial,sans-serif" font-size="23" font-weight="bold" fill="#172b40">Chronos</text>
+<circle cx="95" cy="260" r="16" fill="white" stroke="#42576a" stroke-width="2"/><path d="M95 276 V325 M66 298 H124 M95 325 L68 360 M95 325 L122 360" fill="none" stroke="#42576a" stroke-width="2"/>
+<text x="20" y="393" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">Сотрудник</text>
+<circle cx="95" cy="730" r="16" fill="white" stroke="#42576a" stroke-width="2"/><path d="M95 746 V795 M66 768 H124 M95 795 L68 830 M95 795 L122 830" fill="none" stroke="#42576a" stroke-width="2"/>
+<text x="20" y="863" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">Руководитель</text>
+<circle cx="985" cy="180" r="16" fill="white" stroke="#42576a" stroke-width="2"/><path d="M985 196 V245 M956 218 H1014 M985 245 L958 280 M985 245 L1012 280" fill="none" stroke="#42576a" stroke-width="2"/>
+<text x="910" y="313" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">Администратор</text>
+<ellipse cx="540" cy="145" rx="300" ry="35" fill="#f2f7f7" stroke="#42576a" stroke-width="2"/>
+<text x="270" y="152" font-family="Arial,sans-serif" font-size="20" font-weight="normal" fill="#172b40">Войти по email и паролю</text>
+<ellipse cx="540" cy="245" rx="300" ry="35" fill="#f2f7f7" stroke="#42576a" stroke-width="2"/>
+<text x="270" y="252" font-family="Arial,sans-serif" font-size="20" font-weight="normal" fill="#172b40">Изменить личный график и дату</text>
+<ellipse cx="540" cy="345" rx="300" ry="35" fill="#f2f7f7" stroke="#42576a" stroke-width="2"/>
+<text x="270" y="352" font-family="Arial,sans-serif" font-size="20" font-weight="normal" fill="#172b40">Планировать свои задачи</text>
+<ellipse cx="540" cy="445" rx="300" ry="35" fill="#f2f7f7" stroke="#42576a" stroke-width="2"/>
+<text x="270" y="452" font-family="Arial,sans-serif" font-size="20" font-weight="normal" fill="#172b40">Вести таймер и записи времени</text>
+<ellipse cx="540" cy="545" rx="300" ry="35" fill="#f2f7f7" stroke="#42576a" stroke-width="2"/>
+<text x="270" y="552" font-family="Arial,sans-serif" font-size="20" font-weight="normal" fill="#172b40">Видеть свой план и факт</text>
+<ellipse cx="540" cy="645" rx="300" ry="35" fill="#f2f7f7" stroke="#42576a" stroke-width="2"/>
+<text x="270" y="652" font-family="Arial,sans-serif" font-size="20" font-weight="normal" fill="#172b40">Получить диапазон оценки ИИ</text>
+<ellipse cx="540" cy="765" rx="300" ry="35" fill="#f2f7f7" stroke="#42576a" stroke-width="2"/>
+<text x="270" y="772" font-family="Arial,sans-serif" font-size="20" font-weight="normal" fill="#172b40">Планировать команду и перегрузку</text>
+<ellipse cx="540" cy="875" rx="300" ry="35" fill="#f2f7f7" stroke="#42576a" stroke-width="2"/>
+<text x="270" y="882" font-family="Arial,sans-serif" font-size="20" font-weight="normal" fill="#172b40">Проверить и подтвердить вариант ИИ</text>
+<ellipse cx="540" cy="995" rx="300" ry="35" fill="#f2f7f7" stroke="#42576a" stroke-width="2"/>
+<text x="270" y="1002" font-family="Arial,sans-serif" font-size="20" font-weight="normal" fill="#172b40">Пригласить и назначить роли</text>
+<polyline points="125,310 175,310 175,145 240,145" fill="none" stroke="#42576a" stroke-width="2"/>
+<polyline points="125,310 175,310 175,245 240,245" fill="none" stroke="#42576a" stroke-width="2"/>
+<polyline points="125,310 175,310 175,345 240,345" fill="none" stroke="#42576a" stroke-width="2"/>
+<polyline points="125,310 175,310 175,445 240,445" fill="none" stroke="#42576a" stroke-width="2"/>
+<polyline points="125,310 175,310 175,545 240,545" fill="none" stroke="#42576a" stroke-width="2"/>
+<polyline points="125,310 175,310 175,645 240,645" fill="none" stroke="#42576a" stroke-width="2"/>
+<polyline points="125,780 180,780 180,765 240,765" fill="none" stroke="#42576a" stroke-width="2"/>
+<polyline points="125,780 180,780 180,875 240,875" fill="none" stroke="#42576a" stroke-width="2"/>
+<polyline points="965,230 910,230 910,145 840,145" fill="none" stroke="#42576a" stroke-width="2"/>
+<polyline points="965,230 930,230 930,995 840,995" fill="none" stroke="#42576a" stroke-width="2"/>
+<rect x="910" y="570" width="145" height="145" rx="10" fill="#fff8e4" stroke="#42576a" stroke-width="2"/>
+<text x="926" y="601" font-family="Arial,sans-serif" font-size="21" font-weight="bold" fill="#172b40">Внешний ИИ</text>
+<text x="926" y="634" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">«system»</text>
+<polyline points="910,660 890,660 890,645 840,645" fill="none" stroke="#42576a" stroke-width="2"/>
+<polyline points="910,660 890,660 890,875 840,875" fill="none" stroke="#42576a" stroke-width="2"/>
+<text x="235" y="1097" font-family="Arial,sans-serif" font-size="17" font-weight="normal" fill="#172b40">Руководитель также использует личные функции сотрудника; администратор — отдельно.</text>
+</svg>

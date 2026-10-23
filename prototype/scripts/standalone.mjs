@@ -1,0 +1,10 @@
+import {readFile,writeFile} from 'node:fs/promises';
+const html=await readFile('dist/index.html','utf8');
+const jsPath=html.match(/<script[^>]+src="\.\/([^\"]+)"[^>]*><\/script>/)?.[1];
+const cssPath=html.match(/<link[^>]+href="\.\/([^\"]+\.css)"[^>]*>/)?.[1];
+if(!jsPath||!cssPath)throw Error('Не найдены ресурсы собранного прототипа.');
+const js=(await readFile('dist/'+jsPath,'utf8')).replaceAll('</script','<\\/script');
+const css=await readFile('dist/'+cssPath,'utf8');
+const standalone=html.replace(/<script[^>]+src="[^\"]+"[^>]*><\/script>/,()=>`<script type="module">${js}</script>`).replace(/<link[^>]+href="[^\"]+\.css"[^>]*>/,()=>`<style>${css}</style>`);
+await writeFile('Chronos.html',standalone);
+console.log('Готов автономный файл Chronos.html');
