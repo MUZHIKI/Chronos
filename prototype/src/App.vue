@@ -1,11 +1,11 @@
 <script setup>
 import {ref,computed,onUnmounted,watch,nextTick} from 'vue';
-import {START,uid,clone,dates,shift,clock,minute,intervals,validateIntervals,available,day,period,metrics,validateChange,validateTask,replaceTask,checkProposal,applyProposal,startTimer,stopTimer,seed} from './domain.mjs';
+import {savedDemoWeek,uid,clone,dates,shift,clock,minute,intervals,validateIntervals,available,day,period,metrics,validateChange,validateTask,replaceTask,checkProposal,applyProposal,startTimer,stopTimer,seed} from './domain.mjs';
 const KEY='chronos.lab2.v1';
 let initial=seed(),loadError='';
 try{let saved=localStorage.getItem(KEY);if(saved){let p=JSON.parse(saved);if(p.schema!==1||!Array.isArray(p.tasks)||!Array.isArray(p.people))throw Error();initial=p;}}catch{loadError='Локальные данные не прочитаны. Загружен учебный пример.';}
-const state=ref(initial),role=ref('employee'),logged=ref(false),route=ref('week'),menu=ref(false),week=ref(START),personId=ref('v');
-const toast=ref(loadError),error=ref(''),networkError=ref(false),selectedDay=ref('2026-10-21');
+const state=ref(initial),role=ref('employee'),logged=ref(false),route=ref('week'),menu=ref(false),week=ref(savedDemoWeek(initial)),personId=ref('v');
+const toast=ref(loadError),error=ref(''),networkError=ref(false),selectedDay=ref(shift(week.value,2));
 const login=ref({email:'vladimir@chronos.test',password:'chronos',role:'employee'}),loginErrors=ref(0),lockedUntil=ref(0);
 const tick=ref(Date.now()),interval=setInterval(()=>tick.value=Date.now(),1000);onUnmounted(()=>clearInterval(interval));
 const isManager=computed(()=>role.value==='manager');
@@ -36,10 +36,23 @@ function signIn(){run(()=>{
   loginErrors.value++;if(loginErrors.value>=5)lockedUntil.value=Date.now()+15*60*1000;
   throw Error(loginErrors.value>=5?'Пять ошибок: вход заблокирован на 15 минут.':'Неверные демонстрационные данные.');
  }
- role.value=login.value.role;logged.value=true;go(isAdmin.value?'members':'week');loginErrors.value=0;
+ role.value=login.value.role;logged.value=true;toast.value='';go(isAdmin.value?'members':'week');loginErrors.value=0;
 });}
-function reset(){run(()=>{persist(seed(),'Учебный пример восстановлен');week.value=START;personId.value='v';loadSchedule();});}
-function moveWeek(n){week.value=shift(week.value,n*7);selectedDay.value=week.value;}
+function reset(){run(()=>{
+ persist(seed(week.value),'Учебный пример восстановлен на выбранной неделе');
+ personId.value='v';selectedDay.value=shift(week.value,2);
+ change.value={id:'',date:shift(week.value,2),kind:'extra',start:'09:00',end:'12:00',fullDay:false};
+ entry.value={id:'',date:shift(week.value,4),start:'13:00',end:'14:00'};
+ timeTask.value='CHR-12';changePreview.value=null;taskPreview.value=null;loadSchedule();
+ go(isAdmin.value?'members':'week');
+});}
+function moveWeek(n){
+ const previous=week.value;
+ week.value=shift(previous,n*7);
+ selectedDay.value=shift(week.value,2);
+ if(!change.value.id && change.value.date===shift(previous,2))change.value.date=shift(week.value,2);
+ if(!entry.value.id && entry.value.date===shift(previous,4))entry.value.date=shift(week.value,4);
+}
 
 const schedule=ref([]),schedulePreview=ref(null);
 function loadSchedule(){schedule.value=person.value.schedule.map(xs=>xs.map(([a,b])=>`${clock(a)}–${clock(b)}`).join('; '));schedulePreview.value=null;}
@@ -47,7 +60,7 @@ loadSchedule();
 function previewSchedule(){run(()=>{let next=clone(state.value);next.people.find(p=>p.id===personId.value).schedule=schedule.value.map(x=>validateIntervals(intervals(x)));schedulePreview.value=next;});}
 function saveSchedule(){run(()=>{if(!schedulePreview.value)throw Error('Сначала проверьте график.');let next=clone(schedulePreview.value);next.revision++;persist(next);schedulePreview.value=null;});}
 watch(schedule,()=>schedulePreview.value=null,{deep:true});
-const change=ref({id:'',date:'2026-10-21',kind:'extra',start:'09:00',end:'12:00',fullDay:false}),changePreview=ref(null);
+const change=ref({id:'',date:shift(week.value,2),kind:'extra',start:'09:00',end:'12:00',fullDay:false}),changePreview=ref(null);
 const ownChanges=computed(()=>state.value.changes.filter(c=>c.personId===personId.value));
 watch(change,()=>changePreview.value=null,{deep:true});
 function makeChange(){return {...change.value,id:change.value.id||uid(),personId:personId.value,start:minute(change.value.start),end:minute(change.value.end)};}
@@ -75,27 +88,34 @@ function acceptEstimate(){run(()=>{let n=Number(taskAi.value.chosen);if(!(n>0)||
 
 const proposal=ref(null),proposalTaskId=ref('CHR-12');
 const proposalCheck=computed(()=>proposal.value?checkProposal(state.value,proposal.value.task):null);
-function startAi(){go('ai');proposalTaskId.value=state.value.tasks.find(t=>t.personId===personId.value&&Number(t.plan[selectedDay.value])>0)?.id||visibleTasks.value[0]?.id;}
+const dayTasks=computed(()=>visibleTasks.value.filter(t=>t.personId===personId.value && Number(t.plan[selectedDay.value])>0));
+function startAi(){
+ go('ai');
+ proposalTaskId.value=dayTasks.value[0]?.id || '';
+}
 function makeProposal(kind='valid'){run(()=>{
  if(!isManager.value)throw Error('Рекомендации по команде доступны руководителю.');
- let original=state.value.tasks.find(t=>t.id===proposalTaskId.value);if(!original)throw Error('Выберите задачу.');
+ let original=dayTasks.value.find(t=>t.id===proposalTaskId.value);if(!original)throw Error('Выберите задачу этого дня.');
+ const requestedDay=selectedDay.value,requestedRevision=state.value.revision;
  aiBusy.value=true;proposal.value=null;
- setTimeout(()=>run(()=>{aiBusy.value=false;if(aiMode.value==='timeout')throw Error('Имитация тайм-аута ИИ. План не изменён; доступна ручная правка.');
+ setTimeout(()=>run(()=>{aiBusy.value=false;
+  if(!logged.value || route.value!=='ai' || !isManager.value || proposalTaskId.value!==original.id || selectedDay.value!==requestedDay)return;
+  if(aiMode.value==='timeout')throw Error('Имитация тайм-аута ИИ. План не изменён; доступна ручная правка.');
   let task=clone(original),explanation='';
   if(kind==='invalid'){
-   let source=Object.keys(task.plan).find(d=>Number(task.plan[d])>0&&day(state.value,task.personId,d).deficit>0)||Object.keys(task.plan)[0];
+   let source=requestedDay;
    let target=shift(source,1);let amount=Number(task.plan[source]||0);task.plan[source]=0;task.plan[target]=Number(task.plan[target]||0)+amount;explanation='Учебный вариант переноса; система проверяет каждый затронутый день.';
   }else{
    let candidate=state.value.people.find(p=>p.id!==task.personId&&checkProposal(state.value,{...task,personId:p.id}).allowed);
    if(!candidate)throw Error('Выполнимый вариант не найден. Измените план вручную.');
    task.personId=candidate.id;explanation=`Передать задачу участнику ${candidate.name}. Это фиксированный учебный поиск по доступным участникам, имитация ответа ИИ.`;
   }
-  proposal.value={task,revision:state.value.revision,explanation};
+  proposal.value={task,revision:requestedRevision,explanation};
  }),450);
 });}
 function confirmProposal(){run(()=>{let next=applyProposal(state.value,proposal.value,role.value);persist(next,'Подтверждённое изменение применено; все затронутые дни пересчитаны');proposal.value=null;});}
 
-const timeTask=ref('CHR-12'),entry=ref({id:'',date:'2026-10-23',start:'13:00',end:'14:00'});
+const timeTask=ref('CHR-12'),entry=ref({id:'',date:shift(week.value,4),start:'13:00',end:'14:00'});
 const active=computed(()=>state.value.timers[personId.value]);
 const elapsed=computed(()=>active.value?Math.max(0,Math.floor((tick.value-active.value.startedAt)/1000)):0);
 const elapsedText=computed(()=>[Math.floor(elapsed.value/3600),Math.floor(elapsed.value/60)%60,elapsed.value%60].map(n=>String(n).padStart(2,'0')).join(':'));
@@ -139,7 +159,7 @@ const roleLabel=r=>({employee:'Сотрудник',manager:'Руководите
  <template v-if="route==='schedule'">
   <div class="panel"><h2>Недельный шаблон</h2><p class="muted">Отдельные интервалы через «;». Например: 09:00–11:00; 13:00–15:00. Пустое поле — нерабочий день.</p><div class="stack"><label v-for="(name,i) in ['Понедельник','Вторник','Среда','Четверг','Пятница','Суббота','Воскресенье']" :key="i">{{name}}<input v-model="schedule[i]" :aria-label="name" placeholder="Нет рабочих часов"></label></div><div class="actions section-gap"><button @click="previewSchedule">Проверить график</button><button :disabled="!schedulePreview" class="primary" @click="saveSchedule">Подтвердить график</button><button @click="loadSchedule">Отменить</button></div><div v-if="schedulePreview" class="notice">Неделя: {{format(summary.capacity)}} → {{format(period(schedulePreview,personId,ds).capacity)}} ч; дефицит {{format(summary.deficit)}} → {{format(period(schedulePreview,personId,ds).deficit)}} ч. Изменится повторяющийся шаблон.</div></div>
   <div class="panel"><h2>Изменение только на дату</h2><div class="grid"><label>Дата<input type="date" v-model="change.date"></label><label>Тип<select v-model="change.kind"><option value="extra">Разовые рабочие часы</option><option value="absence">Отсутствие</option></select></label><label v-if="change.kind==='absence'" class="checkbox wide"><input type="checkbox" v-model="change.fullDay">Весь день</label><label v-if="!(change.kind==='absence'&&change.fullDay)">Начало<input type="time" step="900" v-model="change.start"></label><label v-if="!(change.kind==='absence'&&change.fullDay)">Конец<input type="time" step="900" v-model="change.end"></label></div><div class="actions section-gap"><button @click="previewChange">Предпросмотр</button><button class="primary" :disabled="!changePreview" @click="saveChange">Подтвердить изменение</button><button @click="changePreview=null;change.id=''">Отменить</button></div><div v-if="changePreview" class="notice">{{dateLabel(change.date)}}: доступно {{format(available(state,personId,change.date))}} → {{format(available(changePreview,personId,change.date))}} ч. Неделя {{format(summary.capacity)}} → {{format(period(changePreview,personId,ds).capacity)}} ч; дефицит {{format(summary.deficit)}} → {{format(period(changePreview,personId,ds).deficit)}} ч. Следующая неделя не изменяется.</div></div>
-  <div class="panel"><h2>Разовые изменения</h2><p v-if="!ownChanges.length" class="muted">Пока нет. Добавьте 3 часа на среду 21 октября.</p><div class="entry" v-for="c in ownChanges" :key="c.id"><div class="toolbar"><span>{{dateLabel(c.date)}} · {{c.kind==='extra'?'Дополнительные часы':'Отсутствие'}} · {{c.fullDay&&c.kind==='absence'?'весь день':clock(c.start)+'–'+clock(c.end)}}</span><div class="actions"><button @click="editChange(c)">Изменить</button><button class="danger" @click="deleteChange(c)">Удалить</button></div></div></div></div>
+  <div class="panel"><h2>Разовые изменения</h2><p v-if="!ownChanges.length" class="muted">Пока нет. Добавьте 3 часа на среду выбранной недели.</p><div class="entry" v-for="c in ownChanges" :key="c.id"><div class="toolbar"><span>{{dateLabel(c.date)}} · {{c.kind==='extra'?'Дополнительные часы':'Отсутствие'}} · {{c.fullDay&&c.kind==='absence'?'весь день':clock(c.start)+'–'+clock(c.end)}}</span><div class="actions"><button @click="editChange(c)">Изменить</button><button class="danger" @click="deleteChange(c)">Удалить</button></div></div></div></div>
  </template>
 
  <template v-if="route==='tasks'">
@@ -160,7 +180,7 @@ const roleLabel=r=>({employee:'Сотрудник',manager:'Руководите
  </template>
 
  <template v-if="route==='ai'&&isManager">
-  <div class="panel"><h2>{{who(personId)}} · {{dateLabel(selectedDay)}}</h2><p class="muted">Учебный ответ ИИ — предложение. Система проверяет все дни и обоих участников до подтверждения.</p><div class="grid"><label>Задача<select v-model="proposalTaskId"><option v-for="t in visibleTasks" :value="t.id">{{t.id}} · {{t.title}}</option></select></label><label>Состояние сервиса<select v-model="aiMode"><option value="success">Успех</option><option value="timeout">Тайм-аут</option></select></label></div><div class="actions section-gap"><button class="primary" :disabled="aiBusy" @click="makeProposal('valid')">{{aiBusy?'Ожидаем…':'Предложить исполнителя'}}</button><button :disabled="aiBusy" @click="makeProposal('invalid')">Проверить пример переноса</button><button @click="openTask(state.tasks.find(t=>t.id===proposalTaskId))">Изменить вручную</button></div></div>
+  <div class="panel"><h2>{{who(personId)}} · {{dateLabel(selectedDay)}}</h2><p class="muted">Учебный ответ ИИ — предложение. Система проверяет все дни и обоих участников до подтверждения.</p><div class="grid"><label>Задача<select v-model="proposalTaskId" @change="proposal=null"><option v-for="t in dayTasks" :value="t.id">{{t.id}} · {{t.title}}</option></select></label><label>Состояние сервиса<select v-model="aiMode"><option value="success">Успех</option><option value="timeout">Тайм-аут</option></select></label></div><div class="actions section-gap"><button class="primary" :disabled="aiBusy||!dayTasks.length" @click="makeProposal('valid')">{{aiBusy?'Ожидаем…':'Предложить исполнителя'}}</button><button :disabled="aiBusy||!dayTasks.length" @click="makeProposal('invalid')">Проверить пример переноса</button><button :disabled="!dayTasks.length" @click="openTask(dayTasks.find(t=>t.id===proposalTaskId))">Изменить вручную</button></div></div>
   <div v-if="proposal" class="panel"><h2>Предложенный вариант</h2><p>{{proposal.explanation}}</p><div class="notice" :class="{error:!proposalCheck.allowed}">{{proposalCheck.reason}}</div><div class="entry" v-for="r in proposalCheck.rows?.filter(r=>r.before.plan!==r.after.plan)" :key="r.personId+r.date"><strong>{{who(r.personId)}} · {{dateLabel(r.date)}}</strong><p>Доступно {{format(r.after.capacity)}} ч · план {{format(r.before.plan)}} → {{format(r.after.plan)}} ч · дефицит {{format(r.before.deficit)}} → {{format(r.after.deficit)}} ч</p><span class="pill" :class="r.after.tone">{{percent(r.after)}} · {{status(r.after)}}</span></div><div class="actions section-gap"><button class="primary" :disabled="!proposalCheck.allowed" @click="confirmProposal">Подтвердить изменение</button><button @click="proposal=null">Отменить</button></div></div>
  </template>
 

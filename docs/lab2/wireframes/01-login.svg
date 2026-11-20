@@ -5,17 +5,20 @@
 <text x="22" y="42" font-family="Arial, sans-serif" font-size="25" fill="#222222" font-weight="bold">CHRONOS</text>
 <text x="720" y="41" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="normal">Доступ по email</text>
 <text x="236" y="112" font-family="Arial, sans-serif" font-size="27" fill="#222222" font-weight="bold">Вход в рабочую область</text>
-<rect x="230" y="165" width="620" height="440" rx="4" fill="#fafafa" stroke="#777777"/>
-<text x="265" y="213" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">Email</text>
-<rect x="265" y="223" width="545" height="43" rx="4" fill="#fafafa" stroke="#777777"/>
-<text x="275" y="253" font-family="Arial, sans-serif" font-size="22" fill="#222222" font-weight="normal">name@example.test</text>
-<text x="265" y="315" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">Пароль</text>
-<rect x="265" y="325" width="545" height="43" rx="4" fill="#fafafa" stroke="#777777"/>
-<text x="275" y="355" font-family="Arial, sans-serif" font-size="22" fill="#222222" font-weight="normal">••••••••••</text>
-<rect x="265" y="406" width="545" height="43" rx="4" fill="#dddddd" stroke="#777777"/>
-<text x="277" y="435" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="bold">Войти</text>
-<text x="265" y="501" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">Ошибка: неверный email или пароль.</text>
-<text x="265" y="532" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">После 5 ошибок вход заблокирован на 15 минут.</text>
-<text x="236" y="680" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="normal">После входа открывается раздел по роли.</text>
-<text x="236" y="711" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="normal">Администратор видит участников, без рабочих данных.</text>
+<rect x="230" y="144" width="640" height="478" rx="4" fill="#fafafa" stroke="#777777"/>
+<text x="265" y="185" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">Email</text>
+<rect x="265" y="195" width="570" height="43" rx="4" fill="#fafafa" stroke="#777777"/>
+<text x="275" y="225" font-family="Arial, sans-serif" font-size="22" fill="#222222" font-weight="normal">vladimir@chronos.test</text>
+<text x="265" y="277" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">Пароль</text>
+<rect x="265" y="287" width="570" height="43" rx="4" fill="#fafafa" stroke="#777777"/>
+<text x="275" y="317" font-family="Arial, sans-serif" font-size="22" fill="#222222" font-weight="normal">•••••••</text>
+<text x="265" y="369" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">Демонстрационная роль</text>
+<rect x="265" y="379" width="570" height="43" rx="4" fill="#fafafa" stroke="#777777"/>
+<text x="275" y="409" font-family="Arial, sans-serif" font-size="22" fill="#222222" font-weight="normal">Сотрудник</text>
+<rect x="265" y="452" width="570" height="43" rx="4" fill="#dddddd" stroke="#777777"/>
+<text x="277" y="481" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="bold">Войти в демо</text>
+<text x="265" y="536" font-family="Arial, sans-serif" font-size="19" fill="#222222" font-weight="normal">При неверных данных ошибка появится у формы.</text>
+<text x="265" y="567" font-family="Arial, sans-serif" font-size="19" fill="#222222" font-weight="normal">Пять ошибок блокируют вход на 15 минут.</text>
+<text x="236" y="683" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="normal">Сотрудник и руководитель попадают в план недели.</text>
+<text x="236" y="714" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="normal">Администратор попадает в раздел участников.</text>
 </svg>

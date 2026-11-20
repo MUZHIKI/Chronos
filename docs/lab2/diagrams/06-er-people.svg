@@ -1,53 +1,131 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1160" viewBox="0 0 1080 1160"><defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0 L10 4 L0 8 Z" fill="#42576a"/></marker></defs><rect width="100%" height="100%" fill="white"/>
-<text x="25" y="36" font-family="Arial,sans-serif" font-size="24" font-weight="bold" fill="#172b40">ER модель участники и доступность</text>
-<rect x="25" y="75" width="490" height="180" rx="10" fill="#f2f7f7" stroke="#42576a" stroke-width="2"/>
-<text x="41" y="106" font-family="Arial,sans-serif" font-size="21" font-weight="bold" fill="#172b40">users</text>
-<text x="41" y="139" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">PK id uuid</text>
-<text x="41" y="166" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">email text UNIQUE</text>
-<text x="41" y="193" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">password_hash text</text>
-<text x="41" y="220" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">name text</text>
-<rect x="25" y="405" width="490" height="180" rx="10" fill="#f2f7f7" stroke="#42576a" stroke-width="2"/>
-<text x="41" y="436" font-family="Arial,sans-serif" font-size="21" font-weight="bold" fill="#172b40">teams</text>
-<text x="41" y="469" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">PK id uuid</text>
-<text x="41" y="496" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">name text</text>
-<text x="41" y="523" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">timezone text</text>
-<text x="41" y="550" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">plan_revision bigint</text>
-<rect x="25" y="735" width="490" height="208" rx="10" fill="#f2f7f7" stroke="#42576a" stroke-width="2"/>
-<text x="41" y="766" font-family="Arial,sans-serif" font-size="21" font-weight="bold" fill="#172b40">memberships</text>
-<text x="41" y="799" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">PK id uuid</text>
-<text x="41" y="826" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">FK team_id → teams</text>
-<text x="41" y="853" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">FK user_id → users</text>
-<text x="41" y="880" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">roles text[]</text>
-<text x="41" y="907" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">active boolean</text>
-<rect x="590" y="75" width="490" height="208" rx="10" fill="#f2f7f7" stroke="#42576a" stroke-width="2"/>
-<text x="606" y="106" font-family="Arial,sans-serif" font-size="21" font-weight="bold" fill="#172b40">weekly_intervals</text>
-<text x="606" y="139" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">PK id uuid</text>
-<text x="606" y="166" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">FK member_id → memberships</text>
-<text x="606" y="193" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">weekday smallint</text>
-<text x="606" y="220" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">start_minute smallint</text>
-<text x="606" y="247" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">end_minute smallint</text>
-<rect x="590" y="405" width="490" height="208" rx="10" fill="#f2f7f7" stroke="#42576a" stroke-width="2"/>
-<text x="606" y="436" font-family="Arial,sans-serif" font-size="21" font-weight="bold" fill="#172b40">date_changes</text>
-<text x="606" y="469" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">PK id uuid</text>
-<text x="606" y="496" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">FK member_id → memberships</text>
-<text x="606" y="523" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">date date; kind text</text>
-<text x="606" y="550" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">full_day boolean</text>
-<text x="606" y="577" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">start_minute / end_minute</text>
-<rect x="590" y="735" width="490" height="208" rx="10" fill="#f2f7f7" stroke="#42576a" stroke-width="2"/>
-<text x="606" y="766" font-family="Arial,sans-serif" font-size="21" font-weight="bold" fill="#172b40">invitations</text>
-<text x="606" y="799" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">PK id uuid</text>
-<text x="606" y="826" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">FK team_id → teams</text>
-<text x="606" y="853" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">email text; roles text[]</text>
-<text x="606" y="880" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">token_hash text UNIQUE</text>
-<text x="606" y="907" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">expires_at, accepted_at timestamptz</text>
-<polyline points="515,921 535,921 535,261 590,261" fill="none" stroke="#42576a" stroke-width="2"/>
-<text x="405" y="913" font-family="Arial,sans-serif" font-size="18" font-weight="bold" fill="#172b40">1</text>
-<text x="1025" y="279" font-family="Arial,sans-serif" font-size="18" font-weight="bold" fill="#172b40">0..*</text>
-<polyline points="515,921 540,921 540,591 590,591" fill="none" stroke="#42576a" stroke-width="2"/>
-<text x="405" y="913" font-family="Arial,sans-serif" font-size="18" font-weight="bold" fill="#172b40">1</text>
-<text x="1025" y="609" font-family="Arial,sans-serif" font-size="18" font-weight="bold" fill="#172b40">0..*</text>
-<polyline points="515,563 545,563 545,921 590,921" fill="none" stroke="#42576a" stroke-width="2"/>
-<text x="405" y="555" font-family="Arial,sans-serif" font-size="18" font-weight="bold" fill="#172b40">1</text>
-<text x="1025" y="939" font-family="Arial,sans-serif" font-size="18" font-weight="bold" fill="#172b40">0..*</text>
-<text x="25" y="1115" font-family="Arial,sans-serif" font-size="18" font-weight="normal" fill="#172b40">memberships → users и teams: много к одному; UNIQUE(team_id, user_id).</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="807" viewBox="0 0 1100 807"><title>Участники и роли</title>
+<defs><marker id="arrow" viewBox="0 0 12 10" markerWidth="11" markerHeight="10" refX="11" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L11 5 L0 10 z" fill="#445d70"/></marker></defs>
+<rect width="1100" height="807" fill="white"/>
+<text x="16" y="34" text-anchor="start" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#20364a">Участники и роли</text>
+<g data-entity="users" data-reference="false">
+<rect x="16" y="67" width="304" height="182" rx="4" fill="#ffffff" stroke="#445d70" stroke-width="2"/>
+<rect x="16" y="67" width="304" height="64" rx="4" fill="#dce9e9" stroke="#445d70" stroke-width="2"/>
+<text x="28" y="95" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#20364a">Пользователь</text>
+<text x="29" y="119" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#20364a">users</text>
+<text x="28" y="155" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#30655e">PK</text>
+<text x="90" y="155" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#20364a">id</text>
+<text x="90" y="182" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#20364a">email</text>
+<text x="90" y="209" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#20364a">password_hash</text>
+<text x="90" y="236" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#20364a">name</text>
+</g>
+<g data-entity="memberships" data-reference="false">
+<rect x="399" y="67" width="304" height="182" rx="4" fill="#ffffff" stroke="#445d70" stroke-width="2"/>
+<rect x="399" y="67" width="304" height="64" rx="4" fill="#dce9e9" stroke="#445d70" stroke-width="2"/>
+<text x="411" y="95" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#20364a">Участник команды</text>
+<text x="412" y="119" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#20364a">memberships</text>
+<text x="411" y="155" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#30655e">PK</text>
+<text x="473" y="155" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#20364a">id</text>
+<text x="411" y="182" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#30655e">FK</text>
+<text x="473" y="182" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#20364a">user_id</text>
+<text x="411" y="209" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#30655e">FK</text>
+<text x="473" y="209" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#20364a">team_id</text>
+<text x="473" y="236" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#20364a">active</text>
+</g>
+<g data-entity="membership_roles" data-reference="false">
+<rect x="781" y="67" width="304" height="128" rx="4" fill="#ffffff" stroke="#445d70" stroke-width="2"/>
+<rect x="781" y="67" width="304" height="64" rx="4" fill="#dce9e9" stroke="#445d70" stroke-width="2"/>
+<text x="793" y="95" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#20364a">Роль участника</text>
+<text x="794" y="119" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#20364a">membership_roles</text>
+<text x="793" y="155" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#30655e">PK/FK</text>
+<text x="855" y="155" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#20364a">member_id</text>
+<text x="793" y="182" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#30655e">PK/FK</text>
+<text x="855" y="182" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#20364a">role_code</text>
+</g>
+<g data-entity="roles" data-reference="false">
+<rect x="781" y="320" width="304" height="128" rx="4" fill="#ffffff" stroke="#445d70" stroke-width="2"/>
+<rect x="781" y="320" width="304" height="64" rx="4" fill="#dce9e9" stroke="#445d70" stroke-width="2"/>
+<text x="793" y="348" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#20364a">Роль</text>
+<text x="794" y="372" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#20364a">roles</text>
+<text x="793" y="408" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#30655e">PK</text>
+<text x="855" y="408" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#20364a">code</text>
+<text x="855" y="435" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#20364a">name</text>
+</g>
+<g data-entity="teams" data-reference="false">
+<rect x="16" y="541" width="304" height="182" rx="4" fill="#ffffff" stroke="#445d70" stroke-width="2"/>
+<rect x="16" y="541" width="304" height="64" rx="4" fill="#dce9e9" stroke="#445d70" stroke-width="2"/>
+<text x="28" y="569" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#20364a">Команда</text>
+<text x="29" y="593" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#20364a">teams</text>
+<text x="28" y="629" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#30655e">PK</text>
+<text x="90" y="629" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#20364a">id</text>
+<text x="90" y="656" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#20364a">name</text>
+<text x="90" y="683" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#20364a">timezone</text>
+<text x="90" y="710" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#20364a">plan_revision</text>
+</g>
+<g data-entity="invitations" data-reference="false">
+<rect x="399" y="541" width="304" height="236" rx="4" fill="#ffffff" stroke="#445d70" stroke-width="2"/>
+<rect x="399" y="541" width="304" height="64" rx="4" fill="#dce9e9" stroke="#445d70" stroke-width="2"/>
+<text x="411" y="569" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#20364a">Приглашение</text>
+<text x="412" y="593" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#20364a">invitations</text>
+<text x="411" y="629" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#30655e">PK</text>
+<text x="473" y="629" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#20364a">id</text>
+<text x="411" y="656" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#30655e">FK</text>
+<text x="473" y="656" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#20364a">team_id</text>
+<text x="473" y="683" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#20364a">email</text>
+<text x="473" y="710" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#20364a">token_hash</text>
+<text x="473" y="737" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#20364a">expires_at</text>
+<text x="473" y="764" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#20364a">accepted_at</text>
+</g>
+<g data-entity="invitation_roles" data-reference="false">
+<rect x="781" y="541" width="304" height="128" rx="4" fill="#ffffff" stroke="#445d70" stroke-width="2"/>
+<rect x="781" y="541" width="304" height="64" rx="4" fill="#dce9e9" stroke="#445d70" stroke-width="2"/>
+<text x="793" y="569" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#20364a">Роль приглашения</text>
+<text x="794" y="593" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#20364a">invitation_roles</text>
+<text x="793" y="629" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#30655e">PK/FK</text>
+<text x="855" y="629" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#20364a">invitation_id</text>
+<text x="793" y="656" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#30655e">PK/FK</text>
+<text x="855" y="656" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#20364a">role_code</text>
+</g>
+<g data-parent="users" data-child="memberships" data-fk="user_id"><title>memberships.user_id → users</title>
+<polyline points="320,148 359,148 359,175 399,175" fill="none" stroke="#445d70" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="328,140 328,156" fill="none" stroke="#445d70" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="335,140 335,156" fill="none" stroke="#445d70" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="398,167 384,175 398,183" fill="none" stroke="#445d70" stroke-width="2.6" stroke-linejoin="round"/>
+<circle cx="377" cy="175" r="4.8" fill="white" stroke="#445d70" stroke-width="2.5"/>
+</g>
+<g data-parent="memberships" data-child="membership_roles" data-fk="member_id"><title>membership_roles.member_id → memberships</title>
+<polyline points="703,148 781,148" fill="none" stroke="#445d70" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="711,140 711,156" fill="none" stroke="#445d70" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="718,140 718,156" fill="none" stroke="#445d70" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="780,140 766,148 780,156" fill="none" stroke="#445d70" stroke-width="2.6" stroke-linejoin="round"/>
+<circle cx="759" cy="148" r="4.8" fill="white" stroke="#445d70" stroke-width="2.5"/>
+</g>
+<g data-parent="teams" data-child="memberships" data-fk="team_id"><title>memberships.team_id → teams</title>
+<polyline points="167,541 167,382 549,382 549,249" fill="none" stroke="#445d70" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="159,533 175,533" fill="none" stroke="#445d70" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="159,526 175,526" fill="none" stroke="#445d70" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="541,250 549,264 557,250" fill="none" stroke="#445d70" stroke-width="2.6" stroke-linejoin="round"/>
+<circle cx="549" cy="271" r="4.8" fill="white" stroke="#445d70" stroke-width="2.5"/>
+</g>
+<g data-parent="teams" data-child="invitations" data-fk="team_id"><title>invitations.team_id → teams</title>
+<polyline points="320,622 359,622 359,649 399,649" fill="none" stroke="#445d70" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="328,614 328,630" fill="none" stroke="#445d70" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="335,614 335,630" fill="none" stroke="#445d70" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="398,641 384,649 398,657" fill="none" stroke="#445d70" stroke-width="2.6" stroke-linejoin="round"/>
+<circle cx="377" cy="649" r="4.8" fill="white" stroke="#445d70" stroke-width="2.5"/>
+</g>
+<g data-parent="invitations" data-child="invitation_roles" data-fk="invitation_id"><title>invitation_roles.invitation_id → invitations</title>
+<polyline points="703,622 781,622" fill="none" stroke="#445d70" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="711,614 711,630" fill="none" stroke="#445d70" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="718,614 718,630" fill="none" stroke="#445d70" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="780,614 766,622 780,630" fill="none" stroke="#445d70" stroke-width="2.6" stroke-linejoin="round"/>
+<circle cx="759" cy="622" r="4.8" fill="white" stroke="#445d70" stroke-width="2.5"/>
+</g>
+<g data-parent="roles" data-child="membership_roles" data-fk="role_code"><title>membership_roles.role_code → roles</title>
+<polyline points="935,320 935,195" fill="none" stroke="#445d70" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="927,312 943,312" fill="none" stroke="#445d70" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="927,305 943,305" fill="none" stroke="#445d70" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="927,196 935,210 943,196" fill="none" stroke="#445d70" stroke-width="2.6" stroke-linejoin="round"/>
+<circle cx="935" cy="217" r="4.8" fill="white" stroke="#445d70" stroke-width="2.5"/>
+</g>
+<g data-parent="roles" data-child="invitation_roles" data-fk="role_code"><title>invitation_roles.role_code → roles</title>
+<polyline points="935,448 935,541" fill="none" stroke="#445d70" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="943,456 927,456" fill="none" stroke="#445d70" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="943,463 927,463" fill="none" stroke="#445d70" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="943,540 935,526 927,540" fill="none" stroke="#445d70" stroke-width="2.6" stroke-linejoin="round"/>
+<circle cx="935" cy="519" r="4.8" fill="white" stroke="#445d70" stroke-width="2.5"/>
+</g></svg>

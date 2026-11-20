@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="750" viewBox="0 0 1100 750"><title>Таймер и записи времени</title>
+<defs><marker id="arrow" viewBox="0 0 12 10" markerWidth="11" markerHeight="10" refX="11" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L11 5 L0 10 z" fill="#445d70"/></marker></defs>
+<rect width="1100" height="750" fill="white"/>
+<text x="16" y="34" text-anchor="start" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#20364a">Таймер и записи времени</text>
+<g data-entity="memberships" data-reference="true">
+<rect x="16" y="314" width="304" height="101" rx="4" fill="#ffffff" stroke="#445d70" stroke-width="2"/>
+<rect x="16" y="314" width="304" height="64" rx="4" fill="#edf2f2" stroke="#445d70" stroke-width="2"/>
+<text x="28" y="342" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#20364a">Участник команды</text>
+<text x="29" y="366" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#20364a">memberships · ссылка</text>
+<text x="28" y="402" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#30655e">PK</text>
+<text x="90" y="402" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#20364a">id</text>
+</g>
+<g data-entity="tasks" data-reference="true">
+<rect x="781" y="314" width="304" height="101" rx="4" fill="#ffffff" stroke="#445d70" stroke-width="2"/>
+<rect x="781" y="314" width="304" height="64" rx="4" fill="#edf2f2" stroke="#445d70" stroke-width="2"/>
+<text x="793" y="342" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#20364a">Задача</text>
+<text x="794" y="366" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#20364a">tasks · ссылка</text>
+<text x="793" y="402" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#30655e">PK</text>
+<text x="855" y="402" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#20364a">id</text>
+</g>
+<g data-entity="timers" data-reference="false">
+<rect x="399" y="62" width="304" height="209" rx="4" fill="#ffffff" stroke="#445d70" stroke-width="2"/>
+<rect x="399" y="62" width="304" height="64" rx="4" fill="#dce9e9" stroke="#445d70" stroke-width="2"/>
+<text x="411" y="90" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#20364a">Таймер</text>
+<text x="412" y="114" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#20364a">timers</text>
+<text x="411" y="150" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#30655e">PK</text>
+<text x="473" y="150" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#20364a">id</text>
+<text x="411" y="177" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#30655e">FK</text>
+<text x="473" y="177" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#20364a">member_id</text>
+<text x="411" y="204" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#30655e">FK</text>
+<text x="473" y="204" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#20364a">task_id</text>
+<text x="473" y="231" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#20364a">started_at</text>
+<text x="473" y="258" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#20364a">stopped_at</text>
+</g>
+<g data-entity="time_entries" data-reference="false">
+<rect x="399" y="460" width="304" height="263" rx="4" fill="#ffffff" stroke="#445d70" stroke-width="2"/>
+<rect x="399" y="460" width="304" height="64" rx="4" fill="#dce9e9" stroke="#445d70" stroke-width="2"/>
+<text x="411" y="488" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#20364a">Запись времени</text>
+<text x="412" y="512" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#20364a">time_entries</text>
+<text x="411" y="548" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#30655e">PK</text>
+<text x="473" y="548" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#20364a">id</text>
+<text x="411" y="575" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#30655e">FK</text>
+<text x="473" y="575" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#20364a">author_id</text>
+<text x="411" y="602" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#30655e">FK</text>
+<text x="473" y="602" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#20364a">task_id</text>
+<text x="411" y="629" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#30655e">FK</text>
+<text x="473" y="629" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#20364a">timer_id</text>
+<text x="473" y="656" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#20364a">start_at</text>
+<text x="473" y="683" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#20364a">end_at</text>
+<text x="473" y="710" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#20364a">source</text>
+</g>
+<g data-parent="memberships" data-child="timers" data-fk="member_id"><title>timers.member_id → memberships</title>
+<polyline points="168,314 168,170 399,170" fill="none" stroke="#445d70" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="160,306 176,306" fill="none" stroke="#445d70" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="160,299 176,299" fill="none" stroke="#445d70" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="398,162 384,170 398,178" fill="none" stroke="#445d70" stroke-width="2.6" stroke-linejoin="round"/>
+<circle cx="377" cy="170" r="4.8" fill="white" stroke="#445d70" stroke-width="2.5"/>
+</g>
+<g data-parent="tasks" data-child="timers" data-fk="task_id"><title>timers.task_id → tasks</title>
+<polyline points="934,314 934,197 703,197" fill="none" stroke="#445d70" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="926,306 942,306" fill="none" stroke="#445d70" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="926,299 942,299" fill="none" stroke="#445d70" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="704,205 718,197 704,189" fill="none" stroke="#445d70" stroke-width="2.6" stroke-linejoin="round"/>
+<circle cx="725" cy="197" r="4.8" fill="white" stroke="#445d70" stroke-width="2.5"/>
+</g>
+<g data-parent="memberships" data-child="time_entries" data-fk="author_id"><title>time_entries.author_id → memberships</title>
+<polyline points="168,415 168,568 399,568" fill="none" stroke="#445d70" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="176,423 160,423" fill="none" stroke="#445d70" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="176,430 160,430" fill="none" stroke="#445d70" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="398,560 384,568 398,576" fill="none" stroke="#445d70" stroke-width="2.6" stroke-linejoin="round"/>
+<circle cx="377" cy="568" r="4.8" fill="white" stroke="#445d70" stroke-width="2.5"/>
+</g>
+<g data-parent="tasks" data-child="time_entries" data-fk="task_id"><title>time_entries.task_id → tasks</title>
+<polyline points="934,415 934,595 703,595" fill="none" stroke="#445d70" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="942,423 926,423" fill="none" stroke="#445d70" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="942,430 926,430" fill="none" stroke="#445d70" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="704,603 718,595 704,587" fill="none" stroke="#445d70" stroke-width="2.6" stroke-linejoin="round"/>
+<circle cx="725" cy="595" r="4.8" fill="white" stroke="#445d70" stroke-width="2.5"/>
+</g>
+<g data-parent="timers" data-child="time_entries" data-fk="timer_id"><title>time_entries.timer_id → timers</title>
+<polyline points="550,271 550,460" fill="none" stroke="#445d70" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="558,279 542,279" fill="none" stroke="#445d70" stroke-width="2.6" stroke-linejoin="round"/>
+<circle cx="550" cy="293" r="4.8" fill="white" stroke="#445d70" stroke-width="2.5"/>
+<polyline points="542,452 558,452" fill="none" stroke="#445d70" stroke-width="2.6" stroke-linejoin="round"/>
+<circle cx="550" cy="438" r="4.8" fill="white" stroke="#445d70" stroke-width="2.5"/>
+</g></svg>

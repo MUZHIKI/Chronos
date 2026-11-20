@@ -1,38 +1,45 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1100" viewBox="0 0 1080 1100"><defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0 L10 4 L0 8 Z" fill="#42576a"/></marker></defs><rect width="100%" height="100%" fill="white"/>
-<text x="25" y="36" font-family="Arial,sans-serif" font-size="24" font-weight="bold" fill="#172b40">UML activity основной сценарий</text>
-<circle cx="420" cy="78" r="10" fill="#172b40"/>
-<polyline points="420,88 420,115" fill="none" stroke="#42576a" stroke-width="2" marker-end="url(#a)"/>
-<rect x="150" y="115" width="540" height="89" rx="10" fill="#f2f7f7" stroke="#42576a" stroke-width="2"/>
-<text x="166" y="146" font-family="Arial,sans-serif" font-size="21" font-weight="bold" fill="#172b40">Сотрудник задаёт описание задачи</text>
-<text x="166" y="179" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">После входа; личный график уже задан</text>
-<polyline points="420,213 420,240" fill="none" stroke="#42576a" stroke-width="2" marker-end="url(#a)"/>
-<rect x="150" y="240" width="540" height="89" rx="10" fill="#f2f7f7" stroke="#42576a" stroke-width="2"/>
-<text x="166" y="271" font-family="Arial,sans-serif" font-size="21" font-weight="bold" fill="#172b40">ИИ возвращает диапазон и пояснение</text>
-<text x="166" y="304" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">Пользователь выбирает или правит оценку</text>
-<polyline points="420,338 420,365" fill="none" stroke="#42576a" stroke-width="2" marker-end="url(#a)"/>
-<rect x="150" y="365" width="540" height="89" rx="10" fill="#f2f7f7" stroke="#42576a" stroke-width="2"/>
-<text x="166" y="396" font-family="Arial,sans-serif" font-size="21" font-weight="bold" fill="#172b40">Сотрудник распределяет часы по датам</text>
-<text x="166" y="429" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">Система показывает долю и общую загрузку</text>
-<polyline points="420,463 420,490" fill="none" stroke="#42576a" stroke-width="2" marker-end="url(#a)"/>
-<rect x="150" y="490" width="540" height="89" rx="10" fill="#f2f7f7" stroke="#42576a" stroke-width="2"/>
-<text x="166" y="521" font-family="Arial,sans-serif" font-size="21" font-weight="bold" fill="#172b40">Система проверяет план и права</text>
-<text x="166" y="554" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">Сумма = оценке; даты не позже срока</text>
-<polyline points="420,579 420,605" fill="none" stroke="#42576a" stroke-width="2" marker-end="url(#a)"/>
-<polygon points="420,605 520,645 420,685 320,645" fill="#fff8e4" stroke="#42576a" stroke-width="2"/>
-<text x="340" y="652" font-family="Arial,sans-serif" font-size="18" font-weight="normal" fill="#172b40">План корректен?</text>
-<polyline points="420,685 420,745" fill="none" stroke="#42576a" stroke-width="2" marker-end="url(#a)"/>
-<text x="435" y="719" font-family="Arial,sans-serif" font-size="18" font-weight="normal" fill="#172b40">[да]</text>
-<rect x="150" y="745" width="540" height="94" rx="10" fill="#f2f7f7" stroke="#42576a" stroke-width="2"/>
-<text x="166" y="776" font-family="Arial,sans-serif" font-size="21" font-weight="bold" fill="#172b40">Подтверждение и сохранение</text>
-<text x="166" y="809" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">Пересчитать дни, неделю, цвета; открыть план</text>
-<polyline points="420,839 420,880" fill="none" stroke="#42576a" stroke-width="2" marker-end="url(#a)"/>
-<circle cx="420" cy="895" r="15" fill="white" stroke="#172b40" stroke-width="2"/>
-<circle cx="420" cy="895" r="10" fill="#172b40"/>
-<polyline points="520,645 805,645 805,535" fill="none" stroke="#42576a" stroke-width="2" marker-end="url(#a)"/>
-<text x="710" y="625" font-family="Arial,sans-serif" font-size="18" font-weight="normal" fill="#172b40">[нет]</text>
-<rect x="710" y="440" width="325" height="95" rx="10" fill="#fff2e9" stroke="#42576a" stroke-width="2"/>
-<text x="726" y="471" font-family="Arial,sans-serif" font-size="21" font-weight="bold" fill="#172b40">Показать ошибки</text>
-<text x="726" y="504" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">Вернуть карточку на правку</text>
-<polyline points="870,535 960,535 960,890 450,890" fill="none" stroke="#42576a" stroke-width="2" marker-end="url(#a)"/>
-<text x="715" y="1040" font-family="Arial,sans-serif" font-size="18" font-weight="normal" fill="#172b40">Ветка «нет» не меняет данные.</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="795" viewBox="0 0 1060 795"><title>Основной сценарий корректировки плана</title>
+<defs><marker id="arrow" viewBox="0 0 12 10" markerWidth="11" markerHeight="10" refX="11" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L11 5 L0 10 z" fill="#445d70"/></marker></defs>
+<rect width="1060" height="795" fill="white"/>
+<circle cx="530" cy="20" r="11" fill="#20364a" stroke="#20364a" stroke-width="2.5"/>
+<polyline points="530,32 530,58" fill="none" stroke="#445d70" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="214" y="58" width="632" height="70" rx="8" fill="#f1f6f7" stroke="#445d70" stroke-width="2"/>
+<text x="530" y="85" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#38635f">Руководитель</text>
+<text x="530" y="112" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#20364a">Открыть перегруженный день и выбрать задачу</text>
+<polyline points="530,128 530,159" fill="none" stroke="#445d70" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="214" y="159" width="632" height="70" rx="8" fill="#f1f6f7" stroke="#445d70" stroke-width="2"/>
+<text x="530" y="186" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#38635f">Руководитель</text>
+<text x="530" y="213" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#20364a">Вручную выбрать нового исполнителя</text>
+<polyline points="530,229 530,260" fill="none" stroke="#445d70" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="214" y="260" width="632" height="70" rx="8" fill="#f1f6f7" stroke="#445d70" stroke-width="2"/>
+<text x="530" y="287" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#38635f">Chronos</text>
+<text x="530" y="314" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#20364a">Проверить срок и показать часы обоих участников</text>
+<polyline points="530,330 530,361" fill="none" stroke="#445d70" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="214" y="361" width="632" height="70" rx="8" fill="#f1f6f7" stroke="#445d70" stroke-width="2"/>
+<text x="530" y="388" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#38635f">Руководитель</text>
+<text x="530" y="415" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#20364a">Сравнить загрузку и выбрать действие</text>
+<polyline points="530,431 530,469" fill="none" stroke="#445d70" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polygon points="530,469 554,486 530,503 506,486" fill="white" stroke="#445d70" stroke-width="2.5"/>
+<polyline points="506,486 259,486 259,548" fill="none" stroke="#445d70" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="382.5" y="475" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#20364a">[подтвердил]</text>
+<rect x="16" y="548" width="486" height="79" rx="8" fill="#f1f6f7" stroke="#445d70" stroke-width="2"/>
+<text x="259" y="570" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#38635f">Chronos</text>
+<text x="259" y="595" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#20364a">Сохранить назначение</text>
+<text x="259" y="619" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#20364a">и пересчитать дневной план</text>
+<polyline points="259,627 259,652" fill="none" stroke="#445d70" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="16" y="652" width="486" height="79" rx="8" fill="#f1f6f7" stroke="#445d70" stroke-width="2"/>
+<text x="259" y="674" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#38635f">Руководитель</text>
+<text x="259" y="699" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#20364a">Открыть сводку и увидеть</text>
+<text x="259" y="723" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#20364a">обновлённую загрузку</text>
+<polyline points="259,731 259,760" fill="none" stroke="#445d70" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<circle cx="259" cy="773" r="13" fill="white" stroke="#20364a" stroke-width="2.5"/>
+<circle cx="259" cy="773" r="7" fill="#20364a" stroke="#20364a" stroke-width="2.5"/>
+<polyline points="554,486 801,486 801,548" fill="none" stroke="#445d70" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="677.5" y="475" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#20364a">[отменил]</text>
+<rect x="558" y="548" width="486" height="79" rx="8" fill="#f7f7f7" stroke="#445d70" stroke-width="2"/>
+<text x="801" y="570" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#38635f">Chronos</text>
+<text x="801" y="595" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#20364a">Закрыть черновик и показать</text>
+<text x="801" y="619" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#20364a">прежнее назначение</text>
+<polyline points="801,627 801,656" fill="none" stroke="#445d70" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<circle cx="801" cy="669" r="13" fill="white" stroke="#20364a" stroke-width="2.5"/>
+<circle cx="801" cy="669" r="7" fill="#20364a" stroke="#20364a" stroke-width="2.5"/></svg>

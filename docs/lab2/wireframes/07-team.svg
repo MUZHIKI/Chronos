@@ -12,7 +12,7 @@
 <rect x="10" y="307" width="190" height="43" rx="4" fill="#dddddd" stroke="#777777"/>
 <text x="20" y="335" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="bold">Команда</text>
 <text x="236" y="112" font-family="Arial, sans-serif" font-size="27" fill="#222222" font-weight="bold">Загрузка команды</text>
-<text x="236" y="155" font-family="Arial, sans-serif" font-size="22" fill="#222222" font-weight="normal">19–25 октября 2026 · личные графики</text>
+<text x="236" y="155" font-family="Arial, sans-serif" font-size="22" fill="#222222" font-weight="normal">Выбранная неделя · два участника с задачами</text>
 <rect x="236" y="184" width="210" height="49" rx="4" fill="#eeeeee" stroke="#777777"/>
 <text x="246" y="216" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="bold">Участник</text>
 <rect x="446" y="184" width="140" height="49" rx="4" fill="#eeeeee" stroke="#777777"/>
@@ -55,7 +55,7 @@
 <rect x="766" y="411" width="270" height="49" rx="4" fill="#eeeeee" stroke="#777777"/>
 <text x="776" y="443" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="bold">Статус</text>
 <rect x="236" y="460" width="140" height="49" rx="4" fill="#ffffff" stroke="#777777"/>
-<text x="246" y="492" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">Пн 19</text>
+<text x="246" y="492" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">Пн</text>
 <rect x="376" y="460" width="140" height="49" rx="4" fill="#ffffff" stroke="#777777"/>
 <text x="386" y="492" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">4 ч</text>
 <rect x="516" y="460" width="110" height="49" rx="4" fill="#ffffff" stroke="#777777"/>
@@ -65,7 +65,7 @@
 <rect x="766" y="460" width="270" height="49" rx="4" fill="#ffffff" stroke="#777777"/>
 <text x="776" y="492" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">Перегрузка</text>
 <rect x="236" y="509" width="140" height="49" rx="4" fill="#ffffff" stroke="#777777"/>
-<text x="246" y="541" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">Вт 20</text>
+<text x="246" y="541" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">Вт</text>
 <rect x="376" y="509" width="140" height="49" rx="4" fill="#ffffff" stroke="#777777"/>
 <text x="386" y="541" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">4 ч</text>
 <rect x="516" y="509" width="110" height="49" rx="4" fill="#ffffff" stroke="#777777"/>
@@ -75,7 +75,7 @@
 <rect x="766" y="509" width="270" height="49" rx="4" fill="#ffffff" stroke="#777777"/>
 <text x="776" y="541" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">Перегрузка</text>
 <rect x="236" y="558" width="140" height="49" rx="4" fill="#ffffff" stroke="#777777"/>
-<text x="246" y="590" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">Ср 21</text>
+<text x="246" y="590" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">Ср</text>
 <rect x="376" y="558" width="140" height="49" rx="4" fill="#ffffff" stroke="#777777"/>
 <text x="386" y="590" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">0 ч</text>
 <rect x="516" y="558" width="110" height="49" rx="4" fill="#ffffff" stroke="#777777"/>
@@ -85,6 +85,6 @@
 <rect x="766" y="558" width="270" height="49" rx="4" fill="#ffffff" stroke="#777777"/>
 <text x="776" y="590" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">Перегрузка</text>
 <rect x="236" y="652" width="800" height="43" rx="4" fill="#dddddd" stroke="#777777"/>
-<text x="248" y="681" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="bold">Открыть среду → проверить перенос / исполнителя</text>
+<text x="248" y="681" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="bold">Понедельник → проверить варианты</text>
 <text x="236" y="737" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="normal">Свободные часы недели не скрывают дефицит дня.</text>
 </svg>

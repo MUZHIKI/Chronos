@@ -5,36 +5,50 @@
 <text x="22" y="42" font-family="Arial, sans-serif" font-size="25" fill="#222222" font-weight="bold">CHRONOS</text>
 <text x="720" y="41" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="normal">Руководитель · Выход</text>
 <rect x="1" y="66" width="210" height="713" rx="4" fill="#f7f7f7" stroke="#777777"/>
-<rect x="10" y="87" width="190" height="43" rx="4" fill="#dddddd" stroke="#777777"/>
-<text x="20" y="115" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="bold">План недели</text>
+<text x="20" y="115" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="normal">План недели</text>
 <text x="20" y="170" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="normal">Мой график</text>
 <text x="20" y="225" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="normal">Задачи</text>
 <text x="20" y="280" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="normal">Учёт времени</text>
-<text x="20" y="335" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="normal">Команда</text>
-<text x="236" y="112" font-family="Arial, sans-serif" font-size="27" fill="#222222" font-weight="bold">Устранение перегрузки</text>
-<text x="236" y="155" font-family="Arial, sans-serif" font-size="22" fill="#222222" font-weight="normal">Владимир · среда 21.10 · дефицит 2 ч</text>
-<rect x="236" y="183" width="610" height="49" rx="4" fill="#eeeeee" stroke="#777777"/>
-<text x="246" y="215" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="bold">Задачи в среду</text>
-<rect x="846" y="183" width="190" height="49" rx="4" fill="#eeeeee" stroke="#777777"/>
-<text x="856" y="215" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="bold">План</text>
-<rect x="236" y="232" width="610" height="49" rx="4" fill="#ffffff" stroke="#777777"/>
-<text x="246" y="264" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">CHR-12 · Настроить интеграцию API</text>
-<rect x="846" y="232" width="190" height="49" rx="4" fill="#ffffff" stroke="#777777"/>
-<text x="856" y="264" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">1 ч</text>
-<rect x="236" y="281" width="610" height="49" rx="4" fill="#ffffff" stroke="#777777"/>
-<text x="246" y="313" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">CHR-15 · Проверить отчёт</text>
-<rect x="846" y="281" width="190" height="49" rx="4" fill="#ffffff" stroke="#777777"/>
-<text x="856" y="313" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">1 ч</text>
-<rect x="236" y="352" width="800" height="43" rx="4" fill="#dddddd" stroke="#777777"/>
-<text x="248" y="381" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="bold">Получить варианты с ИИ</text>
-<rect x="236" y="418" width="800" height="197" rx="4" fill="#f7f7f7" stroke="#777777"/>
-<text x="253" y="452" font-family="Arial, sans-serif" font-size="23" fill="#222222" font-weight="bold">Вариант: перенести CHR-12 с 21 на 22 октября</text>
-<text x="253" y="492" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="normal">Среда: доступно 0 ч; план 2 → 1 ч; дефицит 2 → 1 ч.</text>
-<text x="253" y="530" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="normal">Четверг: доступно 4 ч; план 4 → 5 ч; дефицит 0 → 1 ч.</text>
-<text x="253" y="568" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="normal">Неприменим: создаёт новый дефицит в четверг.</text>
-<rect x="236" y="640" width="360" height="43" rx="4" fill="#ffffff" stroke="#777777"/>
-<text x="248" y="669" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="normal">Подтвердить · недоступно</text>
-<rect x="620" y="640" width="416" height="43" rx="4" fill="#ffffff" stroke="#777777"/>
-<text x="632" y="669" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="normal">Изменить план вручную</text>
-<text x="236" y="737" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="normal">Ошибка ИИ: тайм-аут. План не изменён.</text>
+<rect x="10" y="307" width="190" height="43" rx="4" fill="#dddddd" stroke="#777777"/>
+<text x="20" y="335" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="bold">Команда</text>
+<text x="236" y="112" font-family="Arial, sans-serif" font-size="27" fill="#222222" font-weight="bold">Корректировка плана</text>
+<text x="236" y="155" font-family="Arial, sans-serif" font-size="22" fill="#222222" font-weight="normal">Владимир · понедельник · CHR-12</text>
+<rect x="236" y="186" width="377" height="43" rx="4" fill="#ffffff" stroke="#777777"/>
+<text x="248" y="215" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="normal">Предложить исполнителя</text>
+<rect x="627" y="186" width="409" height="43" rx="4" fill="#dddddd" stroke="#777777"/>
+<text x="639" y="215" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="bold">Проверить пример переноса</text>
+<rect x="236" y="257" width="800" height="268" rx="4" fill="#f7f7f7" stroke="#777777"/>
+<text x="255" y="293" font-family="Arial, sans-serif" font-size="23" fill="#222222" font-weight="bold">Перенести 1 час с понедельника на вторник</text>
+<rect x="254" y="315" width="222" height="46" rx="4" fill="#eeeeee" stroke="#777777"/>
+<text x="264" y="347" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="bold">День</text>
+<rect x="476" y="315" width="181" height="46" rx="4" fill="#eeeeee" stroke="#777777"/>
+<text x="486" y="347" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="bold">Доступно</text>
+<rect x="657" y="315" width="177" height="46" rx="4" fill="#eeeeee" stroke="#777777"/>
+<text x="667" y="347" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="bold">План</text>
+<rect x="834" y="315" width="184" height="46" rx="4" fill="#eeeeee" stroke="#777777"/>
+<text x="844" y="347" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="bold">Дефицит</text>
+<rect x="254" y="361" width="222" height="46" rx="4" fill="#ffffff" stroke="#777777"/>
+<text x="264" y="393" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">Понедельник</text>
+<rect x="476" y="361" width="181" height="46" rx="4" fill="#ffffff" stroke="#777777"/>
+<text x="486" y="393" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">4 ч</text>
+<rect x="657" y="361" width="177" height="46" rx="4" fill="#ffffff" stroke="#777777"/>
+<text x="667" y="393" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">5 → 4 ч</text>
+<rect x="834" y="361" width="184" height="46" rx="4" fill="#ffffff" stroke="#777777"/>
+<text x="844" y="393" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">1 → 0 ч</text>
+<rect x="254" y="407" width="222" height="46" rx="4" fill="#ffffff" stroke="#777777"/>
+<text x="264" y="439" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">Вторник</text>
+<rect x="476" y="407" width="181" height="46" rx="4" fill="#ffffff" stroke="#777777"/>
+<text x="486" y="439" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">4 ч</text>
+<rect x="657" y="407" width="177" height="46" rx="4" fill="#ffffff" stroke="#777777"/>
+<text x="667" y="439" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">5 → 6 ч</text>
+<rect x="834" y="407" width="184" height="46" rx="4" fill="#ffffff" stroke="#777777"/>
+<text x="844" y="439" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">1 → 2 ч</text>
+<text x="255" y="497" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="bold">Перенос увеличит дефицит вторника на 1 час.</text>
+<rect x="236" y="569" width="438" height="43" rx="4" fill="#eeeeee" stroke="#777777"/>
+<text x="248" y="598" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="normal">Подтвердить · недоступно</text>
+<rect x="690" y="569" width="346" height="43" rx="4" fill="#ffffff" stroke="#777777"/>
+<text x="702" y="598" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="normal">Изменить вручную</text>
+<rect x="236" y="637" width="310" height="43" rx="4" fill="#ffffff" stroke="#777777"/>
+<text x="248" y="666" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="normal">Отменить</text>
+<text x="236" y="735" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">Сохранённый план действует до подтверждения.</text>
 </svg>

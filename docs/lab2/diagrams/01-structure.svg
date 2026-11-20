@@ -1,39 +1,43 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="880" viewBox="0 0 1080 880"><defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0 L10 4 L0 8 Z" fill="#42576a"/></marker></defs><rect width="100%" height="100%" fill="white"/>
-<text x="25" y="36" font-family="Arial,sans-serif" font-size="24" font-weight="bold" fill="#172b40">Структурная схема проектируемой системы</text>
-<rect x="260" y="70" width="560" height="115" rx="10" fill="#f2f7f7" stroke="#42576a" stroke-width="2"/>
-<text x="276" y="101" font-family="Arial,sans-serif" font-size="21" font-weight="bold" fill="#172b40">Vue 3 в браузере</text>
-<text x="276" y="134" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">Экраны, навигация, формы, адаптация</text>
-<text x="276" y="161" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">API client; отображение часов и состояний</text>
-<polyline points="540,185 540,235" fill="none" stroke="#42576a" stroke-width="2" marker-end="url(#a)"/>
-<text x="550" y="215" font-family="Arial,sans-serif" font-size="18" font-weight="normal" fill="#172b40">HTTPS JSON</text>
-<rect x="100" y="235" width="880" height="105" rx="10" fill="#f2f7f7" stroke="#42576a" stroke-width="2"/>
-<text x="116" y="266" font-family="Arial,sans-serif" font-size="21" font-weight="bold" fill="#172b40">Laravel HTTP API</text>
-<text x="116" y="299" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">Сессия, CSRF, Form Request, Policy, DTO; ответы и ошибки</text>
-<polyline points="540,340 540,360 310,360 310,380" fill="none" stroke="#42576a" stroke-width="2" marker-end="url(#a)"/>
-<rect x="90" y="380" width="440" height="150" rx="10" fill="#f2f7f7" stroke="#42576a" stroke-width="2"/>
-<text x="106" y="411" font-family="Arial,sans-serif" font-size="21" font-weight="bold" fill="#172b40">Прикладные сервисы</text>
-<text x="106" y="444" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">Графики и изменения на дату</text>
-<text x="106" y="471" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">Задачи, план, таймер, сводки</text>
-<text x="106" y="498" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">Транзакция и проверка версии</text>
-<rect x="560" y="380" width="440" height="150" rx="10" fill="#f2f7f7" stroke="#42576a" stroke-width="2"/>
-<text x="576" y="411" font-family="Arial,sans-serif" font-size="21" font-weight="bold" fill="#172b40">Расчёт и помощь ИИ</text>
-<text x="576" y="444" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">CapacityCalculator — точные часы</text>
-<text x="576" y="471" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">PlanValidator — сроки и дефицит</text>
-<text x="576" y="498" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">AiGateway — только предложения</text>
-<polyline points="530,450 560,450" fill="none" stroke="#42576a" stroke-width="2" marker-end="url(#a)"/>
-<rect x="100" y="630" width="550" height="135" rx="10" fill="#f2f7f7" stroke="#42576a" stroke-width="2"/>
-<text x="116" y="661" font-family="Arial,sans-serif" font-size="21" font-weight="bold" fill="#172b40">PostgreSQL</text>
-<text x="116" y="694" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">Eloquent и миграции; PK, FK, CHECK</text>
-<text x="116" y="721" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">План, графики, время, версии</text>
-<text x="116" y="748" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">Журнал рекомендаций; резервные копии</text>
-<polyline points="310,530 310,630" fill="none" stroke="#42576a" stroke-width="2" marker-end="url(#a)"/>
-<text x="325" y="586" font-family="Arial,sans-serif" font-size="18" font-weight="normal" fill="#172b40">Eloquent</text>
-<rect x="740" y="630" width="280" height="135" rx="10" fill="#f2f7f7" stroke="#42576a" stroke-width="2"/>
-<text x="756" y="661" font-family="Arial,sans-serif" font-size="21" font-weight="bold" fill="#172b40">Внешний ИИ</text>
-<text x="756" y="694" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">Минимальный контекст</text>
-<text x="756" y="721" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">Тайм-аут до 30 с</text>
-<text x="756" y="748" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">Без доступа к БД</text>
-<polyline points="840,530 840,630" fill="none" stroke="#42576a" stroke-width="2" marker-end="url(#a)"/>
-<text x="855" y="585" font-family="Arial,sans-serif" font-size="18" font-weight="normal" fill="#172b40">AiGateway</text>
-<text x="105" y="830" font-family="Arial,sans-serif" font-size="21" font-weight="bold" fill="#172b40">ИИ → предложение → детерминированная проверка → подтверждение → транзакция</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="690" viewBox="0 0 1080 690"><title>Состав Chronos и направления вызовов</title>
+<defs><marker id="arrow" viewBox="0 0 12 10" markerWidth="11" markerHeight="10" refX="11" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L11 5 L0 10 z" fill="#445d70"/></marker></defs>
+<rect width="1080" height="690" fill="white"/>
+<rect x="353" y="14" width="710" height="500" rx="12" fill="#fafcfc" stroke="#445d70" stroke-width="2"/>
+<text x="375" y="49" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#20364a">Сервер Chronos · Laravel</text>
+<rect x="14" y="80" width="272" height="96" rx="8" fill="#fff" stroke="#445d70" stroke-width="2"/>
+<text x="150.0" y="116" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#20364a">Веб-интерфейс</text>
+<text x="150.0" y="144" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#20364a">Формы и навигация</text>
+<rect x="405" y="80" width="310" height="96" rx="8" fill="#f1f6f7" stroke="#445d70" stroke-width="2"/>
+<text x="560.0" y="116" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#20364a">HTTP API</text>
+<text x="560.0" y="144" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#20364a">Сессия, права,</text>
+<text x="560.0" y="167" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#20364a">проверка полей</text>
+<rect x="405" y="237" width="310" height="96" rx="8" fill="#f1f6f7" stroke="#445d70" stroke-width="2"/>
+<text x="560.0" y="273" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#20364a">Модули приложения</text>
+<text x="560.0" y="301" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#20364a">График, задачи, время,</text>
+<text x="560.0" y="324" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#20364a">участники и рекомендации</text>
+<rect x="776" y="237" width="259" height="96" rx="8" fill="#f1f6f7" stroke="#445d70" stroke-width="2"/>
+<text x="905.5" y="273" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#20364a">Расчёт плана</text>
+<text x="905.5" y="301" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#20364a">Доступность, дефицит,</text>
+<text x="905.5" y="324" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#20364a">проверка переноса</text>
+<rect x="405" y="395" width="310" height="96" rx="8" fill="#f1f6f7" stroke="#445d70" stroke-width="2"/>
+<text x="560.0" y="431" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#20364a">Шлюз ИИ</text>
+<text x="560.0" y="459" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#20364a">Запрос и разбор ответа</text>
+<rect x="776" y="395" width="259" height="96" rx="8" fill="#f1f6f7" stroke="#445d70" stroke-width="2"/>
+<text x="905.5" y="431" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#20364a">Доступ к данным</text>
+<text x="905.5" y="459" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#20364a">Модели Eloquent</text>
+<rect x="14" y="395" width="272" height="96" rx="8" fill="#fff" stroke="#445d70" stroke-width="2"/>
+<text x="150.0" y="431" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#20364a">Внешняя модель</text>
+<text x="150.0" y="459" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#20364a">Оценки и предложения</text>
+<rect x="755" y="565" width="300" height="96" rx="8" fill="#fff" stroke="#445d70" stroke-width="2"/>
+<text x="905.0" y="601" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#20364a">PostgreSQL</text>
+<text x="905.0" y="629" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#20364a">Графики, задачи</text>
+<text x="905.0" y="652" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#20364a">и записи времени</text>
+<polyline points="286,128 405,128" fill="none" stroke="#445d70" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="560,176 560,237" fill="none" stroke="#445d70" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="715,285 776,285" fill="none" stroke="#445d70" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="496,333 496,395" fill="none" stroke="#445d70" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="650,333 650,360 905,360 905,395" fill="none" stroke="#445d70" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="405,443 286,443" fill="none" stroke="#445d70" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="905,491 905,565" fill="none" stroke="#445d70" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="325" y="111" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#20364a">HTTPS</text>
+<text x="325" y="426" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#20364a">HTTPS</text>
+<text x="920" y="545" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#20364a">SQL</text></svg>

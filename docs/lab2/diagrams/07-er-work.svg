@@ -1,55 +1,145 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1160" viewBox="0 0 1080 1160"><defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0 L10 4 L0 8 Z" fill="#42576a"/></marker></defs><rect width="100%" height="100%" fill="white"/>
-<text x="25" y="36" font-family="Arial,sans-serif" font-size="24" font-weight="bold" fill="#172b40">ER модель задачи и учёт времени</text>
-<rect x="25" y="75" width="490" height="264" rx="10" fill="#f2f7f7" stroke="#42576a" stroke-width="2"/>
-<text x="41" y="106" font-family="Arial,sans-serif" font-size="21" font-weight="bold" fill="#172b40">tasks</text>
-<text x="41" y="139" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">PK id uuid</text>
-<text x="41" y="166" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">FK team_id → teams</text>
-<text x="41" y="193" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">FK assignee_id → memberships</text>
-<text x="41" y="220" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">title, description text</text>
-<text x="41" y="247" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">estimate_minutes integer</text>
-<text x="41" y="274" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">due_date date</text>
-<text x="41" y="301" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">priority, status text</text>
-<rect x="25" y="405" width="490" height="236" rx="10" fill="#f2f7f7" stroke="#42576a" stroke-width="2"/>
-<text x="41" y="436" font-family="Arial,sans-serif" font-size="21" font-weight="bold" fill="#172b40">time_entries</text>
-<text x="41" y="469" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">PK id uuid</text>
-<text x="41" y="496" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">FK task_id → tasks</text>
-<text x="41" y="523" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">FK author_id → memberships</text>
-<text x="41" y="550" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">FK timer_id → timers NULL UNIQUE</text>
-<text x="41" y="577" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">start_at, end_at timestamptz</text>
-<text x="41" y="604" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">source text</text>
-<rect x="25" y="735" width="490" height="264" rx="10" fill="#f2f7f7" stroke="#42576a" stroke-width="2"/>
-<text x="41" y="766" font-family="Arial,sans-serif" font-size="21" font-weight="bold" fill="#172b40">ai_proposals</text>
-<text x="41" y="799" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">PK id uuid</text>
-<text x="41" y="826" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">FK requester_id → memberships</text>
-<text x="41" y="853" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">FK task_id → tasks</text>
-<text x="41" y="880" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">kind, status text</text>
-<text x="41" y="907" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">payload jsonb; explanation text</text>
-<text x="41" y="934" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">base_revision bigint</text>
-<text x="41" y="961" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">expires_at timestamptz</text>
-<rect x="590" y="75" width="490" height="152" rx="10" fill="#f2f7f7" stroke="#42576a" stroke-width="2"/>
-<text x="606" y="106" font-family="Arial,sans-serif" font-size="21" font-weight="bold" fill="#172b40">task_days</text>
-<text x="606" y="139" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">PK FK task_id → tasks</text>
-<text x="606" y="166" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">PK date date</text>
-<text x="606" y="193" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">planned_minutes integer</text>
-<rect x="590" y="405" width="490" height="208" rx="10" fill="#f2f7f7" stroke="#42576a" stroke-width="2"/>
-<text x="606" y="436" font-family="Arial,sans-serif" font-size="21" font-weight="bold" fill="#172b40">timers</text>
-<text x="606" y="469" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">PK id uuid</text>
-<text x="606" y="496" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">FK member_id → memberships</text>
-<text x="606" y="523" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">FK task_id → tasks</text>
-<text x="606" y="550" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">started_at timestamptz</text>
-<text x="606" y="577" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">stopped_at timestamptz NULL</text>
-<rect x="590" y="735" width="490" height="208" rx="10" fill="#f2f7f7" stroke="#42576a" stroke-width="2"/>
-<text x="606" y="766" font-family="Arial,sans-serif" font-size="21" font-weight="bold" fill="#172b40">notifications</text>
-<text x="606" y="799" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">PK id uuid</text>
-<text x="606" y="826" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">FK recipient_id → memberships</text>
-<text x="606" y="853" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">dedup_key text UNIQUE</text>
-<text x="606" y="880" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">type text; payload jsonb</text>
-<text x="606" y="907" font-family="Arial,sans-serif" font-size="19" font-weight="normal" fill="#172b40">created_at, read_at timestamptz</text>
-<polyline points="515,317 535,317 535,205 590,205" fill="none" stroke="#42576a" stroke-width="2"/>
-<text x="405" y="309" font-family="Arial,sans-serif" font-size="18" font-weight="bold" fill="#172b40">1</text>
-<text x="1025" y="223" font-family="Arial,sans-serif" font-size="18" font-weight="bold" fill="#172b40">0..*</text>
-<polyline points="515,317 540,317 540,591 590,591" fill="none" stroke="#42576a" stroke-width="2"/>
-<text x="405" y="309" font-family="Arial,sans-serif" font-size="18" font-weight="bold" fill="#172b40">1</text>
-<text x="1025" y="609" font-family="Arial,sans-serif" font-size="18" font-weight="bold" fill="#172b40">0..*</text>
-<text x="25" y="1115" font-family="Arial,sans-serif" font-size="18" font-weight="normal" fill="#172b40">Остальные FK направлены к сущностям первого листа; полная кратность приведена в документе.</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="939" viewBox="0 0 1100 939"><title>График и план задач</title>
+<defs><marker id="arrow" viewBox="0 0 12 10" markerWidth="11" markerHeight="10" refX="11" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L11 5 L0 10 z" fill="#445d70"/></marker></defs>
+<rect width="1100" height="939" fill="white"/>
+<text x="16" y="34" text-anchor="start" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#20364a">График и план задач</text>
+<g data-entity="weekly_intervals" data-reference="false">
+<rect x="16" y="65" width="304" height="209" rx="4" fill="#ffffff" stroke="#445d70" stroke-width="2"/>
+<rect x="16" y="65" width="304" height="64" rx="4" fill="#dce9e9" stroke="#445d70" stroke-width="2"/>
+<text x="28" y="93" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#20364a">Рабочий интервал</text>
+<text x="29" y="117" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#20364a">weekly_intervals</text>
+<text x="28" y="153" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#30655e">PK</text>
+<text x="90" y="153" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#20364a">id</text>
+<text x="28" y="180" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#30655e">FK</text>
+<text x="90" y="180" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#20364a">member_id</text>
+<text x="90" y="207" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#20364a">weekday</text>
+<text x="90" y="234" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#20364a">start_minute</text>
+<text x="90" y="261" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#20364a">end_minute</text>
+</g>
+<g data-entity="memberships" data-reference="true">
+<rect x="399" y="65" width="304" height="101" rx="4" fill="#ffffff" stroke="#445d70" stroke-width="2"/>
+<rect x="399" y="65" width="304" height="64" rx="4" fill="#edf2f2" stroke="#445d70" stroke-width="2"/>
+<text x="411" y="93" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#20364a">Участник команды</text>
+<text x="412" y="117" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#20364a">memberships · ссылка</text>
+<text x="411" y="153" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#30655e">PK</text>
+<text x="473" y="153" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#20364a">id</text>
+</g>
+<g data-entity="date_changes" data-reference="false">
+<rect x="781" y="65" width="304" height="236" rx="4" fill="#ffffff" stroke="#445d70" stroke-width="2"/>
+<rect x="781" y="65" width="304" height="64" rx="4" fill="#dce9e9" stroke="#445d70" stroke-width="2"/>
+<text x="793" y="93" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#20364a">Изменение на дату</text>
+<text x="794" y="117" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#20364a">date_changes</text>
+<text x="793" y="153" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#30655e">PK</text>
+<text x="855" y="153" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#20364a">id</text>
+<text x="793" y="180" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#30655e">FK</text>
+<text x="855" y="180" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#20364a">member_id</text>
+<text x="855" y="207" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#20364a">date, kind</text>
+<text x="855" y="234" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#20364a">full_day</text>
+<text x="855" y="261" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#20364a">start_minute</text>
+<text x="855" y="288" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#20364a">end_minute</text>
+</g>
+<g data-entity="teams" data-reference="true">
+<rect x="16" y="403" width="304" height="101" rx="4" fill="#ffffff" stroke="#445d70" stroke-width="2"/>
+<rect x="16" y="403" width="304" height="64" rx="4" fill="#edf2f2" stroke="#445d70" stroke-width="2"/>
+<text x="28" y="431" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#20364a">Команда</text>
+<text x="29" y="455" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#20364a">teams · ссылка</text>
+<text x="28" y="491" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#30655e">PK</text>
+<text x="90" y="491" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#20364a">id</text>
+</g>
+<g data-entity="tasks" data-reference="false">
+<rect x="399" y="347" width="304" height="290" rx="4" fill="#ffffff" stroke="#445d70" stroke-width="2"/>
+<rect x="399" y="347" width="304" height="64" rx="4" fill="#dce9e9" stroke="#445d70" stroke-width="2"/>
+<text x="411" y="375" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#20364a">Задача</text>
+<text x="412" y="399" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#20364a">tasks</text>
+<text x="411" y="435" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#30655e">PK</text>
+<text x="473" y="435" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#20364a">id</text>
+<text x="411" y="462" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#30655e">FK</text>
+<text x="473" y="462" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#20364a">team_id</text>
+<text x="411" y="489" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#30655e">FK</text>
+<text x="473" y="489" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#20364a">assignee_id</text>
+<text x="411" y="516" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#30655e">FK</text>
+<text x="473" y="516" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#20364a">priority_code</text>
+<text x="411" y="543" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#30655e">FK</text>
+<text x="473" y="543" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#20364a">status_code</text>
+<text x="473" y="570" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#20364a">title, description</text>
+<text x="473" y="597" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#20364a">estimate_minutes</text>
+<text x="473" y="624" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#20364a">due_date</text>
+</g>
+<g data-entity="priority_levels" data-reference="false">
+<rect x="781" y="364" width="304" height="155" rx="4" fill="#ffffff" stroke="#445d70" stroke-width="2"/>
+<rect x="781" y="364" width="304" height="64" rx="4" fill="#dce9e9" stroke="#445d70" stroke-width="2"/>
+<text x="793" y="392" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#20364a">Уровень приоритета</text>
+<text x="794" y="416" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#20364a">priority_levels</text>
+<text x="793" y="452" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#30655e">PK</text>
+<text x="855" y="452" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#20364a">code</text>
+<text x="855" y="479" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#20364a">name</text>
+<text x="855" y="506" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#20364a">sort_order</text>
+</g>
+<g data-entity="task_statuses" data-reference="false">
+<rect x="781" y="555" width="304" height="128" rx="4" fill="#ffffff" stroke="#445d70" stroke-width="2"/>
+<rect x="781" y="555" width="304" height="64" rx="4" fill="#dce9e9" stroke="#445d70" stroke-width="2"/>
+<text x="793" y="583" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#20364a">Статус задачи</text>
+<text x="794" y="607" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#20364a">task_statuses</text>
+<text x="793" y="643" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#30655e">PK</text>
+<text x="855" y="643" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#20364a">code</text>
+<text x="855" y="670" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#20364a">name</text>
+</g>
+<g data-entity="task_days" data-reference="false">
+<rect x="399" y="743" width="304" height="155" rx="4" fill="#ffffff" stroke="#445d70" stroke-width="2"/>
+<rect x="399" y="743" width="304" height="64" rx="4" fill="#dce9e9" stroke="#445d70" stroke-width="2"/>
+<text x="411" y="771" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#20364a">Дневной план задачи</text>
+<text x="412" y="795" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#20364a">task_days</text>
+<text x="411" y="831" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#30655e">PK/FK</text>
+<text x="473" y="831" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#20364a">task_id</text>
+<text x="411" y="858" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#30655e">PK</text>
+<text x="473" y="858" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#20364a">date</text>
+<text x="473" y="885" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#20364a">planned_minutes</text>
+</g>
+<g data-parent="memberships" data-child="weekly_intervals" data-fk="member_id"><title>weekly_intervals.member_id → memberships</title>
+<polyline points="399,146 359,146 359,173 320,173" fill="none" stroke="#445d70" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="391,154 391,138" fill="none" stroke="#445d70" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="384,154 384,138" fill="none" stroke="#445d70" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="321,181 335,173 321,165" fill="none" stroke="#445d70" stroke-width="2.6" stroke-linejoin="round"/>
+<circle cx="342" cy="173" r="4.8" fill="white" stroke="#445d70" stroke-width="2.5"/>
+</g>
+<g data-parent="memberships" data-child="date_changes" data-fk="member_id"><title>date_changes.member_id → memberships</title>
+<polyline points="703,146 742,146 742,173 781,173" fill="none" stroke="#445d70" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="711,138 711,154" fill="none" stroke="#445d70" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="718,138 718,154" fill="none" stroke="#445d70" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="780,165 766,173 780,181" fill="none" stroke="#445d70" stroke-width="2.6" stroke-linejoin="round"/>
+<circle cx="759" cy="173" r="4.8" fill="white" stroke="#445d70" stroke-width="2.5"/>
+</g>
+<g data-parent="memberships" data-child="tasks" data-fk="assignee_id"><title>tasks.assignee_id → memberships</title>
+<polyline points="550,166 550,347" fill="none" stroke="#445d70" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="558,174 542,174" fill="none" stroke="#445d70" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="558,181 542,181" fill="none" stroke="#445d70" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="558,346 550,332 542,346" fill="none" stroke="#445d70" stroke-width="2.6" stroke-linejoin="round"/>
+<circle cx="550" cy="325" r="4.8" fill="white" stroke="#445d70" stroke-width="2.5"/>
+</g>
+<g data-parent="teams" data-child="tasks" data-fk="team_id"><title>tasks.team_id → teams</title>
+<polyline points="320,484 359,484 359,455 399,455" fill="none" stroke="#445d70" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="328,476 328,492" fill="none" stroke="#445d70" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="335,476 335,492" fill="none" stroke="#445d70" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="398,447 384,455 398,463" fill="none" stroke="#445d70" stroke-width="2.6" stroke-linejoin="round"/>
+<circle cx="377" cy="455" r="4.8" fill="white" stroke="#445d70" stroke-width="2.5"/>
+</g>
+<g data-parent="task_statuses" data-child="tasks" data-fk="status_code"><title>tasks.status_code → task_statuses</title>
+<polyline points="781,636 742,636 742,536 703,536" fill="none" stroke="#445d70" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="773,644 773,628" fill="none" stroke="#445d70" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="766,644 766,628" fill="none" stroke="#445d70" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="704,544 718,536 704,528" fill="none" stroke="#445d70" stroke-width="2.6" stroke-linejoin="round"/>
+<circle cx="725" cy="536" r="4.8" fill="white" stroke="#445d70" stroke-width="2.5"/>
+</g>
+<g data-parent="priority_levels" data-child="tasks" data-fk="priority_code"><title>tasks.priority_code → priority_levels</title>
+<polyline points="781,445 742,445 742,509 703,509" fill="none" stroke="#445d70" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="773,453 773,437" fill="none" stroke="#445d70" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="766,453 766,437" fill="none" stroke="#445d70" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="704,517 718,509 704,501" fill="none" stroke="#445d70" stroke-width="2.6" stroke-linejoin="round"/>
+<circle cx="725" cy="509" r="4.8" fill="white" stroke="#445d70" stroke-width="2.5"/>
+</g>
+<g data-parent="tasks" data-child="task_days" data-fk="task_id"><title>task_days.task_id → tasks</title>
+<polyline points="550,637 550,743" fill="none" stroke="#445d70" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="558,645 542,645" fill="none" stroke="#445d70" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="558,652 542,652" fill="none" stroke="#445d70" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="558,742 550,728 542,742" fill="none" stroke="#445d70" stroke-width="2.6" stroke-linejoin="round"/>
+<circle cx="550" cy="721" r="4.8" fill="white" stroke="#445d70" stroke-width="2.5"/>
+</g></svg>

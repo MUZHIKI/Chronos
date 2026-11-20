@@ -3,13 +3,14 @@
 <rect x="1" y="1" width="1078" height="778" rx="4" fill="white" stroke="#777777"/>
 <rect x="1" y="1" width="1078" height="65" rx="4" fill="#eeeeee" stroke="#777777"/>
 <text x="22" y="42" font-family="Arial, sans-serif" font-size="25" fill="#222222" font-weight="bold">CHRONOS</text>
-<text x="720" y="41" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="normal">Сотрудник · Выход</text>
+<text x="720" y="41" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="normal">Руководитель · Выход</text>
 <rect x="1" y="66" width="210" height="713" rx="4" fill="#f7f7f7" stroke="#777777"/>
 <text x="20" y="115" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="normal">План недели</text>
 <text x="20" y="170" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="normal">Мой график</text>
 <rect x="10" y="197" width="190" height="43" rx="4" fill="#dddddd" stroke="#777777"/>
 <text x="20" y="225" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="bold">Задачи</text>
 <text x="20" y="280" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="normal">Учёт времени</text>
+<text x="20" y="335" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="normal">Команда</text>
 <text x="236" y="112" font-family="Arial, sans-serif" font-size="27" fill="#222222" font-weight="bold">Задача CHR-12</text>
 <text x="236" y="157" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">Название</text>
 <rect x="236" y="167" width="800" height="43" rx="4" fill="#fafafa" stroke="#777777"/>
@@ -22,7 +23,7 @@
 <text x="246" y="353" font-family="Arial, sans-serif" font-size="22" fill="#222222" font-weight="normal">5,00</text>
 <text x="501" y="313" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">Срок</text>
 <rect x="501" y="323" width="255" height="43" rx="4" fill="#fafafa" stroke="#777777"/>
-<text x="511" y="353" font-family="Arial, sans-serif" font-size="22" fill="#222222" font-weight="normal">23.10.2026</text>
+<text x="511" y="353" font-family="Arial, sans-serif" font-size="22" fill="#222222" font-weight="normal">Пятница</text>
 <text x="777" y="313" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">Исполнитель</text>
 <rect x="777" y="323" width="259" height="43" rx="4" fill="#fafafa" stroke="#777777"/>
 <text x="787" y="353" font-family="Arial, sans-serif" font-size="22" fill="#222222" font-weight="normal">Владимир</text>
@@ -37,15 +38,15 @@
 <rect x="236" y="468" width="190" height="49" rx="4" fill="#eeeeee" stroke="#777777"/>
 <text x="246" y="500" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="bold">Дневной план</text>
 <rect x="426" y="468" width="122" height="49" rx="4" fill="#eeeeee" stroke="#777777"/>
-<text x="436" y="500" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="bold">Пн 19</text>
+<text x="436" y="500" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="bold">Пн</text>
 <rect x="548" y="468" width="122" height="49" rx="4" fill="#eeeeee" stroke="#777777"/>
-<text x="558" y="500" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="bold">Вт 20</text>
+<text x="558" y="500" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="bold">Вт</text>
 <rect x="670" y="468" width="122" height="49" rx="4" fill="#eeeeee" stroke="#777777"/>
-<text x="680" y="500" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="bold">Ср 21</text>
+<text x="680" y="500" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="bold">Ср</text>
 <rect x="792" y="468" width="122" height="49" rx="4" fill="#eeeeee" stroke="#777777"/>
-<text x="802" y="500" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="bold">Чт 22</text>
+<text x="802" y="500" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="bold">Чт</text>
 <rect x="914" y="468" width="122" height="49" rx="4" fill="#eeeeee" stroke="#777777"/>
-<text x="924" y="500" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="bold">Пт 23</text>
+<text x="924" y="500" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="bold">Пт</text>
 <rect x="236" y="517" width="190" height="49" rx="4" fill="#ffffff" stroke="#777777"/>
 <text x="246" y="549" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">5 ч из 5 ч</text>
 <rect x="426" y="517" width="122" height="49" rx="4" fill="#ffffff" stroke="#777777"/>
@@ -58,11 +59,13 @@
 <text x="802" y="549" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">1 ч</text>
 <rect x="914" y="517" width="122" height="49" rx="4" fill="#ffffff" stroke="#777777"/>
 <text x="924" y="549" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">1 ч</text>
-<text x="236" y="609" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="normal">Доля задачи в неделе: 5 / 16 = 31,3% · зелёный.</text>
+<text x="236" y="609" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="normal">Доля задачи в неделе: 5 / 16 = 31,25% · зелёный.</text>
 <text x="236" y="640" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="normal">Общая загрузка с этой задачей: 125% · красный.</text>
 <text x="236" y="671" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="normal">Среда: доступно 0 ч, план 2 ч; есть перегрузка.</text>
-<rect x="236" y="703" width="410" height="43" rx="4" fill="#dddddd" stroke="#777777"/>
-<text x="248" y="732" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="bold">Проверить и сохранить</text>
-<rect x="670" y="703" width="366" height="43" rx="4" fill="#ffffff" stroke="#777777"/>
-<text x="682" y="732" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="normal">Отмена</text>
+<rect x="236" y="703" width="240" height="43" rx="4" fill="#ffffff" stroke="#777777"/>
+<text x="248" y="732" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="normal">Проверить план</text>
+<rect x="490" y="703" width="340" height="43" rx="4" fill="#dddddd" stroke="#777777"/>
+<text x="502" y="732" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="bold">Подтвердить сохранение</text>
+<rect x="844" y="703" width="192" height="43" rx="4" fill="#ffffff" stroke="#777777"/>
+<text x="856" y="732" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="normal">Отменить</text>
 </svg>

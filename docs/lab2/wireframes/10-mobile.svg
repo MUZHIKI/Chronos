@@ -5,19 +5,19 @@
 <rect x="60" y="83" width="360" height="655" rx="4" fill="#fafafa" stroke="#777777"/>
 <rect x="60" y="83" width="360" height="57" rx="4" fill="#eeeeee" stroke="#777777"/>
 <text x="75" y="120" font-family="Arial, sans-serif" font-size="22" fill="#222222" font-weight="bold">☰  Chronos</text>
-<text x="76" y="177" font-family="Arial, sans-serif" font-size="25" fill="#222222" font-weight="bold">19–25 октября</text>
+<text x="76" y="177" font-family="Arial, sans-serif" font-size="25" fill="#222222" font-weight="bold">Выбранная неделя</text>
 <text x="76" y="221" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">Доступно 16 ч · план 20 ч</text>
 <text x="76" y="253" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">Дефицит 4 ч · 125% красный</text>
 <rect x="76" y="284" width="328" height="43" rx="4" fill="#dddddd" stroke="#777777"/>
 <text x="88" y="313" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="bold">Создать задачу</text>
 <rect x="76" y="352" width="328" height="87" rx="4" fill="white" stroke="#777777"/>
-<text x="88" y="383" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="bold">Пн 19 · перегрузка</text>
+<text x="88" y="383" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="bold">Пн · перегрузка</text>
 <text x="88" y="417" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">4 ч доступно / 5 ч план</text>
 <rect x="76" y="456" width="328" height="87" rx="4" fill="white" stroke="#777777"/>
-<text x="88" y="487" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="bold">Вт 20 · перегрузка</text>
+<text x="88" y="487" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="bold">Вт · перегрузка</text>
 <text x="88" y="521" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">4 ч доступно / 5 ч план</text>
 <rect x="76" y="560" width="328" height="87" rx="4" fill="white" stroke="#777777"/>
-<text x="88" y="591" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="bold">Ср 21 · перегрузка</text>
+<text x="88" y="591" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="bold">Ср · перегрузка</text>
 <text x="88" y="625" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">0 ч доступно / 2 ч план</text>
 <text x="76" y="696" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="normal">Открыть день → задачи</text>
 <text x="474" y="169" font-family="Arial, sans-serif" font-size="22" fill="#222222" font-weight="normal">Таблица превращается в карточки.</text>
