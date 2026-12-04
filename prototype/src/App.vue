@@ -784,7 +784,7 @@ function reload() {
       <span class="brand">Chronos</span>
     </div>
     <div v-if="session" class="session">
-      <span class="session-person">{{ actor.name }}</span>
+      <span v-if="actor.name !== role" class="session-person">{{ actor.name }}</span>
       <span v-if="role">{{ role }}</span>
       <select v-if="session.teams.length > 1" :value="session.team?.id" aria-label="Текущая команда" :disabled="busy" @change="switchTeam">
         <option v-for="team in session.teams" :key="team.id" :value="team.id">{{ team.name }}</option>

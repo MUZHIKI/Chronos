@@ -1,0 +1,53 @@
+@startuml
+hide footbox
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam shadowing false
+skinparam sequence {
+  ArrowColor #253D57
+  ActorBorderColor #253D57
+  LifeLineBorderColor #60758A
+  ParticipantBorderColor #253D57
+  ParticipantBackgroundColor #EAF1F7
+  GroupBorderColor #6B8299
+  GroupBackgroundColor #F4F7FA
+}
+actor Сотрудник as Staff
+participant "Интерфейс\nVue" as Vue
+box "Laravel" #F5F8FB
+participant "HTTP API\nи права" as API
+participant "TimeService" as Time
+end box
+database "PostgreSQL" as DB
+
+Staff -> Vue : Запустить таймер для задачи
+Vue -> API : POST /timers\ntask_id, Idempotency-Key
+API -> API : Проверить сессию, CSRF и роль
+API -> Time : start(участник, задача, ключ)
+Time -> DB : BEGIN, зафиксировать права команды,\nзаблокировать владельца FOR UPDATE
+alt тот же ключ и задача
+  DB --> Time : Существующий таймер
+  Time --> API : Исходный результат запуска
+else таймер уже активен или ключ занят
+  Time --> API : 409, запуск отклонён
+else задача доступна и таймера нет
+  Time -> DB : Сохранить таймер и начало, COMMIT
+  Time --> API : Таймер сохранён
+end
+API --> Vue : 201 или 409
+
+Staff -> Vue : Остановить и записать
+Vue -> API : POST /timers/{id}/stop\nIdempotency-Key
+API -> Time : stop(участник, timer_id)
+Time -> DB : BEGIN, заблокировать владельца,\nпрочитать таймер в текущей команде
+alt таймер уже остановлен
+  DB --> Time : Строка по уникальному timer_id
+else таймер активен
+  Time -> DB : Записать конец и факт, COMMIT
+  DB --> Time : Одна запись времени
+end
+Time --> API : Запись с автором и длительностью
+API --> Vue : 200 после фиксации результата
+Vue --> Staff : Обновить факт и отклонение
+@enduml

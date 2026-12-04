@@ -1,0 +1,58 @@
+@startuml
+hide footbox
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam shadowing false
+skinparam sequence {
+  ArrowColor #253D57
+  ActorBorderColor #253D57
+  LifeLineBorderColor #60758A
+  ParticipantBorderColor #253D57
+  ParticipantBackgroundColor #EAF1F7
+  GroupBorderColor #6B8299
+  GroupBackgroundColor #F4F7FA
+}
+actor Руководитель as Manager
+participant "Интерфейс\nVue" as Vue
+box "Laravel" #F5F8FB
+participant "Шлюз ИИ" as AI
+participant "PlanService" as Plan
+participant "Расчёт\nзагрузки" as Calc
+end box
+database "PostgreSQL" as DB
+
+Manager -> Vue : Запросить рекомендацию
+Vue -> AI : POST /ai/plans\nзадача, дата, revision r
+AI -> DB : Прочитать контекст команды\nв пределах роли руководителя
+AI -> AI : Получить вариант из модели
+AI -> Plan : Предпросмотр варианта с r
+Plan -> Calc : Затронутые дни и исполнители
+Calc -> DB : График, изменения, дневной план
+Calc --> Plan : Доступность и план по дням
+Plan --> AI : Срок, дефицит до и после
+AI -> DB : Сохранить вариант с версией r
+AI --> Vue : 201, допустимость и пояснение
+Vue --> Manager : Сравнение по дням
+
+opt руководитель подтвердил показанный вариант
+  Manager -> Vue : Сохранить выбранный вариант
+  Vue -> Plan : POST /ai/proposals/{id}/confirm\nconfirmed, expected_revision r
+  Plan -> DB : Начать транзакцию, заблокировать\nстроку команды FOR UPDATE
+  DB --> Plan : Текущая версия, роли
+  alt версия ≠ r или вариант просрочен
+    Plan --> Vue : 409, запросить свежий расчёт
+  else версия совпала, срок действия не истёк
+    Plan -> Calc : Повторить расчёт по дням
+    Calc -> DB : Прочитать данные под блокировкой
+    Calc --> Plan : Срок и дневные дефициты до/после
+    alt дата позже срока или дефицит вырос
+      Plan --> Vue : 422, вариант отклонён
+    else условия соблюдены
+      Plan -> DB : Записать задачу и дни,\nувеличить revision, COMMIT
+      Plan --> Vue : 200, задача и revision r+1
+      Vue --> Manager : Обновить сводку команды
+    end
+  end
+end
+@enduml

@@ -31,6 +31,7 @@ async function nav(page, name) {
 async function signIn(page, role) {
   await page.getByLabel('Email', { exact: true }).fill(accounts[role] + '@chronos.test');
   await page.getByLabel('Пароль', { exact: true }).fill(password);
+  if (videoDir && !checkOnly && !checkFailure) await wait(900);
   await button(page, 'Войти').click();
   const roleLabel = { employee: 'Сотрудник', manager: 'Руководитель', admin: 'Администратор' }[role];
   await page.locator('.session > span:not(.session-person)').filter({ hasText: roleLabel }).waitFor();
@@ -52,6 +53,9 @@ async function atWidth(page, width, title) {
     await page.screenshot({ path: join(screenshots, `schedule-${width}.png`) });
   }
 }
+async function reveal(locator) {
+  await locator.evaluate(element => element.scrollIntoView({ block: 'center', inline: 'nearest' }));
+}
 async function showCaption(page, title, text, delay = 3200) {
   if (!videoDir || checkOnly) return;
   await page.evaluate(({ title, text }) => {
@@ -64,6 +68,7 @@ async function showCaption(page, title, text, delay = 3200) {
         + 'font:17px/1.35 Arial,sans-serif;pointer-events:none;box-shadow:0 6px 24px #0003;';
       box.append(document.createElement('strong'), document.createElement('div'));
       document.body.append(box);
+      document.body.style.paddingBottom = '105px';
     }
     box.firstChild.style.cssText = 'display:block;font-size:20px;margin-bottom:3px';
     box.firstChild.textContent = title;
@@ -166,6 +171,7 @@ try {
     await page.getByLabel('Конец', { exact: true }).fill('12:00');
     await button(page, 'Сводка изменения').click();
     await page.getByText('Сводка изменения по дате и неделе', { exact: true }).waitFor();
+    await reveal(page.getByText('Сводка изменения по дате и неделе', { exact: true }));
     await showCaption(page, 'Разовые часы на выбранную среду', 'Сервер посчитал неделю до и после. Доступность 16 → 19 ч, дефицит 4 → 1 ч.', 5400);
     const startChange = performance.now();
     await button(page, 'Сохранить изменение на дату').click();
@@ -189,12 +195,14 @@ try {
     await page.getByLabel('Весь день', { exact: true }).check();
     await button(page, 'Сводка изменения').click();
     await page.getByText('Сводка изменения по дате и неделе', { exact: true }).waitFor();
+    await reveal(page.getByText('Сводка изменения по дате и неделе', { exact: true }));
     await showCaption(page, 'Отсутствие на дату', 'Предпросмотр полного отсутствия обнуляет часы понедельника. Отмена сохраняет исходный график.');
     await button(page, 'Отменить правку').click();
     await nav(page, 'Задачи');
     await page.getByRole('columnheader', { name: 'Приоритет', exact: true }).waitFor();
     await button(page, /Рабочая область/).click();
     await page.getByText('Остаток до срока с начала выбранной недели').waitFor();
+    await reveal(page.getByRole('heading', { name: 'Загрузка исполнителя с этой задачей' }));
     await showCaption(page, 'Карточка задачи', 'Видны оценка, дневные часы, доля задачи и общая нагрузка. Остаток до срока показан рядом.', 4200);
     await page.getByLabel('Оценка, ч', { exact: true }).fill('21');
     await button(page, 'Сводка плана').click();
@@ -216,6 +224,7 @@ try {
     await cells.nth(2).fill('1');
     await button(page, 'Сводка плана').click();
     await heading(page, 'Сводка дневного плана');
+    await reveal(page.locator('.compare-sheet'));
     await showCaption(page, 'Создание задачи', 'Оценка 1 ч распределена на среду. Сводка показывает влияние на текущую загрузку.');
     await button(page, 'Сохранить задачу и план').click();
     await feedback(page, 'Задача сохранена');
@@ -228,7 +237,7 @@ try {
     await heading(page, 'Мой план недели');
     await nav(page, 'Учёт времени');
     await page.getByText(/Идёт запись/).waitFor();
-    await showCaption(page, 'Восстановление активного таймера', 'После перезагрузки сервер вернул тот же активный таймер. Теперь остановим его.', 4800);
+    await showCaption(page, 'Восстановление активного таймера', 'После перезагрузки сервер вернул тот же активный таймер. Остановим его после 20 секунд работы.', 15700);
     await button(page, 'Остановить и записать').click();
     await feedback(page, 'Таймер остановлен');
     await page.getByText('Запись таймера', { exact: true }).waitFor();
@@ -247,6 +256,7 @@ try {
     await page.getByText('Остаток до срока с начала выбранной недели').waitFor();
     await button(page, 'Сводка плана').click();
     await heading(page, 'Сводка дневного плана');
+    await reveal(page.locator('.compare-sheet'));
     await showCaption(page, 'Смена исполнителя', 'Сводка сравнивает затронутые дни у обоих участников до сохранения.', 5000);
     await button(page, 'Сохранить задачу и план').click();
     await feedback(page, 'Задача сохранена');
@@ -255,6 +265,7 @@ try {
     await signIn(page, 'admin');
     await heading(page, 'Участники и роли');
     assert.equal(await button(page, 'Задачи').count(), 0);
+    await button(page, 'Показать всех участников').click();
     await showCaption(page, 'Рабочая область администратора', 'Администратору доступны участники, назначение ролей и приглашения.', 5000);
     assert.deepEqual(exceptions, []);
     const video = page.video();

@@ -1,0 +1,84 @@
+{
+  "start_utc": "2026-12-04T11:00:39.869Z",
+  "duration_seconds": 600,
+  "elapsed_seconds": 600.025,
+  "virtual_users": 100,
+  "think_time_ms": [
+    850,
+    1500
+  ],
+  "requests": 60639,
+  "p95_ms": 11.84,
+  "max_ms": 117.33,
+  "errors": 0,
+  "error_rate_percent": 0,
+  "failures": {},
+  "endpoints": {
+    "capacity": {
+      "requests": 5052,
+      "p95_ms": 12.02,
+      "max_ms": 74.81
+    },
+    "date-changes": {
+      "requests": 5055,
+      "p95_ms": 10.33,
+      "max_ms": 83.15
+    },
+    "plan-preview": {
+      "requests": 5056,
+      "p95_ms": 13.56,
+      "max_ms": 75.04
+    },
+    "schedule": {
+      "requests": 5054,
+      "p95_ms": 10.06,
+      "max_ms": 48.07
+    },
+    "session": {
+      "requests": 3787,
+      "p95_ms": 9.71,
+      "max_ms": 117.33
+    },
+    "task": {
+      "requests": 5052,
+      "p95_ms": 11.45,
+      "max_ms": 89.32
+    },
+    "tasks": {
+      "requests": 5049,
+      "p95_ms": 12.11,
+      "max_ms": 58.98
+    },
+    "team-capacity": {
+      "requests": 1264,
+      "p95_ms": 12.26,
+      "max_ms": 91.29
+    },
+    "time-create": {
+      "requests": 5054,
+      "p95_ms": 11.75,
+      "max_ms": 64.4
+    },
+    "time-delete": {
+      "requests": 5054,
+      "p95_ms": 10.01,
+      "max_ms": 35.53
+    },
+    "time-entries": {
+      "requests": 5055,
+      "p95_ms": 11.55,
+      "max_ms": 67.02
+    },
+    "time-update": {
+      "requests": 5054,
+      "p95_ms": 10.62,
+      "max_ms": 49.2
+    },
+    "timers-active": {
+      "requests": 5053,
+      "p95_ms": 10.41,
+      "max_ms": 113.79
+    }
+  },
+  "thresholds_passed": true
+}
