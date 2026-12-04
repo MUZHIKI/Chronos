@@ -1,0 +1,21 @@
+{
+	admin off
+	skip_install_trust
+}
+
+{$CHRONOS_SITE:https://localhost:8443} {
+	bind {$CHRONOS_BIND:0.0.0.0}
+	root * "{$CHRONOS_WEBROOT:/var/www/chronos/public}"
+	tls internal {
+		protocols tls1.2 tls1.3
+	}
+	encode zstd gzip
+	@assets path /client/assets/*
+	handle @assets {
+		file_server
+	}
+	handle {
+		header Cache-Control "no-store"
+		php_fastcgi {$CHRONOS_FPM:app:9000}
+	}
+}

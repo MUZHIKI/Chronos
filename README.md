@@ -1,2 +1,8 @@
 # Chronos
-System of planning and monitoring working hours based on an individual work schedule
+
+Chronos связывает индивидуальный график, дневной план задач и фактически отработанное время. Клиент на Vue 3 обращается к API Laravel, рабочие данные хранятся в PostgreSQL.
+
+- [Лабораторная работа 1 — спецификация](<docs/Лр 1.docx>)
+- [Лабораторная работа 2 — архитектура и макеты](docs/lab2/architecture.md)
+- [Лабораторная работа 3 — отчёт](<3 лаб/Chronos_ЛР3.docx>)
+- [Запуск, учебные учётные записи и тесты](server/README.md)

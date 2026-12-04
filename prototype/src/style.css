@@ -121,14 +121,8 @@ summary { cursor: pointer; }
 .sidebar nav { display: grid; gap: 12px; }
 .sidebar nav button { width: 100%; border-color: transparent; background: transparent; text-align: left; }
 .sidebar nav button.active { background: #dedede; border-color: var(--border); font-weight: 700; }
-.demo-settings {
-  border-top: 1px solid var(--line);
-  margin: 26px 5px 0;
-  padding: 10px 4px 0;
-  color: var(--muted);
-  font-size: .875rem;
-}
-.demo-settings .checkline, .demo-settings button { margin-top: 9px; }
+.sidebar .reload-link { margin: 18px 5px 0; color: var(--muted); font-size: .875rem; }
+.session select { width: auto; max-width: 180px; }
 .checkline { display: flex; align-items: center; gap: 8px; }
 .main-area {
   width: 100%;
@@ -310,7 +304,6 @@ summary { cursor: pointer; }
   .sidebar { display: none; border-right: 0; border-bottom: 1px solid var(--border); padding: 12px 16px; }
   .menu-open .sidebar { display: block; }
   .sidebar nav { grid-template-columns: 1fr 1fr; gap: 5px; }
-  .demo-settings { margin-top: 12px; }
   .main-area { padding: 21px 20px 28px; }
 }
 @media (max-width: 540px) {
