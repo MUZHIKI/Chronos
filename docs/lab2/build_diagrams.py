@@ -69,6 +69,41 @@ def structure():
     d.save("01-structure")
 
 
+def system_tree():
+    d = Diagram(1080, 710, "Дерево состава Chronos")
+    branches = [
+        ("Веб-интерфейс", ["План недели и график", "Задачи и оценка", "Команда и корректировка",
+                            "Учёт времени", "Участники и роли"]),
+        ("Серверная часть", ["Вход и проверка прав", "Графики и задачи", "Расчёт загрузки",
+                             "Учёт времени", "Команда и роли", "Шлюз ИИ"]),
+    ]
+    centers = [292, 788]
+    d.path([(540, 96), (540, 131)])
+    d.path([(centers[0], 131), (centers[-1], 131)])
+    for center in centers:
+        d.path([(center, 131), (center, 169)])
+    d.rect(390, 18, 300, 78, "#dce9ee")
+    d.text(540, 53, "Chronos", 30, True, "middle")
+    d.text(540, 78, "Система планирования", 19, align="middle")
+
+    for center, (name, modules) in zip(centers, branches):
+        left = center - 212
+        first_y = 288
+        step = 66
+        row_height = 52
+        trunk = left + 16
+        last_midpoint = first_y + step * (len(modules) - 1) + row_height // 2
+        d.path([(center, 235), (center, 260), (trunk, 260), (trunk, last_midpoint)])
+        d.rect(left, 169, 424, 66)
+        d.text(center, 210, name, 23, True, "middle")
+        for index, module in enumerate(modules):
+            y = first_y + step * index
+            d.path([(trunk, y + row_height // 2), (left + 38, y + row_height // 2)])
+            d.rect(left + 38, y, 386, row_height, "#fff")
+            d.text(left + 54, y + 33, module, 22)
+    d.save("01b-system-tree")
+
+
 def use_cases():
     d = Diagram(1050, 790, "Варианты использования Chronos")
     d.rect(312, 13, 718, 762, "#fff", 4)
@@ -94,66 +129,127 @@ def use_cases():
     d.save("02-usecase")
 
 
-def activity(name, title, steps, guards, branches):
-    """One initial node, one unlabelled decision and two distinct visible outcomes."""
-    d = Diagram(1060, 830, title)
-    d.dot(530, 20, 11)
-    y = 58
-    d.path([(530,32),(530,y)], True)
-    for i, (who, action) in enumerate(steps):
-        d.rect(214,y,632,70)
-        d.text(530,y+27,who,17,True,"middle","#38635f")
-        d.text(530,y+54,action,24,align="middle")
-        if i < len(steps)-1:
-            d.path([(530,y+70),(530,y+101)],True)
-        y += 101
-    decision_y = y-101+70+55
-    d.path([(530,decision_y-55),(530,decision_y-17)],True)
-    d.parts.append(f'<polygon points="530,{decision_y-17} 554,{decision_y} 530,{decision_y+17} 506,{decision_y}" fill="white" stroke="{LINE}" stroke-width="2.5"/>')
-    for x, start, guard, branch in zip([259,801],[506,554],guards,branches):
-        top = decision_y+62
-        d.path([(start,decision_y),(x,decision_y),(x,top)], True)
-        d.text((start+x)/2,decision_y-11,"["+guard+"]",20,True,"middle")
-        for i,(who,lines) in enumerate(branch):
-            by = top+i*104
-            d.rect(x-243,by,486,79, "#f1f6f7" if x==259 else "#f7f7f7")
-            d.text(x,by+22,who,16,True,"middle","#38635f")
-            for j,line in enumerate(lines):
-                d.text(x,by+47+24*j,line,22,align="middle")
-            if i < len(branch)-1: d.path([(x,by+79),(x,by+104)],True)
-        end = top+(len(branch)-1)*104+79+42
-        d.path([(x,end-42),(x,end-13)], True)
-        d.dot(x,end,13,"white")
-        d.dot(x,end,7)
-    d.height = max(decision_y+62+(len(b)-1)*104+79+42+22 for b in branches)
-    d.parts[2] = f'<rect width="{d.width}" height="{d.height}" fill="white"/>'
-    d.save(name)
+class Activity(Diagram):
+    USER = 250
+    SYSTEM = 750
+    BOX_HEIGHT = 64
+    DIAMOND_Y = 19
+
+    def __init__(self, height, title):
+        super().__init__(1000, height, title)
+        self.rect(12, 12, 976, height - 24, "#fff", 0)
+        self.rect(12, 12, 488, 48, "#edf2f2", 0)
+        self.rect(500, 12, 488, 48, "#edf2f2", 0)
+        self.path([(500, 60), (500, height - 12)])
+        self.text(self.USER, 44, "Руководитель", 24, True, "middle")
+        self.text(self.SYSTEM, 44, "Система Chronos", 24, True, "middle")
+
+    def action(self, x, y, *lines, width=384):
+        self.rect(x - width / 2, y, width, self.BOX_HEIGHT)
+        baseline = y + (40 if len(lines) == 1 else 28)
+        for index, line in enumerate(lines):
+            self.text(x, baseline + index * 24, line, 22, align="middle")
+
+    def initial(self, first_x, first_y):
+        self.dot(first_x, 86, 10)
+        self.path([(first_x, 97), (first_x, first_y)], True)
+
+    def final(self, x, previous_bottom, y):
+        self.path([(x, previous_bottom), (x, y - 14)], True)
+        self.dot(x, y, 14, "#fff")
+        self.dot(x, y, 7)
+
+    def next_action(self, from_x, from_y, to_x, to_y):
+        bottom = from_y + self.BOX_HEIGHT
+        mid = (bottom + to_y) / 2
+        points = [(from_x, bottom), (to_x, to_y)]
+        if from_x != to_x:
+            points = [(from_x, bottom), (from_x, mid), (to_x, mid), (to_x, to_y)]
+        self.path(points, True)
+
+    def decision(self, x, preceding_y, y):
+        self.path([(x, preceding_y + self.BOX_HEIGHT), (x, y - self.DIAMOND_Y)], True)
+        self.parts.append(f'<polygon points="{x},{y-19} {x+26},{y} {x},{y+19} {x-26},{y}" fill="#fff" stroke="{LINE}" stroke-width="2.5"/>')
+
+    def guard(self, points, label, label_x, label_y):
+        self.path(points, True)
+        # A white backing keeps guards readable over the separator between lanes.
+        width = len(label) * 10
+        self.rect(label_x - width / 2, label_y - 19, width, 23, "#fff", 0, "none")
+        self.text(label_x, label_y, "[" + label + "]", 19, True, "middle")
+
+
+def main_activity():
+    d = Activity(755, "Ручная смена исполнителя")
+    u, s = d.USER, d.SYSTEM
+    d.initial(u, 117)
+    d.action(u, 117, "Открыть перегруженный день", "и выбрать задачу")
+    d.action(u, 215, "Выбрать исполнителя и открыть", "сводку плана")
+    d.action(s, 313, "Проверить срок и права", "Показать загрузку до и после")
+    d.action(u, 411, "Сравнить загрузку участников")
+    d.next_action(u, 117, u, 215)
+    d.next_action(u, 215, s, 313)
+    d.next_action(s, 313, u, 411)
+    d.decision(u, 411, 527)
+    d.guard([(u, 546), (u, 609)], "отмена", 315, 581)
+    d.guard([(u + 26, 527), (s, 527), (s, 609)], "сохранить", 606, 514)
+    d.action(u, 609, "Вернуться к сводке команды")
+    d.action(s, 609, "Сохранить назначение", "и пересчитать загрузку")
+    d.final(u, 673, 712)
+    d.final(s, 673, 712)
+    d.save("03-activity-main")
+
+
+def recommendation_activity():
+    d = Activity(823, "Корректировка плана по рекомендации")
+    u, s = d.USER, d.SYSTEM
+    d.initial(u, 117)
+    d.action(u, 117, "Выбрать задачу и запросить", "вариант изменения")
+    d.action(s, 218, "Подобрать вариант и рассчитать", "загрузку участников по дням")
+    d.next_action(u, 117, s, 218)
+    d.decision(s, 218, 340)
+    d.guard([(s - 26, 340), (u, 340), (u, 411)], "вариант выполним", 562, 327)
+    d.guard([(s, 359), (s, 411)], "есть нарушение", 859, 390)
+    d.action(u, 411, "Сравнить план до и после")
+    d.action(s, 411, "Показать причину отказа", "и блокировать сохранение")
+    d.final(s, 475, 516)
+    d.decision(u, 411, 571)
+    d.guard([(u, 590), (u, 659)], "отмена", 313, 626)
+    d.guard([(u + 26, 571), (s, 571), (s, 659)], "подтвердить", 605, 558)
+    d.action(u, 659, "Вернуться к сводке команды")
+    d.action(s, 659, "Проверить актуальность плана", "Сохранить и пересчитать часы")
+    d.final(u, 723, 770)
+    d.final(s, 723, 770)
+    d.save("04-activity-alternative")
+
+
+def timeout_activity():
+    d = Activity(795, "Обработка тайм-аута рекомендации")
+    u, s = d.USER, d.SYSTEM
+    d.initial(u, 117)
+    d.action(u, 117, "Запросить вариант исправления", "перегрузки")
+    d.action(s, 219, "Обнаружить тайм-аут запроса", "к сервису ИИ")
+    d.action(s, 321, "Показать ошибку и оставить", "текущий план")
+    d.action(u, 423, "Выбрать следующее действие")
+    d.next_action(u, 117, s, 219)
+    d.next_action(s, 219, s, 321)
+    d.next_action(s, 321, u, 423)
+    d.decision(u, 423, 554)
+    d.guard([(u - 26, 554), (131, 554), (131, 648)], "править", 149, 540)
+    d.guard([(u + 26, 554), (369, 554), (369, 648)], "закрыть", 354, 540)
+    d.action(131, 648, "Открыть задачу", "для ручной правки", width=204)
+    d.action(369, 648, "Вернуться к", "сводке команды", width=204)
+    d.final(131, 712, 753)
+    d.final(369, 712, 753)
+    d.save("05-activity-exception")
 
 
 if __name__ == "__main__":
     structure()
+    system_tree()
     use_cases()
-    activity("03-activity-main","Основной сценарий корректировки плана",[
-        ("Руководитель","Открыть перегруженный день и выбрать задачу"),
-        ("Руководитель","Вручную выбрать нового исполнителя"),
-        ("Chronos","Проверить срок и показать часы обоих участников"),
-        ("Руководитель","Сравнить загрузку и выбрать действие")],
-        ["подтвердил","отменил"],[
-            [("Chronos",["Сохранить назначение","и пересчитать дневной план"]),("Руководитель",["Открыть сводку и увидеть","обновлённую загрузку"])],
-            [("Chronos",["Закрыть черновик и показать","прежнее назначение"])]])
-    activity("04-activity-alternative","Альтернативный сценарий с рекомендацией",[
-        ("Руководитель","Выбрать задачу и запросить вариант переноса"),
-        ("Chronos","Получить предложение и пересчитать затронутые дни"),
-        ("Chronos","Сопоставить даты со сроком и часы с доступностью")],
-        ["вариант допустим","есть нарушение"],[
-            [("Руководитель",["Сравнить часы до и после","и подтвердить вариант"]),("Chronos",["Повторно проверить план, сохранить","и показать новую загрузку"])],
-            [("Chronos",["Показать проблемный день и причину,","заблокировать подтверждение"]),("Руководитель",["Вернуться к выбору варианта","или открыть задачу для ручной правки"])]])
-    activity("05-activity-exception","Исключительный сценарий при отказе ИИ",[
-        ("Руководитель","Запросить варианты для перегруженного дня"),
-        ("Chronos","Завершить ожидание ответа по тайм-ауту"),
-        ("Chronos","Показать сообщение и предложить ручную правку")],
-        ["выбрана ручная правка","выбран выход"],[
-            [("Руководитель",["Изменить план вручную, посмотреть","расчёт и подтвердить изменение"]),("Chronos",["Сохранить ручной план и обновить","загрузку участников"])],
-            [("Chronos",["Вернуть руководителя к сводке","с прежним планом"])]])
+    main_activity()
+    recommendation_activity()
+    timeout_activity()
     draw_er(Diagram, OUT)
     subprocess.run([RUNTIME / "bin/node", ROOT / "render_full_er.mjs"], check=True)

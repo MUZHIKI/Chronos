@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1900" height="1200" viewBox="0 0 1900 1200">
+<rect width="100%" height="100%" fill="white"/>
+<rect x="230" y="110" width="1340" height="1020" fill="white" stroke="#17212b" stroke-width="2"/>
+<text x="900" y="48.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="34" font-weight="700" fill="#17212b">Вариант 6. Выбор дисциплин в университете</text>
+<text x="900" y="150.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#17212b">Система выбора дисциплин</text>
+<polyline points="100,650 305,270" fill="none" stroke="#17212b" stroke-width="2"/>
+<polyline points="100,650 305,500" fill="none" stroke="#17212b" stroke-width="2"/>
+<polyline points="100,650 305,770" fill="none" stroke="#17212b" stroke-width="2"/>
+<polyline points="100,650 305,1010" fill="none" stroke="#17212b" stroke-width="2"/>
+<polyline points="1690,960 1480,790" fill="none" stroke="#17212b" stroke-width="2"/>
+<polyline points="1690,960 1480,1020" fill="none" stroke="#17212b" stroke-width="2"/>
+<ellipse cx="470" cy="270" rx="165.0" ry="55.0" fill="#f7f9fc" stroke="#17212b" stroke-width="2"/>
+<text x="470" y="255.12" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#17212b">Просмотреть каталог</text>
+<text x="470" y="284.88" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#17212b">курсов на семестр</text>
+<ellipse cx="470" cy="500" rx="165.0" ry="55.0" fill="#f7f9fc" stroke="#17212b" stroke-width="2"/>
+<text x="470" y="485.12" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#17212b">Записаться</text>
+<text x="470" y="514.88" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#17212b">на курс</text>
+<ellipse cx="470" cy="770" rx="165.0" ry="55.0" fill="#f7f9fc" stroke="#17212b" stroke-width="2"/>
+<text x="470" y="755.12" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#17212b">Просмотреть</text>
+<text x="470" y="784.88" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#17212b">своё расписание</text>
+<ellipse cx="470" cy="1010" rx="165.0" ry="55.0" fill="#f7f9fc" stroke="#17212b" stroke-width="2"/>
+<text x="470" y="995.12" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#17212b">Отказаться</text>
+<text x="470" y="1024.88" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#17212b">от курса</text>
+<ellipse cx="1300" cy="790" rx="180.0" ry="55.0" fill="#f7f9fc" stroke="#17212b" stroke-width="2"/>
+<text x="1300" y="775.12" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#17212b">Просмотреть список</text>
+<text x="1300" y="804.88" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#17212b">зачисленных студентов</text>
+<ellipse cx="1300" cy="1020" rx="180.0" ry="55.0" fill="#f7f9fc" stroke="#17212b" stroke-width="2"/>
+<text x="1300" y="1005.12" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#17212b">Выставить оценку</text>
+<text x="1300" y="1034.88" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#17212b">по итогам курса</text>
+<circle cx="100" cy="592" r="19" fill="white" stroke="#17212b" stroke-width="2.5"/>
+<polyline points="100,611 100,672" fill="none" stroke="#17212b" stroke-width="3"/>
+<polyline points="68,633 132,633" fill="none" stroke="#17212b" stroke-width="3"/>
+<polyline points="71,712 100,672 129,712" fill="none" stroke="#17212b" stroke-width="3"/>
+<text x="100" y="744.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#17212b">Студент</text>
+<circle cx="1690" cy="902" r="19" fill="white" stroke="#17212b" stroke-width="2.5"/>
+<polyline points="1690,921 1690,982" fill="none" stroke="#17212b" stroke-width="3"/>
+<polyline points="1658,943 1722,943" fill="none" stroke="#17212b" stroke-width="3"/>
+<polyline points="1661,1022 1690,982 1719,1022" fill="none" stroke="#17212b" stroke-width="3"/>
+<text x="1690" y="1054.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#17212b">Преподаватель</text>
+<rect x="800" y="205" width="680" height="130" fill="#fffdf4" stroke="#817755" stroke-width="2"/>
+<text x="1140.0" y="256.98" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#17212b">Каталог содержит название курса, преподавателя,</text>
+<text x="1140.0" y="283.02000000000004" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#17212b">количество зачётных единиц и свободные места.</text>
+<rect x="800" y="385" width="680" height="225" fill="#fffdf4" stroke="#817755" stroke-width="2"/>
+<text x="1140.0" y="445.42" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#17212b">При наличии мест курс добавляется в расписание.</text>
+<text x="1140.0" y="471.46000000000004" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#17212b">Если мест нет — студент попадает в лист ожидания.</text>
+<text x="1140.0" y="497.5" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#17212b">При освобождении места система уведомляет студента.</text>
+<text x="1140.0" y="523.54" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#17212b">При совпадении времени курсов система</text>
+<text x="1140.0" y="549.58" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#17212b">предупреждает о конфликте расписания.</text>
+<rect x="800" y="945" width="290" height="130" fill="#fffdf4" stroke="#817755" stroke-width="2"/>
+<text x="945.0" y="972.8" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#17212b">Отказ возможен только</text>
+<text x="945.0" y="997.5999999999999" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#17212b">в первую неделю.</text>
+<text x="945.0" y="1022.4" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#17212b">Место освобождается</text>
+<text x="945.0" y="1047.2" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#17212b">для других студентов.</text>
+<polyline points="635,270 800,270" fill="none" stroke="#817755" stroke-width="2" stroke-dasharray="9 6"/>
+<polyline points="635,500 800,500" fill="none" stroke="#817755" stroke-width="2" stroke-dasharray="9 6"/>
+<polyline points="635,1010 800,1010" fill="none" stroke="#817755" stroke-width="2" stroke-dasharray="9 6"/>
+</svg>

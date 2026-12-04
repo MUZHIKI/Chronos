@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {seed,dates,shift,currentWeekStart,savedDemoWeek,day,period,available,metrics,validateIntervals,validateChange,validateTask,checkProposal,applyProposal,startTimer,stopTimer,clone} from '../src/domain.mjs';
+import {seed,dates,shift,currentWeekStart,savedDemoWeek,day,dayAvailability,period,rangeLoad,available,metrics,validateIntervals,validateChange,validateTask,replaceSchedule,replaceTask,compareTaskPlan,checkProposal,applyProposal,startTimer,stopTimer,clone,demoAccount,demoPassword,withDemoAccounts} from '../src/domain.mjs';
 test('16 + 3 часа только на выбранной неделе; дневной дефицит остаётся',()=>{
  let s=seed(),ds=dates();assert.equal(period(s,'v',ds).capacity,16);assert.equal(period(s,'v',ds).deficit,4);
  let c={id:'extra',personId:'v',date:ds[2],kind:'extra',start:540,end:720};validateChange(s,c);s.changes.push(c);
@@ -12,6 +12,18 @@ test('отсутствия объединяются, вычитается тол
  let s=seed();s.changes=[{personId:'v',date:dates()[0],kind:'absence',start:480,end:600},{personId:'v',date:dates()[0],kind:'absence',start:540,end:630}];
  assert.equal(available(s,'v',dates()[0]),2.5);
  s.changes.push({personId:'v',date:dates()[0],kind:'absence',fullDay:true});assert.equal(available(s,'v',dates()[0]),0);
+});
+test('таблица показывает общие рабочие интервалы после разовых часов и отсутствия', () => {
+ const state = seed();
+ const monday = state.demoWeek;
+ state.changes = [
+  { personId: 'v', date: monday, kind: 'extra', start: 660, end: 720 },
+  { personId: 'v', date: monday, kind: 'absence', start: 600, end: 630 },
+  { personId: 'v', date: monday, kind: 'absence', start: 615, end: 645 },
+ ];
+ assert.deepEqual(dayAvailability(state, 'v', monday), { intervals: [[540, 600], [645, 720], [780, 900]], hours: 4.25 });
+ assert.equal(day(state, 'v', monday).capacity, 4.25);
+ assert.deepEqual(dayAvailability(state, 'v', shift(monday, 7)), { intervals: [[540, 660], [780, 900]], hours: 4 });
 });
 test('границы цветов, отсутствие процента при нуле и отдельная доля задачи',()=>{
  assert.equal(metrics(4,1.99).tone,'green');assert.equal(metrics(4,2).tone,'yellow');assert.equal(metrics(4,4).tone,'yellow');assert.equal(metrics(4,4.25).tone,'red');
@@ -52,4 +64,82 @@ test('пример привязан к выбранной неделе, сохр
  assert.equal(savedDemoWeek(s),monday);
  const sundayEvening=new Date(ds[6]+'T21:00:00Z');
  assert.equal(currentWeekStart(sundayEvening),shift(monday,7));
+});
+
+test('новый недельный шаблон не пересекается с уже сохранёнными разовыми часами', () => {
+ const state = seed();
+ const date = dates(state.demoWeek)[2];
+ state.changes.push({ id: 'extra', personId: 'v', date, kind: 'extra', start: 540, end: 720 });
+ const schedule = clone(state.people[0].schedule);
+ schedule[2] = [[600, 660]];
+ assert.throws(() => replaceSchedule(state, 'v', schedule), /разовыми часами/);
+ assert.deepEqual(state.people[0].schedule[2], []);
+ schedule[2] = [[720, 780]];
+ const next = replaceSchedule(state, 'v', schedule);
+ assert.equal(available(next, 'v', date), 4);
+});
+
+test('предпросмотр переназначения охватывает обе недели и обоих исполнителей', () => {
+ const state = seed();
+ const thisMonday = state.demoWeek;
+ const nextMonday = shift(thisMonday, 7);
+ const original = state.tasks[0];
+ const task = clone(original);
+ task.personId = 'e';
+ task.due = nextMonday;
+ task.plan = { [nextMonday]: 5 };
+ const next = replaceTask(state, task);
+ const rows = compareTaskPlan(state, next, task);
+ assert.ok(rows.some(row => row.personId === 'v' && row.date === thisMonday && row.after.plan === row.before.plan - 1));
+ assert.ok(rows.some(row => row.personId === 'e' && row.date === nextMonday && row.after.plan === 5));
+ assert.equal(checkProposal(state, task).allowed, false);
+ assert.equal(state.tasks[0].personId, 'v');
+});
+
+test('привязка разового изменения сохраняет дневной план и историю при переназначении', () => {
+ const state = seed();
+ const date = dates(state.demoWeek)[2];
+ const change = { id: 'linked', personId: 'v', taskId: 'CHR-12', date, kind: 'extra', start: 540, end: 720 };
+ assert.doesNotThrow(() => validateChange(state, change));
+ assert.doesNotThrow(() => validateChange(state, { ...change, taskId: null }));
+ assert.throws(() => validateChange(state, { ...change, taskId: 'CHR-18' }), /свою задачу/);
+ state.changes.push(change);
+ assert.equal(day(state, 'v', date).capacity, 3);
+ assert.equal(day(state, 'v', date).plan, 2);
+
+ const next = replaceTask(state, { ...state.tasks[0], personId: 'e' });
+ assert.equal(available(next, 'v', date), 3);
+ assert.doesNotThrow(() => validateChange(next, change));
+ assert.throws(() => validateChange(next, { ...change, id: 'new' }), /свою задачу/);
+});
+
+test('учётные записи сохраняют назначенные роли и данные в старой копии', () => {
+ const legacy = seed();
+ legacy.people = legacy.people.filter(person => person.id !== 'a').map(({ email, ...person }) => person);
+ legacy.people[0].role = 'manager';
+ legacy.changes.push({ id: 'legacy', personId: 'v', kind: 'absence', fullDay: true, date: legacy.demoWeek });
+ const state = withDemoAccounts(legacy);
+ assert.equal(demoAccount(state, '  VLADIMIR@CHRONOS.TEST ', demoPassword).role, 'manager');
+ assert.equal(demoAccount(state, 'admin@chronos.test', demoPassword).role, 'admin');
+ assert.equal(demoAccount(state, 'elmir@chronos.test', 'wrong'), null);
+ assert.equal(demoAccount(state, 'unknown@chronos.test', demoPassword), null);
+ assert.deepEqual(state.changes, legacy.changes);
+ assert.deepEqual(state.tasks, legacy.tasks);
+ assert.equal(withDemoAccounts(state).people.length, state.people.length);
+});
+
+test('остаток до срока учитывает все задачи исполнителя и изменения доступности в периоде', () => {
+ const state = seed();
+ const days = dates(state.demoWeek);
+ const due = shift(days[4], 7);
+ state.changes.push(
+  { personId: 'v', date: days[2], kind: 'extra', start: 540, end: 720 },
+  { personId: 'v', date: due, kind: 'absence', fullDay: true },
+  { personId: 'v', date: shift(due, 1), kind: 'extra', start: 540, end: 720 },
+ );
+ assert.equal(rangeLoad(state, 'v', days[0], days[4]).remaining, -1);
+ const result = rangeLoad(state, 'v', days[0], due);
+ assert.equal(result.capacity, 31);
+ assert.equal(result.plan, 20);
+ assert.equal(result.remaining, 11);
 });

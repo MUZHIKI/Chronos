@@ -1,58 +1,74 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="780" viewBox="0 0 1080 780">
-<rect width="1080" height="780" fill="white"/>
-<rect x="1" y="1" width="1078" height="778" rx="4" fill="white" stroke="#777777"/>
-<rect x="1" y="1" width="1078" height="65" rx="4" fill="#eeeeee" stroke="#777777"/>
-<text x="22" y="42" font-family="Arial, sans-serif" font-size="25" fill="#222222" font-weight="bold">CHRONOS</text>
-<text x="720" y="41" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="normal">Сотрудник · Выход</text>
-<rect x="1" y="66" width="210" height="713" rx="4" fill="#f7f7f7" stroke="#777777"/>
-<text x="20" y="115" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="normal">План недели</text>
-<text x="20" y="170" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="normal">Мой график</text>
-<text x="20" y="225" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="normal">Задачи</text>
-<rect x="10" y="252" width="190" height="43" rx="4" fill="#dddddd" stroke="#777777"/>
-<text x="20" y="280" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="bold">Учёт времени</text>
-<text x="236" y="112" font-family="Arial, sans-serif" font-size="27" fill="#222222" font-weight="bold">Учёт времени</text>
-<text x="236" y="156" font-family="Arial, sans-serif" font-size="23" fill="#222222" font-weight="normal">CHR-12 · Настроить интеграцию API</text>
-<rect x="236" y="183" width="800" height="114" rx="4" fill="#f5f5f5" stroke="#777777"/>
-<text x="258" y="229" font-family="Arial, sans-serif" font-size="28" fill="#222222" font-weight="bold">Активный таймер · 00:42:15</text>
-<rect x="688" y="215" width="325" height="43" rx="4" fill="#dddddd" stroke="#777777"/>
-<text x="700" y="244" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="bold">Остановить и записать</text>
-<text x="236" y="344" font-family="Arial, sans-serif" font-size="23" fill="#222222" font-weight="normal">Оценка 5 ч · факт 3 ч · отклонение −2 ч (−40%)</text>
-<rect x="236" y="373" width="150" height="49" rx="4" fill="#eeeeee" stroke="#777777"/>
-<text x="246" y="405" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="bold">Дата</text>
-<rect x="386" y="373" width="280" height="49" rx="4" fill="#eeeeee" stroke="#777777"/>
-<text x="396" y="405" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="bold">Начало / конец</text>
-<rect x="666" y="373" width="100" height="49" rx="4" fill="#eeeeee" stroke="#777777"/>
-<text x="676" y="405" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="bold">Часы</text>
-<rect x="766" y="373" width="270" height="49" rx="4" fill="#eeeeee" stroke="#777777"/>
-<text x="776" y="405" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="bold">Действия</text>
-<rect x="236" y="422" width="150" height="49" rx="4" fill="#ffffff" stroke="#777777"/>
-<text x="246" y="454" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">Четверг</text>
-<rect x="386" y="422" width="280" height="49" rx="4" fill="#ffffff" stroke="#777777"/>
-<text x="396" y="454" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">09:00–11:00</text>
-<rect x="666" y="422" width="100" height="49" rx="4" fill="#ffffff" stroke="#777777"/>
-<text x="676" y="454" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">2,00</text>
-<rect x="766" y="422" width="270" height="49" rx="4" fill="#ffffff" stroke="#777777"/>
-<text x="776" y="454" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">Изменить / удалить</text>
-<rect x="236" y="471" width="150" height="49" rx="4" fill="#ffffff" stroke="#777777"/>
-<text x="246" y="503" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">Пятница</text>
-<rect x="386" y="471" width="280" height="49" rx="4" fill="#ffffff" stroke="#777777"/>
-<text x="396" y="503" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">09:00–10:00</text>
-<rect x="666" y="471" width="100" height="49" rx="4" fill="#ffffff" stroke="#777777"/>
-<text x="676" y="503" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">1,00</text>
-<rect x="766" y="471" width="270" height="49" rx="4" fill="#ffffff" stroke="#777777"/>
-<text x="776" y="503" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">Изменить / удалить</text>
-<text x="236" y="570" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">Дата</text>
-<rect x="236" y="580" width="240" height="43" rx="4" fill="#fafafa" stroke="#777777"/>
-<text x="246" y="610" font-family="Arial, sans-serif" font-size="22" fill="#222222" font-weight="normal">Пятница</text>
-<text x="494" y="570" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">Начало</text>
-<rect x="494" y="580" width="250" height="43" rx="4" fill="#fafafa" stroke="#777777"/>
-<text x="504" y="610" font-family="Arial, sans-serif" font-size="22" fill="#222222" font-weight="normal">13:00</text>
-<text x="763" y="570" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">Конец</text>
-<rect x="763" y="580" width="273" height="43" rx="4" fill="#fafafa" stroke="#777777"/>
-<text x="773" y="610" font-family="Arial, sans-serif" font-size="22" fill="#222222" font-weight="normal">14:00</text>
-<rect x="236" y="650" width="475" height="43" rx="4" fill="#dddddd" stroke="#777777"/>
-<text x="248" y="679" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="bold">Добавить ручную запись</text>
-<rect x="735" y="650" width="301" height="43" rx="4" fill="#ffffff" stroke="#777777"/>
-<text x="747" y="679" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="normal">Отменить</text>
-<text x="236" y="743" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">Факт меняется после сохранения; план остаётся прежним.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="799" viewBox="0 0 1120 799" role="img">
+<title>Учёт времени</title>
+<rect x="1" y="1" width="1118" height="797" rx="4" fill="white" stroke="#ababab"/>
+<rect x="1" y="1" width="1118" height="65" rx="4" fill="#eeeeee" stroke="#ababab"/>
+<text x="22" y="43" font-family="Arial, sans-serif" font-size="25" fill="#252525" font-weight="700" text-anchor="start">CHRONOS</text>
+<text x="1098" y="42" font-family="Arial, sans-serif" font-size="19" fill="#252525" font-weight="400" text-anchor="end">Сотрудник · Выход</text>
+<rect x="1" y="66" width="209" height="732" rx="4" fill="#f7f7f7" stroke="#ababab"/>
+<text x="21" y="108" font-family="Arial, sans-serif" font-size="20" fill="#252525" font-weight="400" text-anchor="start">План недели</text>
+<text x="21" y="157" font-family="Arial, sans-serif" font-size="20" fill="#252525" font-weight="400" text-anchor="start">Мой график</text>
+<text x="21" y="206" font-family="Arial, sans-serif" font-size="20" fill="#252525" font-weight="400" text-anchor="start">Задачи</text>
+<rect x="10" y="228" width="191" height="41" rx="4" fill="#dddddd" stroke="#ababab"/>
+<text x="21" y="255" font-family="Arial, sans-serif" font-size="20" fill="#252525" font-weight="700" text-anchor="start">Учёт времени</text>
+<text x="236" y="111" font-family="Arial, sans-serif" font-size="30" fill="#252525" font-weight="700" text-anchor="start">Учёт времени</text>
+<text x="236" y="150" font-family="Arial, sans-serif" font-size="18" fill="#252525" font-weight="700" text-anchor="start">Задача для учёта времени</text>
+<rect x="236" y="157" width="560" height="39" rx="4" fill="#fafafa" stroke="#ababab"/>
+<text x="246" y="183" font-family="Arial, sans-serif" font-size="19" fill="#252525" font-weight="400" text-anchor="start">CHR-12 · Настроить интеграцию API</text>
+<path d="M 773,173 l 5.5,5 l 5.5,-5" fill="none" stroke="#555555" stroke-width="1.8"/>
+<rect x="236" y="215" width="840" height="90" rx="4" fill="#f8f8f8" stroke="#ababab"/>
+<text x="249" y="246" font-family="Arial, sans-serif" font-size="23" fill="#252525" font-weight="700" text-anchor="start">Таймер задачи</text>
+<text x="249" y="278" font-family="Arial, sans-serif" font-size="21" fill="#252525" font-weight="700" text-anchor="start">Идёт запись · 00:42:15</text>
+<rect x="731" y="239" width="330" height="42" rx="4" fill="#dddddd" stroke="#ababab"/>
+<text x="742" y="266" font-family="Arial, sans-serif" font-size="19" fill="#252525" font-weight="700" text-anchor="start">Остановить и записать</text>
+<text x="236" y="348" font-family="Arial, sans-serif" font-size="23" fill="#252525" font-weight="700" text-anchor="start">Сводка времени по задаче</text>
+<rect x="236" y="361" width="272" height="69" rx="4" fill="#f5f5f5" stroke="#ababab"/>
+<text x="246" y="384" font-family="Arial, sans-serif" font-size="17" fill="#252525" font-weight="400" text-anchor="start">Оценка</text>
+<text x="246" y="413" font-family="Arial, sans-serif" font-size="23" fill="#252525" font-weight="700" text-anchor="start">5 ч</text>
+<rect x="520" y="361" width="272" height="69" rx="4" fill="#f5f5f5" stroke="#ababab"/>
+<text x="530" y="384" font-family="Arial, sans-serif" font-size="17" fill="#252525" font-weight="400" text-anchor="start">Учтено</text>
+<text x="530" y="413" font-family="Arial, sans-serif" font-size="23" fill="#252525" font-weight="700" text-anchor="start">3 ч</text>
+<rect x="804" y="361" width="272" height="69" rx="4" fill="#f5f5f5" stroke="#ababab"/>
+<text x="814" y="384" font-family="Arial, sans-serif" font-size="17" fill="#252525" font-weight="400" text-anchor="start">Отклонение от оценки</text>
+<text x="814" y="413" font-family="Arial, sans-serif" font-size="23" fill="#252525" font-weight="700" text-anchor="start">−2 ч (−40%)</text>
+<text x="236" y="475" font-family="Arial, sans-serif" font-size="23" fill="#252525" font-weight="700" text-anchor="start">Мои записи времени</text>
+<rect x="236" y="486" width="167" height="35" rx="0" fill="#eeeeee" stroke="#ababab"/>
+<text x="244" y="509" font-family="Arial, sans-serif" font-size="18" fill="#252525" font-weight="700" text-anchor="start">Дата</text>
+<rect x="403" y="486" width="243" height="35" rx="0" fill="#eeeeee" stroke="#ababab"/>
+<text x="411" y="509" font-family="Arial, sans-serif" font-size="18" fill="#252525" font-weight="700" text-anchor="start">Начало и конец</text>
+<rect x="646" y="486" width="159" height="35" rx="0" fill="#eeeeee" stroke="#ababab"/>
+<text x="654" y="509" font-family="Arial, sans-serif" font-size="18" fill="#252525" font-weight="700" text-anchor="start">Учтено, ч</text>
+<rect x="805" y="486" width="271" height="35" rx="0" fill="#eeeeee" stroke="#ababab"/>
+<text x="813" y="509" font-family="Arial, sans-serif" font-size="18" fill="#252525" font-weight="700" text-anchor="start">Действия</text>
+<rect x="236" y="521" width="167" height="35" rx="0" fill="#ffffff" stroke="#ababab"/>
+<text x="244" y="544" font-family="Arial, sans-serif" font-size="18" fill="#252525" font-weight="400" text-anchor="start">Четверг</text>
+<rect x="403" y="521" width="243" height="35" rx="0" fill="#ffffff" stroke="#ababab"/>
+<text x="411" y="544" font-family="Arial, sans-serif" font-size="18" fill="#252525" font-weight="400" text-anchor="start">09:00–11:00</text>
+<rect x="646" y="521" width="159" height="35" rx="0" fill="#ffffff" stroke="#ababab"/>
+<text x="654" y="544" font-family="Arial, sans-serif" font-size="18" fill="#252525" font-weight="400" text-anchor="start">2</text>
+<rect x="805" y="521" width="271" height="35" rx="0" fill="#ffffff" stroke="#ababab"/>
+<text x="813" y="544" font-family="Arial, sans-serif" font-size="18" fill="#252525" font-weight="700" text-anchor="start" text-decoration="underline">Изменить / Удалить</text>
+<rect x="236" y="556" width="167" height="35" rx="0" fill="#ffffff" stroke="#ababab"/>
+<text x="244" y="579" font-family="Arial, sans-serif" font-size="18" fill="#252525" font-weight="400" text-anchor="start">Пятница</text>
+<rect x="403" y="556" width="243" height="35" rx="0" fill="#ffffff" stroke="#ababab"/>
+<text x="411" y="579" font-family="Arial, sans-serif" font-size="18" fill="#252525" font-weight="400" text-anchor="start">09:00–10:00</text>
+<rect x="646" y="556" width="159" height="35" rx="0" fill="#ffffff" stroke="#ababab"/>
+<text x="654" y="579" font-family="Arial, sans-serif" font-size="18" fill="#252525" font-weight="400" text-anchor="start">1</text>
+<rect x="805" y="556" width="271" height="35" rx="0" fill="#ffffff" stroke="#ababab"/>
+<text x="813" y="579" font-family="Arial, sans-serif" font-size="18" fill="#252525" font-weight="700" text-anchor="start" text-decoration="underline">Изменить / Удалить</text>
+<text x="236" y="628" font-family="Arial, sans-serif" font-size="23" fill="#252525" font-weight="700" text-anchor="start">Ручная запись времени</text>
+<text x="236" y="662" font-family="Arial, sans-serif" font-size="18" fill="#252525" font-weight="700" text-anchor="start">Дата</text>
+<rect x="236" y="669" width="266" height="39" rx="4" fill="#fafafa" stroke="#ababab"/>
+<text x="246" y="695" font-family="Arial, sans-serif" font-size="19" fill="#252525" font-weight="400" text-anchor="start">Пятница</text>
+<rect x="474" y="679" width="16" height="15" rx="2" fill="#fafafa" stroke="#555555"/>
+<path d="M 474,684 h 16 M 478,677 v 5 M 486,677 v 5" fill="none" stroke="#555555" stroke-width="1.5"/>
+<text x="515" y="662" font-family="Arial, sans-serif" font-size="18" fill="#252525" font-weight="700" text-anchor="start">Начало</text>
+<rect x="515" y="669" width="265" height="39" rx="4" fill="#fafafa" stroke="#ababab"/>
+<text x="525" y="695" font-family="Arial, sans-serif" font-size="19" fill="#252525" font-weight="400" text-anchor="start">13:00</text>
+<text x="793" y="662" font-family="Arial, sans-serif" font-size="18" fill="#252525" font-weight="700" text-anchor="start">Конец</text>
+<rect x="793" y="669" width="283" height="39" rx="4" fill="#fafafa" stroke="#ababab"/>
+<text x="803" y="695" font-family="Arial, sans-serif" font-size="19" fill="#252525" font-weight="400" text-anchor="start">14:00</text>
+<rect x="236" y="730" width="315" height="42" rx="4" fill="#dddddd" stroke="#ababab"/>
+<text x="247" y="757" font-family="Arial, sans-serif" font-size="19" fill="#252525" font-weight="700" text-anchor="start">Добавить ручную запись</text>
+<rect x="565" y="730" width="207" height="42" rx="4" fill="#ffffff" stroke="#ababab"/>
+<text x="576" y="757" font-family="Arial, sans-serif" font-size="19" fill="#252525" font-weight="400" text-anchor="start">Отменить ввод</text>
 </svg>

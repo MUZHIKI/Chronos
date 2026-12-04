@@ -1,71 +1,86 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="780" viewBox="0 0 1080 780">
-<rect width="1080" height="780" fill="white"/>
-<rect x="1" y="1" width="1078" height="778" rx="4" fill="white" stroke="#777777"/>
-<rect x="1" y="1" width="1078" height="65" rx="4" fill="#eeeeee" stroke="#777777"/>
-<text x="22" y="42" font-family="Arial, sans-serif" font-size="25" fill="#222222" font-weight="bold">CHRONOS</text>
-<text x="720" y="41" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="normal">Руководитель · Выход</text>
-<rect x="1" y="66" width="210" height="713" rx="4" fill="#f7f7f7" stroke="#777777"/>
-<text x="20" y="115" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="normal">План недели</text>
-<text x="20" y="170" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="normal">Мой график</text>
-<rect x="10" y="197" width="190" height="43" rx="4" fill="#dddddd" stroke="#777777"/>
-<text x="20" y="225" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="bold">Задачи</text>
-<text x="20" y="280" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="normal">Учёт времени</text>
-<text x="20" y="335" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="normal">Команда</text>
-<text x="236" y="112" font-family="Arial, sans-serif" font-size="27" fill="#222222" font-weight="bold">Задача CHR-12</text>
-<text x="236" y="157" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">Название</text>
-<rect x="236" y="167" width="800" height="43" rx="4" fill="#fafafa" stroke="#777777"/>
-<text x="246" y="197" font-family="Arial, sans-serif" font-size="22" fill="#222222" font-weight="normal">Настроить интеграцию API</text>
-<text x="236" y="235" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">Описание</text>
-<rect x="236" y="245" width="800" height="43" rx="4" fill="#fafafa" stroke="#777777"/>
-<text x="246" y="275" font-family="Arial, sans-serif" font-size="22" fill="#222222" font-weight="normal">Добавить запросы и обработку ошибок</text>
-<text x="236" y="313" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">Оценка, часы</text>
-<rect x="236" y="323" width="245" height="43" rx="4" fill="#fafafa" stroke="#777777"/>
-<text x="246" y="353" font-family="Arial, sans-serif" font-size="22" fill="#222222" font-weight="normal">5,00</text>
-<text x="501" y="313" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">Срок</text>
-<rect x="501" y="323" width="255" height="43" rx="4" fill="#fafafa" stroke="#777777"/>
-<text x="511" y="353" font-family="Arial, sans-serif" font-size="22" fill="#222222" font-weight="normal">Пятница</text>
-<text x="777" y="313" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">Исполнитель</text>
-<rect x="777" y="323" width="259" height="43" rx="4" fill="#fafafa" stroke="#777777"/>
-<text x="787" y="353" font-family="Arial, sans-serif" font-size="22" fill="#222222" font-weight="normal">Владимир</text>
-<text x="236" y="391" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">Приоритет</text>
-<rect x="236" y="401" width="245" height="43" rx="4" fill="#fafafa" stroke="#777777"/>
-<text x="246" y="431" font-family="Arial, sans-serif" font-size="22" fill="#222222" font-weight="normal">Высокий</text>
-<text x="501" y="391" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">Статус</text>
-<rect x="501" y="401" width="255" height="43" rx="4" fill="#fafafa" stroke="#777777"/>
-<text x="511" y="431" font-family="Arial, sans-serif" font-size="22" fill="#222222" font-weight="normal">Запланирована</text>
-<rect x="777" y="401" width="259" height="43" rx="4" fill="#ffffff" stroke="#777777"/>
-<text x="789" y="430" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="normal">Оценить с ИИ</text>
-<rect x="236" y="468" width="190" height="49" rx="4" fill="#eeeeee" stroke="#777777"/>
-<text x="246" y="500" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="bold">Дневной план</text>
-<rect x="426" y="468" width="122" height="49" rx="4" fill="#eeeeee" stroke="#777777"/>
-<text x="436" y="500" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="bold">Пн</text>
-<rect x="548" y="468" width="122" height="49" rx="4" fill="#eeeeee" stroke="#777777"/>
-<text x="558" y="500" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="bold">Вт</text>
-<rect x="670" y="468" width="122" height="49" rx="4" fill="#eeeeee" stroke="#777777"/>
-<text x="680" y="500" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="bold">Ср</text>
-<rect x="792" y="468" width="122" height="49" rx="4" fill="#eeeeee" stroke="#777777"/>
-<text x="802" y="500" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="bold">Чт</text>
-<rect x="914" y="468" width="122" height="49" rx="4" fill="#eeeeee" stroke="#777777"/>
-<text x="924" y="500" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="bold">Пт</text>
-<rect x="236" y="517" width="190" height="49" rx="4" fill="#ffffff" stroke="#777777"/>
-<text x="246" y="549" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">5 ч из 5 ч</text>
-<rect x="426" y="517" width="122" height="49" rx="4" fill="#ffffff" stroke="#777777"/>
-<text x="436" y="549" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">1 ч</text>
-<rect x="548" y="517" width="122" height="49" rx="4" fill="#ffffff" stroke="#777777"/>
-<text x="558" y="549" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">1 ч</text>
-<rect x="670" y="517" width="122" height="49" rx="4" fill="#ffffff" stroke="#777777"/>
-<text x="680" y="549" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">1 ч</text>
-<rect x="792" y="517" width="122" height="49" rx="4" fill="#ffffff" stroke="#777777"/>
-<text x="802" y="549" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">1 ч</text>
-<rect x="914" y="517" width="122" height="49" rx="4" fill="#ffffff" stroke="#777777"/>
-<text x="924" y="549" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">1 ч</text>
-<text x="236" y="609" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="normal">Доля задачи в неделе: 5 / 16 = 31,25% · зелёный.</text>
-<text x="236" y="640" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="normal">Общая загрузка с этой задачей: 125% · красный.</text>
-<text x="236" y="671" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="normal">Среда: доступно 0 ч, план 2 ч; есть перегрузка.</text>
-<rect x="236" y="703" width="240" height="43" rx="4" fill="#ffffff" stroke="#777777"/>
-<text x="248" y="732" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="normal">Проверить план</text>
-<rect x="490" y="703" width="340" height="43" rx="4" fill="#dddddd" stroke="#777777"/>
-<text x="502" y="732" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="bold">Подтвердить сохранение</text>
-<rect x="844" y="703" width="192" height="43" rx="4" fill="#ffffff" stroke="#777777"/>
-<text x="856" y="732" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="normal">Отменить</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="950" viewBox="0 0 1120 950" role="img">
+<title>Задача CHR-12</title>
+<rect x="1" y="1" width="1118" height="948" rx="4" fill="white" stroke="#ababab"/>
+<rect x="1" y="1" width="1118" height="65" rx="4" fill="#eeeeee" stroke="#ababab"/>
+<text x="22" y="43" font-family="Arial, sans-serif" font-size="25" fill="#252525" font-weight="700" text-anchor="start">CHRONOS</text>
+<text x="1098" y="42" font-family="Arial, sans-serif" font-size="19" fill="#252525" font-weight="400" text-anchor="end">Руководитель · Выход</text>
+<rect x="1" y="66" width="209" height="883" rx="4" fill="#f7f7f7" stroke="#ababab"/>
+<text x="21" y="108" font-family="Arial, sans-serif" font-size="20" fill="#252525" font-weight="400" text-anchor="start">План недели</text>
+<text x="21" y="157" font-family="Arial, sans-serif" font-size="20" fill="#252525" font-weight="400" text-anchor="start">Мой график</text>
+<rect x="10" y="179" width="191" height="41" rx="4" fill="#dddddd" stroke="#ababab"/>
+<text x="21" y="206" font-family="Arial, sans-serif" font-size="20" fill="#252525" font-weight="700" text-anchor="start">Задачи</text>
+<text x="21" y="255" font-family="Arial, sans-serif" font-size="20" fill="#252525" font-weight="400" text-anchor="start">Учёт времени</text>
+<text x="21" y="304" font-family="Arial, sans-serif" font-size="20" fill="#252525" font-weight="400" text-anchor="start">Команда</text>
+<text x="236" y="111" font-family="Arial, sans-serif" font-size="30" fill="#252525" font-weight="700" text-anchor="start">Задача CHR-12</text>
+<text x="236" y="148" font-family="Arial, sans-serif" font-size="23" fill="#252525" font-weight="700" text-anchor="start">Основные сведения о задаче</text>
+<text x="236" y="179" font-family="Arial, sans-serif" font-size="18" fill="#252525" font-weight="700" text-anchor="start">Название задачи</text>
+<rect x="236" y="186" width="840" height="39" rx="4" fill="#fafafa" stroke="#ababab"/>
+<text x="246" y="212" font-family="Arial, sans-serif" font-size="19" fill="#252525" font-weight="400" text-anchor="start">Настроить интеграцию API</text>
+<text x="236" y="246" font-family="Arial, sans-serif" font-size="18" fill="#252525" font-weight="700" text-anchor="start">Описание задачи</text>
+<rect x="236" y="253" width="840" height="39" rx="4" fill="#fafafa" stroke="#ababab"/>
+<text x="246" y="279" font-family="Arial, sans-serif" font-size="19" fill="#252525" font-weight="400" text-anchor="start">Добавить запросы, обработку ошибок и проверку интеграции.</text>
+<text x="236" y="313" font-family="Arial, sans-serif" font-size="18" fill="#252525" font-weight="700" text-anchor="start">Срок выполнения</text>
+<rect x="236" y="320" width="412" height="39" rx="4" fill="#fafafa" stroke="#ababab"/>
+<text x="246" y="346" font-family="Arial, sans-serif" font-size="19" fill="#252525" font-weight="400" text-anchor="start">Пятница выбранной недели</text>
+<rect x="620" y="330" width="16" height="15" rx="2" fill="#fafafa" stroke="#555555"/>
+<path d="M 620,335 h 16 M 624,328 v 5 M 632,328 v 5" fill="none" stroke="#555555" stroke-width="1.5"/>
+<text x="664" y="313" font-family="Arial, sans-serif" font-size="18" fill="#252525" font-weight="700" text-anchor="start">Исполнитель</text>
+<rect x="664" y="320" width="412" height="39" rx="4" fill="#fafafa" stroke="#ababab"/>
+<text x="674" y="346" font-family="Arial, sans-serif" font-size="19" fill="#252525" font-weight="400" text-anchor="start">Владимир</text>
+<path d="M 1053,336 l 5.5,5 l 5.5,-5" fill="none" stroke="#555555" stroke-width="1.8"/>
+<text x="236" y="380" font-family="Arial, sans-serif" font-size="18" fill="#252525" font-weight="700" text-anchor="start">Приоритет</text>
+<rect x="236" y="387" width="412" height="39" rx="4" fill="#fafafa" stroke="#ababab"/>
+<text x="246" y="413" font-family="Arial, sans-serif" font-size="19" fill="#252525" font-weight="400" text-anchor="start">Высокий</text>
+<path d="M 625,403 l 5.5,5 l 5.5,-5" fill="none" stroke="#555555" stroke-width="1.8"/>
+<text x="664" y="380" font-family="Arial, sans-serif" font-size="18" fill="#252525" font-weight="700" text-anchor="start">Статус задачи</text>
+<rect x="664" y="387" width="412" height="39" rx="4" fill="#fafafa" stroke="#ababab"/>
+<text x="674" y="413" font-family="Arial, sans-serif" font-size="19" fill="#252525" font-weight="400" text-anchor="start">Запланирована</text>
+<path d="M 1053,403 l 5.5,5 l 5.5,-5" fill="none" stroke="#555555" stroke-width="1.8"/>
+<text x="236" y="470" font-family="Arial, sans-serif" font-size="23" fill="#252525" font-weight="700" text-anchor="start">Оценка трудоёмкости</text>
+<text x="236" y="501" font-family="Arial, sans-serif" font-size="18" fill="#252525" font-weight="700" text-anchor="start">Оценка, ч</text>
+<rect x="236" y="508" width="240" height="39" rx="4" fill="#fafafa" stroke="#ababab"/>
+<text x="246" y="534" font-family="Arial, sans-serif" font-size="19" fill="#252525" font-weight="400" text-anchor="start">5,00</text>
+<rect x="489" y="505" width="197" height="42" rx="4" fill="#ffffff" stroke="#ababab"/>
+<text x="500" y="532" font-family="Arial, sans-serif" font-size="19" fill="#252525" font-weight="400" text-anchor="start">Оценить с ИИ</text>
+<text x="236" y="588" font-family="Arial, sans-serif" font-size="23" fill="#252525" font-weight="700" text-anchor="start">Дневной план задачи</text>
+<rect x="236" y="599" width="210" height="34" rx="0" fill="#eeeeee" stroke="#ababab"/>
+<text x="244" y="622" font-family="Arial, sans-serif" font-size="18" fill="#252525" font-weight="700" text-anchor="start">Дата</text>
+<rect x="446" y="599" width="126" height="34" rx="0" fill="#eeeeee" stroke="#ababab"/>
+<text x="454" y="622" font-family="Arial, sans-serif" font-size="18" fill="#252525" font-weight="700" text-anchor="start">Пн</text>
+<rect x="572" y="599" width="126" height="34" rx="0" fill="#eeeeee" stroke="#ababab"/>
+<text x="580" y="622" font-family="Arial, sans-serif" font-size="18" fill="#252525" font-weight="700" text-anchor="start">Вт</text>
+<rect x="698" y="599" width="126" height="34" rx="0" fill="#eeeeee" stroke="#ababab"/>
+<text x="706" y="622" font-family="Arial, sans-serif" font-size="18" fill="#252525" font-weight="700" text-anchor="start">Ср</text>
+<rect x="824" y="599" width="126" height="34" rx="0" fill="#eeeeee" stroke="#ababab"/>
+<text x="832" y="622" font-family="Arial, sans-serif" font-size="18" fill="#252525" font-weight="700" text-anchor="start">Чт</text>
+<rect x="950" y="599" width="126" height="34" rx="0" fill="#eeeeee" stroke="#ababab"/>
+<text x="958" y="622" font-family="Arial, sans-serif" font-size="18" fill="#252525" font-weight="700" text-anchor="start">Пт</text>
+<rect x="236" y="633" width="210" height="34" rx="0" fill="#ffffff" stroke="#ababab"/>
+<text x="244" y="656" font-family="Arial, sans-serif" font-size="18" fill="#252525" font-weight="400" text-anchor="start">Часы по плану</text>
+<rect x="446" y="633" width="126" height="34" rx="0" fill="#ffffff" stroke="#ababab"/>
+<text x="454" y="656" font-family="Arial, sans-serif" font-size="18" fill="#252525" font-weight="400" text-anchor="start">1</text>
+<rect x="572" y="633" width="126" height="34" rx="0" fill="#ffffff" stroke="#ababab"/>
+<text x="580" y="656" font-family="Arial, sans-serif" font-size="18" fill="#252525" font-weight="400" text-anchor="start">1</text>
+<rect x="698" y="633" width="126" height="34" rx="0" fill="#ffffff" stroke="#ababab"/>
+<text x="706" y="656" font-family="Arial, sans-serif" font-size="18" fill="#252525" font-weight="400" text-anchor="start">1</text>
+<rect x="824" y="633" width="126" height="34" rx="0" fill="#ffffff" stroke="#ababab"/>
+<text x="832" y="656" font-family="Arial, sans-serif" font-size="18" fill="#252525" font-weight="400" text-anchor="start">1</text>
+<rect x="950" y="633" width="126" height="34" rx="0" fill="#ffffff" stroke="#ababab"/>
+<text x="958" y="656" font-family="Arial, sans-serif" font-size="18" fill="#252525" font-weight="400" text-anchor="start">1</text>
+<text x="236" y="691" font-family="Arial, sans-serif" font-size="18" fill="#535353" font-weight="400" text-anchor="start">Распределено 5 из 5 ч.</text>
+<text x="530" y="691" font-family="Arial, sans-serif" font-size="18" fill="#252525" font-weight="400" text-anchor="start" text-decoration="underline">Добавить дату в дневной план</text>
+<text x="236" y="738" font-family="Arial, sans-serif" font-size="23" fill="#252525" font-weight="700" text-anchor="start">Загрузка исполнителя с этой задачей</text>
+<text x="236" y="767" font-family="Arial, sans-serif" font-size="19" fill="#252525" font-weight="400" text-anchor="start">Доля задачи в неделе</text>
+<text x="439" y="767" font-family="Arial, sans-serif" font-size="18" fill="#2c6138" font-weight="400" text-anchor="start">31,25% · есть запас</text>
+<text x="637" y="767" font-family="Arial, sans-serif" font-size="19" fill="#252525" font-weight="400" text-anchor="start">Общая загрузка недели</text>
+<text x="862" y="767" font-family="Arial, sans-serif" font-size="18" fill="#87252a" font-weight="400" text-anchor="start">125% · перегрузка</text>
+<text x="236" y="793" font-family="Arial, sans-serif" font-size="19" fill="#252525" font-weight="400" text-anchor="start">Остаток до срока с начала выбранной недели −4 ч</text>
+<text x="236" y="819" font-family="Arial, sans-serif" font-size="18" fill="#535353" font-weight="400" text-anchor="start">В среду доступно 0 ч. На этот день запланировано 2 ч по всем задачам.</text>
+<rect x="236" y="848" width="176" height="42" rx="4" fill="#ffffff" stroke="#ababab"/>
+<text x="247" y="875" font-family="Arial, sans-serif" font-size="19" fill="#252525" font-weight="400" text-anchor="start">Сводка плана</text>
+<rect x="423" y="848" width="280" height="42" rx="4" fill="#f1f1f1" stroke="#ababab"/>
+<text x="434" y="875" font-family="Arial, sans-serif" font-size="19" fill="#595959" font-weight="700" text-anchor="start">Сохранить задачу и план</text>
+<rect x="715" y="848" width="272" height="42" rx="4" fill="#ffffff" stroke="#ababab"/>
+<text x="726" y="875" font-family="Arial, sans-serif" font-size="19" fill="#252525" font-weight="400" text-anchor="start">Отменить правку задачи</text>
+<text x="236" y="923" font-family="Arial, sans-serif" font-size="18" fill="#252525" font-weight="400" text-anchor="start" text-decoration="underline">Перейти к учёту времени</text>
 </svg>

@@ -1,24 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="780" viewBox="0 0 1080 780">
-<rect width="1080" height="780" fill="white"/>
-<rect x="1" y="1" width="1078" height="778" rx="4" fill="white" stroke="#777777"/>
-<rect x="1" y="1" width="1078" height="65" rx="4" fill="#eeeeee" stroke="#777777"/>
-<text x="22" y="42" font-family="Arial, sans-serif" font-size="25" fill="#222222" font-weight="bold">CHRONOS</text>
-<text x="720" y="41" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="normal">Доступ по email</text>
-<text x="236" y="112" font-family="Arial, sans-serif" font-size="27" fill="#222222" font-weight="bold">Вход в рабочую область</text>
-<rect x="230" y="144" width="640" height="478" rx="4" fill="#fafafa" stroke="#777777"/>
-<text x="265" y="185" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">Email</text>
-<rect x="265" y="195" width="570" height="43" rx="4" fill="#fafafa" stroke="#777777"/>
-<text x="275" y="225" font-family="Arial, sans-serif" font-size="22" fill="#222222" font-weight="normal">vladimir@chronos.test</text>
-<text x="265" y="277" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">Пароль</text>
-<rect x="265" y="287" width="570" height="43" rx="4" fill="#fafafa" stroke="#777777"/>
-<text x="275" y="317" font-family="Arial, sans-serif" font-size="22" fill="#222222" font-weight="normal">•••••••</text>
-<text x="265" y="369" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">Демонстрационная роль</text>
-<rect x="265" y="379" width="570" height="43" rx="4" fill="#fafafa" stroke="#777777"/>
-<text x="275" y="409" font-family="Arial, sans-serif" font-size="22" fill="#222222" font-weight="normal">Сотрудник</text>
-<rect x="265" y="452" width="570" height="43" rx="4" fill="#dddddd" stroke="#777777"/>
-<text x="277" y="481" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="bold">Войти в демо</text>
-<text x="265" y="536" font-family="Arial, sans-serif" font-size="19" fill="#222222" font-weight="normal">При неверных данных ошибка появится у формы.</text>
-<text x="265" y="567" font-family="Arial, sans-serif" font-size="19" fill="#222222" font-weight="normal">Пять ошибок блокируют вход на 15 минут.</text>
-<text x="236" y="683" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="normal">Сотрудник и руководитель попадают в план недели.</text>
-<text x="236" y="714" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="normal">Администратор попадает в раздел участников.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="559" viewBox="0 0 1120 559" role="img">
+<title>Вход в рабочую область</title>
+<rect x="1" y="1" width="1118" height="557" rx="4" fill="white" stroke="#ababab"/>
+<rect x="1" y="1" width="1118" height="65" rx="4" fill="#eeeeee" stroke="#ababab"/>
+<text x="22" y="43" font-family="Arial, sans-serif" font-size="25" fill="#252525" font-weight="700" text-anchor="start">CHRONOS</text>
+<text x="1098" y="42" font-family="Arial, sans-serif" font-size="19" fill="#252525" font-weight="400" text-anchor="end">Доступ по email</text>
+<text x="248" y="115" font-family="Arial, sans-serif" font-size="31" fill="#252525" font-weight="700" text-anchor="start">Вход в рабочую область</text>
+<rect x="248" y="143" width="624" height="378" rx="4" fill="#fafafa" stroke="#ababab"/>
+<text x="276" y="182" font-family="Arial, sans-serif" font-size="23" fill="#252525" font-weight="700" text-anchor="start">Учётные данные</text>
+<text x="276" y="222" font-family="Arial, sans-serif" font-size="18" fill="#252525" font-weight="700" text-anchor="start">Email</text>
+<rect x="276" y="229" width="568" height="39" rx="4" fill="#fafafa" stroke="#ababab"/>
+<text x="286" y="255" font-family="Arial, sans-serif" font-size="19" fill="#252525" font-weight="400" text-anchor="start">vladimir@chronos.test</text>
+<text x="276" y="294" font-family="Arial, sans-serif" font-size="18" fill="#252525" font-weight="700" text-anchor="start">Пароль</text>
+<rect x="276" y="301" width="568" height="39" rx="4" fill="#fafafa" stroke="#ababab"/>
+<text x="286" y="327" font-family="Arial, sans-serif" font-size="19" fill="#252525" font-weight="400" text-anchor="start">•••••••</text>
+<rect x="276" y="355" width="568" height="42" rx="4" fill="#dddddd" stroke="#ababab"/>
+<text x="287" y="382" font-family="Arial, sans-serif" font-size="19" fill="#252525" font-weight="700" text-anchor="start">Войти</text>
+<text x="276" y="440" font-family="Arial, sans-serif" font-size="18" fill="#535353" font-weight="400" text-anchor="start">Разделы откроются по роли учётной записи.</text>
+<text x="276" y="467" font-family="Arial, sans-serif" font-size="18" fill="#535353" font-weight="400" text-anchor="start">После пяти ошибок вход блокируется на 15 минут.</text>
 </svg>

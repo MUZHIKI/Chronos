@@ -1,0 +1,107 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="variant6-usecase" name="Выбор дисциплин">
+    <mxGraphModel dx="1900" dy="1200" grid="1" gridSize="10" page="1" pageScale="1" pageWidth="1900" pageHeight="1200">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="boundary" value="" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=25;fontColor=#17212b;strokeColor=#17212b;strokeWidth=2;fillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="230" y="110" width="1340" height="1020" />
+        </mxCell>
+        <mxCell id="title" value="Вариант 6. Выбор дисциплин в университете" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=25;fontColor=#17212b;strokeColor=#17212b;strokeWidth=2;text;strokeColor=none;fillColor=none;fontSize=34;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="250" y="22" width="1300" height="50" />
+        </mxCell>
+        <mxCell id="system-title" value="Система выбора дисциплин" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=25;fontColor=#17212b;strokeColor=#17212b;strokeWidth=2;text;strokeColor=none;fillColor=none;fontSize=27;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="550" y="127" width="700" height="46" />
+        </mxCell>
+        <mxCell id="student-catalog" style="edgeStyle=none;rounded=0;html=0;strokeColor=#17212b;strokeWidth=2;endArrow=none;exitX=0.5;exitY=0.5384615384615384;exitPerimeter=0;entryX=0.0;entryY=0.5;entryPerimeter=0;" edge="1" parent="1" source="student" target="catalog">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="100" y="650" />
+            <mxPoint as="targetPoint" x="305" y="270" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="student-enroll" style="edgeStyle=none;rounded=0;html=0;strokeColor=#17212b;strokeWidth=2;endArrow=none;exitX=0.5;exitY=0.5384615384615384;exitPerimeter=0;entryX=0.0;entryY=0.5;entryPerimeter=0;" edge="1" parent="1" source="student" target="enroll">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="100" y="650" />
+            <mxPoint as="targetPoint" x="305" y="500" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="student-schedule" style="edgeStyle=none;rounded=0;html=0;strokeColor=#17212b;strokeWidth=2;endArrow=none;exitX=0.5;exitY=0.5384615384615384;exitPerimeter=0;entryX=0.0;entryY=0.5;entryPerimeter=0;" edge="1" parent="1" source="student" target="schedule">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="100" y="650" />
+            <mxPoint as="targetPoint" x="305" y="770" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="student-drop" style="edgeStyle=none;rounded=0;html=0;strokeColor=#17212b;strokeWidth=2;endArrow=none;exitX=0.5;exitY=0.5384615384615384;exitPerimeter=0;entryX=0.0;entryY=0.5;entryPerimeter=0;" edge="1" parent="1" source="student" target="drop">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="100" y="650" />
+            <mxPoint as="targetPoint" x="305" y="1010" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="teacher-roster" style="edgeStyle=none;rounded=0;html=0;strokeColor=#17212b;strokeWidth=2;endArrow=none;exitX=0.5;exitY=0.5384615384615384;exitPerimeter=0;entryX=1.0;entryY=0.5;entryPerimeter=0;" edge="1" parent="1" source="teacher" target="roster">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="1690" y="960" />
+            <mxPoint as="targetPoint" x="1480" y="790" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="teacher-grade" style="edgeStyle=none;rounded=0;html=0;strokeColor=#17212b;strokeWidth=2;endArrow=none;exitX=0.5;exitY=0.5384615384615384;exitPerimeter=0;entryX=1.0;entryY=0.5;entryPerimeter=0;" edge="1" parent="1" source="teacher" target="grade">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="1690" y="960" />
+            <mxPoint as="targetPoint" x="1480" y="1020" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="catalog" value="Просмотреть каталог&#10;курсов на семестр" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=25;fontColor=#17212b;strokeColor=#17212b;strokeWidth=2;ellipse;fillColor=#f7f9fc;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="305.0" y="215.0" width="330" height="110" />
+        </mxCell>
+        <mxCell id="enroll" value="Записаться&#10;на курс" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=25;fontColor=#17212b;strokeColor=#17212b;strokeWidth=2;ellipse;fillColor=#f7f9fc;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="305.0" y="445.0" width="330" height="110" />
+        </mxCell>
+        <mxCell id="schedule" value="Просмотреть&#10;своё расписание" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=25;fontColor=#17212b;strokeColor=#17212b;strokeWidth=2;ellipse;fillColor=#f7f9fc;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="305.0" y="715.0" width="330" height="110" />
+        </mxCell>
+        <mxCell id="drop" value="Отказаться&#10;от курса" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=25;fontColor=#17212b;strokeColor=#17212b;strokeWidth=2;ellipse;fillColor=#f7f9fc;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="305.0" y="955.0" width="330" height="110" />
+        </mxCell>
+        <mxCell id="roster" value="Просмотреть список&#10;зачисленных студентов" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=25;fontColor=#17212b;strokeColor=#17212b;strokeWidth=2;ellipse;fillColor=#f7f9fc;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1120.0" y="735.0" width="360" height="110" />
+        </mxCell>
+        <mxCell id="grade" value="Выставить оценку&#10;по итогам курса" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=25;fontColor=#17212b;strokeColor=#17212b;strokeWidth=2;ellipse;fillColor=#f7f9fc;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1120.0" y="965.0" width="360" height="110" />
+        </mxCell>
+        <mxCell id="student" value="Студент" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=25;fontColor=#17212b;strokeColor=#17212b;strokeWidth=2;shape=umlActor;fillColor=#ffffff;verticalLabelPosition=bottom;verticalAlign=top;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="70" y="580" width="60" height="130" />
+        </mxCell>
+        <mxCell id="teacher" value="Преподаватель" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=25;fontColor=#17212b;strokeColor=#17212b;strokeWidth=2;shape=umlActor;fillColor=#ffffff;verticalLabelPosition=bottom;verticalAlign=top;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1660" y="890" width="60" height="130" />
+        </mxCell>
+        <mxCell id="catalog-note" value="Каталог содержит название курса, преподавателя,&#10;количество зачётных единиц и свободные места." style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=25;fontColor=#17212b;strokeColor=#17212b;strokeWidth=2;shape=note;size=12;fillColor=#fffdf4;strokeColor=#817755;fontSize=21;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="800" y="205" width="680" height="130" />
+        </mxCell>
+        <mxCell id="enroll-note" value="При наличии мест курс добавляется в расписание.&#10;Если мест нет — студент попадает в лист ожидания.&#10;При освобождении места система уведомляет студента.&#10;При совпадении времени курсов система&#10;предупреждает о конфликте расписания." style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=25;fontColor=#17212b;strokeColor=#17212b;strokeWidth=2;shape=note;size=12;fillColor=#fffdf4;strokeColor=#817755;fontSize=21;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="800" y="385" width="680" height="225" />
+        </mxCell>
+        <mxCell id="drop-note" value="Отказ возможен только&#10;в первую неделю.&#10;Место освобождается&#10;для других студентов." style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=25;fontColor=#17212b;strokeColor=#17212b;strokeWidth=2;shape=note;size=12;fillColor=#fffdf4;strokeColor=#817755;fontSize=20;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="800" y="945" width="290" height="130" />
+        </mxCell>
+        <mxCell id="note-catalog" style="edgeStyle=none;rounded=0;html=0;strokeColor=#817755;strokeWidth=2;endArrow=none;dashed=1;dashPattern=9 6;exitX=1.0;exitY=0.5;exitPerimeter=0;entryX=0.0;entryY=0.5;entryPerimeter=0;" edge="1" parent="1" source="catalog" target="catalog-note">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="635" y="270" />
+            <mxPoint as="targetPoint" x="800" y="270" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="note-enroll" style="edgeStyle=none;rounded=0;html=0;strokeColor=#817755;strokeWidth=2;endArrow=none;dashed=1;dashPattern=9 6;exitX=1.0;exitY=0.5;exitPerimeter=0;entryX=0.0;entryY=0.5111111111111111;entryPerimeter=0;" edge="1" parent="1" source="enroll" target="enroll-note">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="635" y="500" />
+            <mxPoint as="targetPoint" x="800" y="500" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="note-drop" style="edgeStyle=none;rounded=0;html=0;strokeColor=#817755;strokeWidth=2;endArrow=none;dashed=1;dashPattern=9 6;exitX=1.0;exitY=0.5;exitPerimeter=0;entryX=0.0;entryY=0.5;entryPerimeter=0;" edge="1" parent="1" source="drop" target="drop-note">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="635" y="1010" />
+            <mxPoint as="targetPoint" x="800" y="1010" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

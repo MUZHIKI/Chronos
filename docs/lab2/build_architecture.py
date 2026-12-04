@@ -1,5 +1,7 @@
 """Render the same report outline, figures and tables to Word and Markdown."""
+from io import BytesIO
 from pathlib import Path
+import subprocess
 from tempfile import gettempdir
 from urllib.parse import quote
 
@@ -20,6 +22,7 @@ from architecture_content import PAGES
 
 ROOT = Path(__file__).resolve().parent
 PNG = Path(gettempdir())/"chronos-lab2"/"diagrams"
+NODE = Path.home()/".cache/codex-runtimes/codex-primary-runtime/dependencies/node"
 SVG_NAMESPACE = "http://schemas.microsoft.com/office/drawing/2016/SVG/main"
 doc = Document()
 sec = doc.sections[0]
@@ -110,18 +113,32 @@ def add_table(headers, rows, widths):
     p.paragraph_format.space_after=Pt(1)
 
 
-def add_figure(name, label):
-    path=PNG/(name+".png")
-    with Image.open(path) as im:
+def add_figure(name, label, folder):
+    svg_path=ROOT/folder/(name+".svg")
+    if folder=="wireframes":
+        rasterizer = """
+const sharp = require(process.argv[1]);
+sharp(process.argv[2], { density: 144 }).png().toBuffer()
+    .then(image => process.stdout.write(image))
+    .catch(error => { console.error(error); process.exitCode = 1; });
+"""
+        raster = subprocess.run(
+            [NODE/"bin/node", "-e", rasterizer, NODE/"node_modules/sharp", svg_path],
+            stdout=subprocess.PIPE,
+            check=True,
+        ).stdout
+    else:
+        raster=(PNG/(name+".png")).read_bytes()
+    with Image.open(BytesIO(raster)) as im:
         width=min(7.10,6.20*im.width/im.height)
     p=doc.add_paragraph()
     p.alignment=WD_ALIGN_PARAGRAPH.CENTER
     p.paragraph_format.space_after=Pt(0)
     p.paragraph_format.keep_with_next=True
-    inline=p.add_run().add_picture(str(path),width=Inches(width))._inline
+    inline=p.add_run().add_picture(BytesIO(raster),width=Inches(width))._inline
     inline.docPr.set("descr",label)
     # Word uses the editable-source SVG at any zoom. Older viewers can use the PNG.
-    svg=Part(PackURI("/word/media/"+name+".svg"),"image/svg+xml",(ROOT/"diagrams"/(name+".svg")).read_bytes(),doc.part.package)
+    svg=Part(PackURI("/word/media/"+name+".svg"),"image/svg+xml",svg_path.read_bytes(),doc.part.package)
     rid=doc.part.relate_to(svg,RT.IMAGE)
     extlist=OxmlElement("a:extLst")
     ext=OxmlElement("a:ext")
@@ -130,7 +147,8 @@ def add_figure(name, label):
     ref.set(qn("r:embed"),rid)
     extlist.append(ext)
     inline.xpath(".//a:blip")[0].append(extlist)
-    doc.add_paragraph(label,"Caption")
+    if folder=="diagrams":
+        doc.add_paragraph(label,"Caption")
 
 
 md=[]
@@ -150,10 +168,13 @@ for page_index,blocks in enumerate(PAGES):
             p.add_run("Статус").bold=True
             p.add_run(" — "+value)
             md.extend(["**Статус** — "+value,""])
-        elif kind=="figure":
+        elif kind in ("figure","wireframe"):
             name,label=value
-            add_figure(name,label)
-            md.extend([f"![{label}](diagrams/{name}.svg)","",label,""])
+            folder="diagrams" if kind=="figure" else "wireframes"
+            add_figure(name,label,folder)
+            md.extend([f"![{label}]({folder}/{name}.svg)",""])
+            if kind=="figure":
+                md.extend([label,""])
         elif kind=="code":
             p=doc.add_paragraph()
             p.paragraph_format.left_indent=Inches(.18)
@@ -180,6 +201,6 @@ field.set(qn("w:instr"),"PAGE")
 foot._p.append(field)
 doc.core_properties.title="Архитектура и прототип Chronos"
 doc.core_properties.author="Нуруллин Эльмир и Душкин Владимир"
-doc.save(ROOT/"Chronos_ЛР2_архитектура.docx")
+doc.save(ROOT/"Chronos_ЛР2.docx")
 (ROOT/"architecture.md").write_text("\n".join(md),encoding="utf-8")
 print(f"Built {len(PAGES)} report pages")

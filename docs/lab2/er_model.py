@@ -11,7 +11,7 @@ ENTITIES = {
     "invitations": ("Приглашение", ["PK id", "FK team_id", "email", "token_hash", "expires_at", "accepted_at"]),
     "invitation_roles": ("Роль приглашения", ["PK/FK invitation_id", "PK/FK role_code"]),
     "weekly_intervals": ("Рабочий интервал", ["PK id", "FK member_id", "weekday", "start_minute", "end_minute"]),
-    "date_changes": ("Изменение на дату", ["PK id", "FK member_id", "date, kind", "full_day", "start_minute", "end_minute"]),
+    "date_changes": ("Изменение на дату", ["PK id", "FK member_id", "FK task_id", "date, kind", "full_day", "start_minute", "end_minute"]),
     "tasks": ("Задача", ["PK id", "FK team_id", "FK assignee_id", "FK priority_code", "FK status_code", "title, description", "estimate_minutes", "due_date"]),
     "priority_levels": ("Уровень приоритета", ["PK code", "name", "sort_order"]),
     "task_statuses": ("Статус задачи", ["PK code", "name"]),
@@ -23,6 +23,10 @@ ENTITIES = {
 }
 
 W, ROW, HEADER = 304, 27, 64
+EDGE_CARDINALITIES = {
+    ("time_entries", "timer_id"): ("optional", "optional"),
+    ("date_changes", "task_id"): ("optional", "many"),
+}
 SHEETS = [
     ("06-er-people", "Участники и роли", 807, [
         ("users", 16, 67, False), ("memberships", 399, 67, False), ("membership_roles", 781, 67, False),
@@ -43,6 +47,7 @@ SHEETS = [
         ("memberships","weekly_intervals","member_id","W","E",146,173,[(359,146),(359,173)]),
         ("memberships","date_changes","member_id","E","W",146,173,[(742,146),(742,173)]),
         ("memberships","tasks","assignee_id","S","N",550,550,[]),
+        ("tasks","date_changes","task_id","N","W",650,200,[(650,278),(743,278),(743,200)]),
         ("teams","tasks","team_id","E","W",484,455,[(359,484),(359,455)]),
         ("task_statuses","tasks","status_code","W","E",636,536,[(742,636),(742,536)]),
         ("priority_levels","tasks","priority_code","W","E",445,509,[(742,445),(742,509)]),
@@ -116,24 +121,25 @@ def draw_er(Diagram, out):
 
         for parent,child,fk,a,b,offset_a,offset_b,bends in edges:
             start,end=port(parent,a,offset_a),port(child,b,offset_b)
-            optional = (child,fk)==("time_entries","timer_id")
-            relations.append((parent,child,fk,optional))
+            parent_count,child_count=EDGE_CARDINALITIES.get((child,fk),("one","many"))
+            relations.append((parent,child,fk,parent_count,child_count))
             d.parts.append(f'<g data-parent="{parent}" data-child="{child}" data-fk="{fk}"><title>{escape(child+"."+fk+" → "+parent)}</title>')
             d.path([start,*bends,end])
-            marker(d,*start,a,"optional" if optional else "one")
-            marker(d,*end,b,"optional" if optional else "many")
+            marker(d,*start,a,parent_count)
+            marker(d,*end,b,child_count)
             d.parts.append("</g>")
         d.save(filename)
 
     declared = {(key,row.split()[1]) for key,(_,rows) in ENTITIES.items() for row in rows if "FK " in row}
-    drawn = [(c,f) for _,c,f,_ in relations]
+    drawn = [(c,f) for _,c,f,_,_ in relations]
     assert set(drawn)==declared and len(drawn)==len(declared), "Each FK needs one drawn relationship"
     lines=['digraph Chronos {','graph [rankdir=LR, nodesep=0.7, ranksep=1.3, splines=polyline];',
            'node [shape=record, fontname="Arial", fontsize=14];','edge [dir=both, fontsize=11, fontname="Arial"];']
     for key,(title,rows) in ENTITIES.items():
         attributes="\\l".join(rows)+"\\l"
         lines.append(f'{key} [label="{{{title} / {key}|{attributes}}}"];')
-    for p,c,f,opt in relations:
-        tail,head=("odottee","odottee") if opt else ("teetee","crowodot")
+    arrow = {"one": "teetee", "optional": "odottee", "many": "crowodot"}
+    for p,c,f,parent_count,child_count in relations:
+        tail,head=arrow[parent_count],arrow[child_count]
         lines.append(f'{p} -> {c} [arrowtail="{tail}", arrowhead="{head}", label="{f}"];')
     (out/"08-er-full.dot").write_text("\n".join(lines+["}",""]),encoding="utf-8")

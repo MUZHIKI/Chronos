@@ -1,33 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="780" viewBox="0 0 1080 780">
-<rect width="1080" height="780" fill="white"/>
-<rect x="1" y="1" width="1078" height="778" rx="4" fill="white" stroke="#777777"/>
-<text x="35" y="48" font-family="Arial, sans-serif" font-size="27" fill="#222222" font-weight="bold">WF 10 · Мобильное представление · 360 px</text>
-<rect x="60" y="83" width="360" height="655" rx="4" fill="#fafafa" stroke="#777777"/>
-<rect x="60" y="83" width="360" height="57" rx="4" fill="#eeeeee" stroke="#777777"/>
-<text x="75" y="120" font-family="Arial, sans-serif" font-size="22" fill="#222222" font-weight="bold">☰  Chronos</text>
-<text x="76" y="177" font-family="Arial, sans-serif" font-size="25" fill="#222222" font-weight="bold">Выбранная неделя</text>
-<text x="76" y="221" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">Доступно 16 ч · план 20 ч</text>
-<text x="76" y="253" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">Дефицит 4 ч · 125% красный</text>
-<rect x="76" y="284" width="328" height="43" rx="4" fill="#dddddd" stroke="#777777"/>
-<text x="88" y="313" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="bold">Создать задачу</text>
-<rect x="76" y="352" width="328" height="87" rx="4" fill="white" stroke="#777777"/>
-<text x="88" y="383" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="bold">Пн · перегрузка</text>
-<text x="88" y="417" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">4 ч доступно / 5 ч план</text>
-<rect x="76" y="456" width="328" height="87" rx="4" fill="white" stroke="#777777"/>
-<text x="88" y="487" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="bold">Вт · перегрузка</text>
-<text x="88" y="521" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">4 ч доступно / 5 ч план</text>
-<rect x="76" y="560" width="328" height="87" rx="4" fill="white" stroke="#777777"/>
-<text x="88" y="591" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="bold">Ср · перегрузка</text>
-<text x="88" y="625" font-family="Arial, sans-serif" font-size="20" fill="#222222" font-weight="normal">0 ч доступно / 2 ч план</text>
-<text x="76" y="696" font-family="Arial, sans-serif" font-size="21" fill="#222222" font-weight="normal">Открыть день → задачи</text>
-<text x="474" y="169" font-family="Arial, sans-serif" font-size="22" fill="#222222" font-weight="normal">Таблица превращается в карточки.</text>
-<text x="474" y="213" font-family="Arial, sans-serif" font-size="22" fill="#222222" font-weight="normal">Меню раскрывается по кнопке.</text>
-<text x="474" y="257" font-family="Arial, sans-serif" font-size="22" fill="#222222" font-weight="normal">Форма задачи идёт в одну колонку.</text>
-<text x="474" y="301" font-family="Arial, sans-serif" font-size="22" fill="#222222" font-weight="normal">Дневной план — список дат.</text>
-<text x="474" y="345" font-family="Arial, sans-serif" font-size="22" fill="#222222" font-weight="normal">Кнопки подтверждения под формой.</text>
-<text x="474" y="389" font-family="Arial, sans-serif" font-size="22" fill="#222222" font-weight="normal">Отмена не меняет сохранённый план.</text>
-<text x="474" y="433" font-family="Arial, sans-serif" font-size="22" fill="#222222" font-weight="normal">360 / 768 / 1440 px.</text>
-<text x="474" y="477" font-family="Arial, sans-serif" font-size="22" fill="#222222" font-weight="normal">На 768 px — компактное меню.</text>
-<text x="474" y="521" font-family="Arial, sans-serif" font-size="22" fill="#222222" font-weight="normal">На 1440 px — боковая навигация.</text>
-<text x="474" y="565" font-family="Arial, sans-serif" font-size="22" fill="#222222" font-weight="normal">Без горизонтальной прокрутки.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="808" viewBox="0 0 840 808" role="img">
+<title>Мой план недели на узком экране</title>
+<rect x="1" y="1" width="838" height="806" rx="4" fill="white" stroke="#ababab"/>
+<rect x="36" y="24" width="360" height="762" rx="4" fill="#ffffff" stroke="#ababab"/>
+<rect x="36" y="24" width="360" height="50" rx="4" fill="#eeeeee" stroke="#ababab"/>
+<text x="49" y="56" font-family="Arial, sans-serif" font-size="21" fill="#252525" font-weight="700" text-anchor="start">☰  Chronos</text>
+<text x="381" y="56" font-family="Arial, sans-serif" font-size="15" fill="#252525" font-weight="400" text-anchor="end">Сотрудник · Выход</text>
+<text x="52" y="110" font-family="Arial, sans-serif" font-size="23" fill="#252525" font-weight="700" text-anchor="start">Мой план недели</text>
+<text x="52" y="140" font-family="Arial, sans-serif" font-size="18" fill="#252525" font-weight="700" text-anchor="start">Выбранная неделя</text>
+<text x="52" y="166" font-family="Arial, sans-serif" font-size="15" fill="#252525" font-weight="400" text-anchor="start" text-decoration="underline">Предыдущая неделя</text>
+<text x="221" y="166" font-family="Arial, sans-serif" font-size="15" fill="#252525" font-weight="400" text-anchor="start" text-decoration="underline">Следующая неделя</text>
+<text x="52" y="201" font-family="Arial, sans-serif" font-size="23" fill="#252525" font-weight="700" text-anchor="start">Итоги недели</text>
+<text x="52" y="227" font-family="Arial, sans-serif" font-size="17" fill="#252525" font-weight="400" text-anchor="start">Доступно 16 ч · план 20 ч</text>
+<text x="52" y="250" font-family="Arial, sans-serif" font-size="17" fill="#252525" font-weight="400" text-anchor="start">Свободно 0 ч · дефицит 4 ч</text>
+<text x="52" y="273" font-family="Arial, sans-serif" font-size="17" fill="#252525" font-weight="400" text-anchor="start">Остаток недели −4 ч</text>
+<text x="52" y="296" font-family="Arial, sans-serif" font-size="17" fill="#252525" font-weight="400" text-anchor="start">Загрузка недели 125% · перегрузка</text>
+<rect x="52" y="315" width="328" height="42" rx="4" fill="#dddddd" stroke="#ababab"/>
+<text x="63" y="342" font-family="Arial, sans-serif" font-size="19" fill="#252525" font-weight="700" text-anchor="start">Создать задачу</text>
+<text x="52" y="393" font-family="Arial, sans-serif" font-size="23" fill="#252525" font-weight="700" text-anchor="start">Загрузка по дням</text>
+<rect x="52" y="407" width="328" height="109" rx="4" fill="white" stroke="#ababab"/>
+<text x="64" y="431" font-family="Arial, sans-serif" font-size="18" fill="#252525" font-weight="700" text-anchor="start">Пн · перегрузка</text>
+<text x="64" y="454" font-family="Arial, sans-serif" font-size="16" fill="#252525" font-weight="400" text-anchor="start">Доступно 4 ч · план 5 ч · остаток −1 ч</text>
+<text x="64" y="477" font-family="Arial, sans-serif" font-size="17" fill="#87252a" font-weight="400" text-anchor="start">125% · дефицит 1 ч</text>
+<text x="64" y="501" font-family="Arial, sans-serif" font-size="17" fill="#252525" font-weight="700" text-anchor="start" text-decoration="underline">Открыть перегрузку</text>
+<rect x="52" y="526" width="328" height="109" rx="4" fill="white" stroke="#ababab"/>
+<text x="64" y="550" font-family="Arial, sans-serif" font-size="18" fill="#252525" font-weight="700" text-anchor="start">Вт · перегрузка</text>
+<text x="64" y="573" font-family="Arial, sans-serif" font-size="16" fill="#252525" font-weight="400" text-anchor="start">Доступно 4 ч · план 5 ч · остаток −1 ч</text>
+<text x="64" y="596" font-family="Arial, sans-serif" font-size="17" fill="#87252a" font-weight="400" text-anchor="start">125% · дефицит 1 ч</text>
+<text x="64" y="620" font-family="Arial, sans-serif" font-size="17" fill="#252525" font-weight="700" text-anchor="start" text-decoration="underline">Открыть перегрузку</text>
+<rect x="52" y="645" width="328" height="109" rx="4" fill="white" stroke="#ababab"/>
+<text x="64" y="669" font-family="Arial, sans-serif" font-size="18" fill="#252525" font-weight="700" text-anchor="start">Ср · перегрузка</text>
+<text x="64" y="692" font-family="Arial, sans-serif" font-size="16" fill="#252525" font-weight="400" text-anchor="start">Доступно 0 ч · план 2 ч · остаток −2 ч</text>
+<text x="64" y="715" font-family="Arial, sans-serif" font-size="17" fill="#87252a" font-weight="400" text-anchor="start">Дефицит 2 ч</text>
+<text x="64" y="739" font-family="Arial, sans-serif" font-size="17" fill="#252525" font-weight="700" text-anchor="start" text-decoration="underline">Открыть перегрузку</text>
+<text x="435" y="90" font-family="Arial, sans-serif" font-size="23" fill="#252525" font-weight="700" text-anchor="start">Веб-интерфейс на 360 px</text>
+<text x="435" y="128" font-family="Arial, sans-serif" font-size="18" fill="#535353" font-weight="400" text-anchor="start">Меню открывает разделы Chronos.</text>
+<text x="435" y="160" font-family="Arial, sans-serif" font-size="18" fill="#535353" font-weight="400" text-anchor="start">Действие относится к дню в карточке.</text>
+<text x="435" y="192" font-family="Arial, sans-serif" font-size="18" fill="#535353" font-weight="400" text-anchor="start">Остальные дни ниже по странице.</text>
 </svg>

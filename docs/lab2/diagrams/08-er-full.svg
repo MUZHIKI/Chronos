@@ -158,7 +158,7 @@
 <text x="473" y="153" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#20364a">id</text>
 </g>
 <g data-entity="date_changes" data-reference="false">
-<rect x="781" y="65" width="304" height="236" rx="4" fill="#ffffff" stroke="#445d70" stroke-width="2"/>
+<rect x="781" y="65" width="304" height="263" rx="4" fill="#ffffff" stroke="#445d70" stroke-width="2"/>
 <rect x="781" y="65" width="304" height="64" rx="4" fill="#dce9e9" stroke="#445d70" stroke-width="2"/>
 <text x="793" y="93" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#20364a">Изменение на дату</text>
 <text x="794" y="117" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#20364a">date_changes</text>
@@ -166,10 +166,12 @@
 <text x="855" y="153" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#20364a">id</text>
 <text x="793" y="180" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#30655e">FK</text>
 <text x="855" y="180" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#20364a">member_id</text>
-<text x="855" y="207" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#20364a">date, kind</text>
-<text x="855" y="234" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#20364a">full_day</text>
-<text x="855" y="261" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#20364a">start_minute</text>
-<text x="855" y="288" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#20364a">end_minute</text>
+<text x="793" y="207" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#30655e">FK</text>
+<text x="855" y="207" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#20364a">task_id</text>
+<text x="855" y="234" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#20364a">date, kind</text>
+<text x="855" y="261" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#20364a">full_day</text>
+<text x="855" y="288" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#20364a">start_minute</text>
+<text x="855" y="315" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#20364a">end_minute</text>
 </g>
 <g data-entity="teams" data-reference="true">
 <rect x="16" y="403" width="304" height="101" rx="4" fill="#ffffff" stroke="#445d70" stroke-width="2"/>
@@ -248,6 +250,13 @@
 <polyline points="558,181 542,181" fill="none" stroke="#445d70" stroke-width="2.6" stroke-linejoin="round"/>
 <polyline points="558,346 550,332 542,346" fill="none" stroke="#445d70" stroke-width="2.6" stroke-linejoin="round"/>
 <circle cx="550" cy="325" r="4.8" fill="white" stroke="#445d70" stroke-width="2.5"/>
+</g>
+<g data-parent="tasks" data-child="date_changes" data-fk="task_id"><title>date_changes.task_id → tasks</title>
+<polyline points="650,347 650,278 743,278 743,200 781,200" fill="none" stroke="#445d70" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="642,339 658,339" fill="none" stroke="#445d70" stroke-width="2.6" stroke-linejoin="round"/>
+<circle cx="650" cy="325" r="4.8" fill="white" stroke="#445d70" stroke-width="2.5"/>
+<polyline points="780,192 766,200 780,208" fill="none" stroke="#445d70" stroke-width="2.6" stroke-linejoin="round"/>
+<circle cx="759" cy="200" r="4.8" fill="white" stroke="#445d70" stroke-width="2.5"/>
 </g>
 <g data-parent="teams" data-child="tasks" data-fk="team_id"><title>tasks.team_id → teams</title>
 <polyline points="320,484 359,484 359,455 399,455" fill="none" stroke="#445d70" stroke-width="2.6" stroke-linejoin="round"/>

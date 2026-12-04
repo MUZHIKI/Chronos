@@ -1,199 +1,1351 @@
 <script setup>
-import {ref,computed,onUnmounted,watch,nextTick} from 'vue';
-import {savedDemoWeek,uid,clone,dates,shift,clock,minute,intervals,validateIntervals,available,day,period,metrics,validateChange,validateTask,replaceTask,checkProposal,applyProposal,startTimer,stopTimer,seed} from './domain.mjs';
-const KEY='chronos.lab2.v1';
-let initial=seed(),loadError='';
-try{let saved=localStorage.getItem(KEY);if(saved){let p=JSON.parse(saved);if(p.schema!==1||!Array.isArray(p.tasks)||!Array.isArray(p.people))throw Error();initial=p;}}catch{loadError='Локальные данные не прочитаны. Загружен учебный пример.';}
-const state=ref(initial),role=ref('employee'),logged=ref(false),route=ref('week'),menu=ref(false),week=ref(savedDemoWeek(initial)),personId=ref('v');
-const toast=ref(loadError),error=ref(''),networkError=ref(false),selectedDay=ref(shift(week.value,2));
-const login=ref({email:'vladimir@chronos.test',password:'chronos',role:'employee'}),loginErrors=ref(0),lockedUntil=ref(0);
-const tick=ref(Date.now()),interval=setInterval(()=>tick.value=Date.now(),1000);onUnmounted(()=>clearInterval(interval));
-const isManager=computed(()=>role.value==='manager');
-const isAdmin=computed(()=>role.value==='admin');
-const person=computed(()=>state.value.people.find(p=>p.id===personId.value));
-const ds=computed(()=>dates(week.value));
-const summary=computed(()=>period(state.value,personId.value,ds.value));
-const visibleTasks=computed(()=>state.value.tasks.filter(t=>isManager.value||t.personId===personId.value));
-const who=id=>state.value.people.find(p=>p.id===id)?.name||'Участник';
-const format=n=>new Intl.NumberFormat('ru-RU',{maximumFractionDigits:2}).format(n);
-const dateLabel=d=>new Date(d+'T12:00:00Z').toLocaleDateString('ru-RU',{day:'numeric',month:'short',timeZone:'UTC'});
-const dow=d=>new Date(d+'T12:00:00Z').toLocaleDateString('ru-RU',{weekday:'short',timeZone:'UTC'});
-const percent=m=>m.percent===null?'—':format(m.percent)+'%';
-const status=m=>m.tone==='red'?'Перегрузка':m.tone==='none'?'Нет рабочих часов':m.tone==='green'?'Менее 50%':'50–100%';
-const heading=computed(()=>({week:'Мой план недели',schedule:'Мой график',tasks:'Задачи',task:'Карточка задачи',time:'Учёт времени',team:'Загрузка команды',ai:'Помощь с перегрузкой',members:'Участники и роли'}[route.value]));
-const navigation=computed(()=>isAdmin.value?[['members','Участники']]:[['week','План недели'],['schedule','Мой график'],['tasks','Задачи'],['time','Учёт времени'],...(isManager.value?[['team','Команда']]:[])]);
-function go(to){if(!['team','ai'].includes(to))personId.value='v';route.value=to;menu.value=false;error.value='';proposal.value=null;}
-function persist(next,message='Сохранено в локальном прототипе'){
- if(networkError.value)throw Error('Имитация сбоя сохранения. Изменения не сохранены; повторите попытку.');
- try{localStorage.setItem(KEY,JSON.stringify(next));}catch{throw Error('Локальное хранилище недоступно или заполнено. Изменения не сохранены.');}
- state.value=next;toast.value=message;error.value='';
-}
-function run(fn){try{error.value='';toast.value='';fn();}catch(e){error.value=e.message;}}
-watch(error,async value=>{if(value){await nextTick();document.querySelector('[role="alert"]')?.focus();}});
-function signIn(){run(()=>{
- if(tick.value<lockedUntil.value)throw Error('Вход заблокирован на 15 минут после пяти ошибок.');
- if(login.value.email!=='vladimir@chronos.test'||login.value.password!=='chronos'){
-  loginErrors.value++;if(loginErrors.value>=5)lockedUntil.value=Date.now()+15*60*1000;
-  throw Error(loginErrors.value>=5?'Пять ошибок: вход заблокирован на 15 минут.':'Неверные демонстрационные данные.');
- }
- role.value=login.value.role;logged.value=true;toast.value='';go(isAdmin.value?'members':'week');loginErrors.value=0;
-});}
-function reset(){run(()=>{
- persist(seed(week.value),'Учебный пример восстановлен на выбранной неделе');
- personId.value='v';selectedDay.value=shift(week.value,2);
- change.value={id:'',date:shift(week.value,2),kind:'extra',start:'09:00',end:'12:00',fullDay:false};
- entry.value={id:'',date:shift(week.value,4),start:'13:00',end:'14:00'};
- timeTask.value='CHR-12';changePreview.value=null;taskPreview.value=null;loadSchedule();
- go(isAdmin.value?'members':'week');
-});}
-function moveWeek(n){
- const previous=week.value;
- week.value=shift(previous,n*7);
- selectedDay.value=shift(week.value,2);
- if(!change.value.id && change.value.date===shift(previous,2))change.value.date=shift(week.value,2);
- if(!entry.value.id && entry.value.date===shift(previous,4))entry.value.date=shift(week.value,4);
-}
+import { computed, nextTick, onUnmounted, ref, watch } from 'vue';
+import CapacitySummary from './CapacitySummary.vue';
+import DayLoadTable from './DayLoadTable.vue';
+import PlanComparison from './PlanComparison.vue';
+import {
+  applyProposal, checkProposal, clock, clone, compareTaskPlan, dates, day, dayAvailability, metrics, minute,
+  period, rangeLoad, replaceSchedule, replaceTask, savedDemoWeek, seed, shift, startTimer, stopTimer,
+  demoAccount, demoPassword, uid, validDate, validateChange, validateTask, weekday, weekOf, withDemoAccounts,
+} from './domain.mjs';
+import { dateLabel, format, hours, loadLabel, localDate, localTime, priorities, roles, shortWeekdays, statuses, weekdays } from './presentation.mjs';
 
-const schedule=ref([]),schedulePreview=ref(null);
-function loadSchedule(){schedule.value=person.value.schedule.map(xs=>xs.map(([a,b])=>`${clock(a)}–${clock(b)}`).join('; '));schedulePreview.value=null;}
-loadSchedule();
-function previewSchedule(){run(()=>{let next=clone(state.value);next.people.find(p=>p.id===personId.value).schedule=schedule.value.map(x=>validateIntervals(intervals(x)));schedulePreview.value=next;});}
-function saveSchedule(){run(()=>{if(!schedulePreview.value)throw Error('Сначала проверьте график.');let next=clone(schedulePreview.value);next.revision++;persist(next);schedulePreview.value=null;});}
-watch(schedule,()=>schedulePreview.value=null,{deep:true});
-const change=ref({id:'',date:shift(week.value,2),kind:'extra',start:'09:00',end:'12:00',fullDay:false}),changePreview=ref(null);
-const ownChanges=computed(()=>state.value.changes.filter(c=>c.personId===personId.value));
-watch(change,()=>changePreview.value=null,{deep:true});
-function makeChange(){return {...change.value,id:change.value.id||uid(),personId:personId.value,start:minute(change.value.start),end:minute(change.value.end)};}
-function previewChange(){run(()=>{let c=makeChange();validateChange(state.value,c);let next=clone(state.value);next.changes=next.changes.filter(x=>x.id!==c.id);next.changes.push(c);changePreview.value=next;});}
-function saveChange(){run(()=>{if(!changePreview.value)throw Error('Сначала посмотрите новый расчёт.');let next=clone(changePreview.value);next.revision++;persist(next);change.value.id='';changePreview.value=null;});}
-function editChange(c){change.value={...c,start:clock(c.start||0),end:clock(c.end||1440)};}
-function deleteChange(c){run(()=>{let next=clone(state.value);next.changes=next.changes.filter(x=>x.id!==c.id);next.revision++;persist(next,'Изменение на дату удалено; часы пересчитаны');});}
+const DATA_KEY = 'chronos.lab2.v1';
+const ATTEMPTS_KEY = 'chronos.lab2.login';
+const primaryDemoMember = 'v';
 
-const filter=ref({status:'',priority:'',due:'',personId:''});
-const filtered=computed(()=>visibleTasks.value.filter(t=>(!filter.value.status||t.status===filter.value.status)&&(!filter.value.priority||t.priority===filter.value.priority)&&(!filter.value.due||t.due===filter.value.due)&&(!filter.value.personId||t.personId===filter.value.personId)));
-const draft=ref(null),taskPreview=ref(null),taskAi=ref(null),aiMode=ref('success'),aiBusy=ref(false);
-function openTask(t=null){go('task');draft.value=t?clone(t):{id:'CHR-'+uid().slice(0,6),title:'',description:'',estimate:5,due:ds.value[4],priority:'Средний',status:'Запланирована',personId:personId.value,plan:Object.fromEntries(ds.value.slice(0,5).map(d=>[d,1]))};taskPreview.value=null;taskAi.value=null;}
-const planDates=computed(()=>draft.value?[...new Set([...ds.value,...Object.keys(draft.value.plan)])].sort():[]);
-watch(draft,()=>taskPreview.value=null,{deep:true});
-function previewTask(){run(()=>{validateTask(draft.value);if(!isManager.value&&draft.value.personId!==personId.value)throw Error('Можно менять только свои задачи.');taskPreview.value=replaceTask(state.value,draft.value);});}
-function saveTask(){run(()=>{if(!taskPreview.value)throw Error('Сначала проверьте дневной план.');validateTask(draft.value);let next=clone(taskPreview.value);next.revision++;persist(next,'Задача сохранена; загрузка пересчитана');go('tasks');});}
-const facts=t=>state.value.entries.filter(e=>e.taskId===t.id).reduce((a,e)=>a+(e.end-e.start)/3600000,0);
-const taskShare=computed(()=>draft.value?metrics(period(state.value,draft.value.personId,ds.value).capacity,Object.entries(draft.value.plan).filter(([d])=>ds.value.includes(d)).reduce((a,[,v])=>a+Number(v||0),0)):metrics(0,0));
-function estimateAi(){run(()=>{if(!draft.value.description.trim())throw Error('Сначала опишите задачу.');aiBusy.value=true;taskAi.value=null;let mode=aiMode.value;setTimeout(()=>{
- aiBusy.value=false;
- if(mode==='timeout'){error.value='Имитация тайм-аута ИИ. Оценка не изменена; введите часы вручную.';return;}
- taskAi.value={min:4,max:6,chosen:5,explanation:'Нужны запросы, обработка ошибок и проверка. Это фиксированный учебный ответ; история задач в оценке не использовалась.'};
- },450);});}
-function acceptEstimate(){run(()=>{let n=Number(taskAi.value.chosen);if(!(n>0)||(n*4)%1)throw Error('Выберите значение > 0 с шагом 0,25.');draft.value.estimate=n;taskAi.value=null;toast.value='Оценка добавлена в черновик. Согласуйте дневной план и подтвердите сохранение.';});}
-
-const proposal=ref(null),proposalTaskId=ref('CHR-12');
-const proposalCheck=computed(()=>proposal.value?checkProposal(state.value,proposal.value.task):null);
-const dayTasks=computed(()=>visibleTasks.value.filter(t=>t.personId===personId.value && Number(t.plan[selectedDay.value])>0));
-function startAi(){
- go('ai');
- proposalTaskId.value=dayTasks.value[0]?.id || '';
-}
-function makeProposal(kind='valid'){run(()=>{
- if(!isManager.value)throw Error('Рекомендации по команде доступны руководителю.');
- let original=dayTasks.value.find(t=>t.id===proposalTaskId.value);if(!original)throw Error('Выберите задачу этого дня.');
- const requestedDay=selectedDay.value,requestedRevision=state.value.revision;
- aiBusy.value=true;proposal.value=null;
- setTimeout(()=>run(()=>{aiBusy.value=false;
-  if(!logged.value || route.value!=='ai' || !isManager.value || proposalTaskId.value!==original.id || selectedDay.value!==requestedDay)return;
-  if(aiMode.value==='timeout')throw Error('Имитация тайм-аута ИИ. План не изменён; доступна ручная правка.');
-  let task=clone(original),explanation='';
-  if(kind==='invalid'){
-   let source=requestedDay;
-   let target=shift(source,1);let amount=Number(task.plan[source]||0);task.plan[source]=0;task.plan[target]=Number(task.plan[target]||0)+amount;explanation='Учебный вариант переноса; система проверяет каждый затронутый день.';
-  }else{
-   let candidate=state.value.people.find(p=>p.id!==task.personId&&checkProposal(state.value,{...task,personId:p.id}).allowed);
-   if(!candidate)throw Error('Выполнимый вариант не найден. Измените план вручную.');
-   task.personId=candidate.id;explanation=`Передать задачу участнику ${candidate.name}. Это фиксированный учебный поиск по доступным участникам, имитация ответа ИИ.`;
+function decodeSaved(raw) {
+  const value = JSON.parse(raw);
+  if (value.schema !== 1 || !['people', 'tasks', 'entries', 'changes', 'invitations'].every(key => Array.isArray(value[key]))
+      || !value.people.some(person => person.id === primaryDemoMember) || !value.timers) {
+    throw new Error('Не удалось прочитать данные Chronos.');
   }
-  proposal.value={task,revision:requestedRevision,explanation};
- }),450);
-});}
-function confirmProposal(){run(()=>{let next=applyProposal(state.value,proposal.value,role.value);persist(next,'Подтверждённое изменение применено; все затронутые дни пересчитаны');proposal.value=null;});}
+  return withDemoAccounts(value);
+}
 
-const timeTask=ref('CHR-12'),entry=ref({id:'',date:shift(week.value,4),start:'13:00',end:'14:00'});
-const active=computed(()=>state.value.timers[personId.value]);
-const elapsed=computed(()=>active.value?Math.max(0,Math.floor((tick.value-active.value.startedAt)/1000)):0);
-const elapsedText=computed(()=>[Math.floor(elapsed.value/3600),Math.floor(elapsed.value/60)%60,elapsed.value%60].map(n=>String(n).padStart(2,'0')).join(':'));
-const timeEntries=computed(()=>state.value.entries.filter(e=>e.personId===personId.value&&e.taskId===timeTask.value));
-const currentTimeTask=computed(()=>state.value.tasks.find(t=>t.id===timeTask.value));
-function beginTimer(){run(()=>{if(!visibleTasks.value.some(t=>t.id===timeTask.value))throw Error('Нет доступа к задаче.');persist(startTimer(state.value,personId.value,timeTask.value),'Таймер запущен');});}
-function endTimer(){run(()=>persist(stopTimer(state.value,personId.value),'Таймер остановлен; запись сохранена'))}
-function saveEntry(){run(()=>{
- let a=Date.parse(`${entry.value.date}T${entry.value.start}:00+04:00`),b=Date.parse(`${entry.value.date}T${entry.value.end}:00+04:00`);
- if(!Number.isFinite(a)||!Number.isFinite(b)||a>=b)throw Error('Начало записи должно быть раньше конца.');
- let next=clone(state.value),value={id:entry.value.id||uid(),personId:personId.value,taskId:timeTask.value,start:a,end:b};
- if(entry.value.id&&!next.entries.some(e=>e.id===entry.value.id&&e.personId===personId.value))throw Error('Можно менять только свои записи.');
- next.entries=next.entries.filter(e=>e.id!==value.id);next.entries.push(value);persist(next,'Запись сохранена; факт обновлён, план прежний');entry.value.id='';
- });}
-const localDate=n=>new Date(n).toLocaleDateString('en-CA',{timeZone:'Europe/Samara'});
-const localTime=n=>new Date(n).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Samara'});
-function editEntry(e){entry.value={id:e.id,date:localDate(e.start),start:localTime(e.start),end:localTime(e.end)};}
-function deleteEntry(e){run(()=>{if(e.personId!==personId.value)throw Error('Можно удалять только свои записи.');let next=clone(state.value);next.entries=next.entries.filter(x=>x.id!==e.id);persist(next,'Запись удалена; план не изменён');});}
-const invite=ref({email:'',role:'employee'});
-function addInvite(){run(()=>{if(!isAdmin.value)throw Error('Недостаточно прав.');if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(invite.value.email))throw Error('Укажите корректный email.');let next=clone(state.value);next.invitations.push({...invite.value,id:uid(),status:'Ожидает принятия'});persist(next,'Демонстрационное приглашение создано. Письмо не отправлялось.');invite.value.email='';});}
-function changeRole(id,value){run(()=>{if(!isAdmin.value)throw Error('Недостаточно прав.');let next=clone(state.value);next.people.find(p=>p.id===id).role=value;persist(next,'Роль изменена в учебных данных');});}
-const roleLabel=r=>({employee:'Сотрудник',manager:'Руководитель',admin:'Администратор'}[r]);
+let stored = null;
+let initial = seed();
+let loadMessage = '';
+try {
+  stored = localStorage.getItem(DATA_KEY);
+  if (stored) initial = decodeSaved(stored);
+} catch {
+  loadMessage = 'Не удалось прочитать локальные данные. Открыт учебный пример.';
+}
+
+const state = ref(initial);
+const route = ref('week');
+const sessionId = ref('');
+const actorId = computed(() => sessionId.value || primaryDemoMember);
+const role = computed(() => sessionId.value ? actor.value?.role || '' : '');
+const menu = ref(false);
+const networkError = ref(false);
+const simulateTimeout = ref(false);
+const feedback = ref(null);
+const notice = ref(loadMessage);
+const week = ref(savedDemoWeek(initial));
+const days = computed(() => dates(week.value));
+const isManager = computed(() => role.value === 'manager');
+const isAdmin = computed(() => role.value === 'admin');
+const actor = computed(() => state.value.people.find(person => person.id === actorId.value));
+const workingPeople = computed(() => state.value.people.filter(person => person.role !== 'admin'));
+const who = id => state.value.people.find(person => person.id === id)?.name || 'Участник';
+const summary = computed(() => period(state.value, actorId.value, days.value));
+const weekLabel = computed(() => dateLabel(days.value[0]) + ' — ' + dateLabel(days.value[6]));
+const navigation = computed(() => {
+  if (isAdmin.value) return [['members', 'Участники']];
+  const items = [['week', 'План недели'], ['schedule', 'Мой график'], ['tasks', 'Задачи'], ['time', 'Учёт времени']];
+  if (isManager.value) items.push(['team', 'Команда']);
+  return items;
+});
+const navRoute = computed(() => ({
+  'schedule-template': 'schedule', task: 'tasks', estimate: 'tasks', correction: 'team',
+})[route.value] || route.value);
+const heading = computed(() => ({
+  week: 'Мой план недели', schedule: 'Мой график', 'schedule-template': 'Недельный шаблон', tasks: 'Задачи',
+  task: taskDraft.value ? 'Задача ' + taskDraft.value.id.toUpperCase() : 'Новая задача',
+  estimate: 'Оценка трудоёмкости с ИИ', team: 'Загрузка команды',
+  correction: 'Корректировка плана', time: 'Учёт времени', members: 'Участники и роли',
+})[route.value]);
+
+let requestTimer;
+const aiPending = ref(false);
+function cancelRequest() {
+  clearTimeout(requestTimer);
+  aiPending.value = false;
+}
+function go(screen) {
+  cancelRequest();
+  feedback.value = null;
+  route.value = screen;
+  menu.value = false;
+}
+function run(action, place = 'page') {
+  feedback.value = null;
+  notice.value = '';
+  try { action(); } catch (error) { feedback.value = { place, text: error.message }; }
+}
+watch(feedback, async error => {
+  if (error) {
+    await nextTick();
+    document.querySelector('[role="alert"]')?.focus();
+  }
+});
+function commit(next, message) {
+  if (networkError.value) throw new Error('Имитация сбоя сохранения. Изменения не записаны. Повторите попытку.');
+  let latest;
+  try {
+    latest = localStorage.getItem(DATA_KEY);
+  } catch {
+    throw new Error('Браузер не дал доступ к локальному хранилищу.');
+  }
+  if (latest !== stored) {
+    state.value = latest ? decodeSaved(latest) : seed(week.value);
+    stored = latest;
+    schedulePreview.value = changePreview.value = taskPreview.value = proposal.value = null;
+    throw new Error('Данные обновились в другом окне. Проверьте изменения снова.');
+  }
+  next.revision = state.value.revision + 1;
+  const raw = JSON.stringify(next);
+  try { localStorage.setItem(DATA_KEY, raw); } catch { throw new Error('Не удалось сохранить данные в браузере.'); }
+  stored = raw;
+  state.value = next;
+  notice.value = message;
+}
+function prepared(next) {
+  return { next, revision: state.value.revision };
+}
+function confirmPreview(preview, message) {
+  if (!preview || preview.revision !== state.value.revision) throw new Error('Сначала заново проверьте расчёт.');
+  commit(preview.next, message);
+}
+function askDemoAI(answer, errorText, place) {
+  const timeout = simulateTimeout.value;
+  cancelRequest();
+  aiPending.value = true;
+  requestTimer = setTimeout(() => {
+    aiPending.value = false;
+    run(() => {
+      if (timeout) throw new Error(errorText);
+      answer();
+    }, place);
+  }, 500);
+}
+
+const credentials = ref({ email: 'vladimir@chronos.test', password: demoPassword });
+const loginAddress = computed(() => credentials.value.email.trim().toLowerCase());
+const emptyAttempts = { count: 0, until: 0 };
+
+function readAttempts() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(ATTEMPTS_KEY));
+    if (Number.isInteger(saved?.count) && Number.isFinite(saved?.until)) return { 'vladimir@chronos.test': saved };
+    if (saved && typeof saved === 'object' && !Array.isArray(saved)) return saved;
+  } catch { /* The demo can still track attempts for this page. */ }
+  return {};
+}
+const attempts = ref(readAttempts());
+const accountAttempts = computed(() => {
+  const saved = attempts.value[loginAddress.value];
+  return Number.isInteger(saved?.count) && Number.isFinite(saved?.until) ? saved : emptyAttempts;
+});
+const now = ref(Date.now());
+const clockTimer = setInterval(() => { now.value = Date.now(); }, 1000);
+onUnmounted(() => {
+  clearInterval(clockTimer);
+  cancelRequest();
+});
+const lockMinutes = computed(() => Math.max(0, Math.ceil((accountAttempts.value.until - now.value) / 60000)));
+function saveAttempts(email, value) {
+  attempts.value = { ...attempts.value, [email]: value };
+  try { localStorage.setItem(ATTEMPTS_KEY, JSON.stringify(attempts.value)); } catch { /* Keep attempts for this page. */ }
+}
+function signIn() {
+  run(() => {
+    const email = loginAddress.value;
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !credentials.value.password) {
+      throw new Error('Укажите email и пароль.');
+    }
+    const previous = accountAttempts.value;
+    if (previous.until > Date.now()) throw new Error('Вход этой учётной записи временно заблокирован.');
+    const account = demoAccount(state.value, email, credentials.value.password);
+    if (!account) {
+      const count = (previous.until ? 0 : previous.count) + 1;
+      saveAttempts(email, { count, until: count >= 5 ? Date.now() + 15 * 60000 : 0 });
+      throw new Error(count >= 5 ? 'Пять ошибок. Вход заблокирован на 15 минут.' : 'Неверный email или пароль.');
+    }
+    saveAttempts(email, emptyAttempts);
+    sessionId.value = account.id;
+    filters.value = blankFilters();
+    timeTask.value = '';
+    if (isManager.value) {
+      const overloaded = workingPeople.value.find(person => period(state.value, person.id, days.value).dailyDeficit > 0);
+      selectMember(overloaded?.id || account.id);
+    }
+    go(isAdmin.value ? 'members' : 'week');
+  }, 'login');
+}
+function signOut() {
+  sessionId.value = '';
+  editingPerson.value = '';
+  taskDraft.value = taskPreview.value = estimate.value = proposal.value = null;
+  dayDetail.value = '';
+  notice.value = '';
+  go('week');
+}
+
+const dayDetail = ref('');
+const weekRows = computed(() => makeDayRows(actorId.value));
+const detailTasks = computed(() => tasksFor(actorId.value, dayDetail.value));
+const selectedDayRow = computed(() => weekRows.value.find(row => row.date === dayDetail.value));
+function makeDayRows(personId) {
+  return days.value.map((date, index) => ({
+    date, short: shortWeekdays[index], label: dateLabel(date), load: day(state.value, personId, date),
+  }));
+}
+function tasksFor(personId, date) {
+  return state.value.tasks.filter(task => task.personId === personId && Number(task.plan[date]) > 0);
+}
+function moveWeek(increment) {
+  week.value = shift(week.value, increment * 7);
+  dayDetail.value = '';
+  teamDay.value = week.value;
+  clearDateChange();
+  entryDraft.value = blankEntry();
+  taskPreview.value = null;
+  feedback.value = null;
+}
+function showDay(date) {
+  dayDetail.value = date;
+  nextTick(() => document.querySelector('#day-detail')?.scrollIntoView({ block: 'nearest' }));
+}
+
+const scheduleDraft = ref([]);
+const editingDay = ref(-1);
+const schedulePreview = ref(null);
+const scheduleRows = computed(() => days.value.map((date, index) => ({
+  date, weekday: weekdays[index], short: shortWeekdays[index],
+  ...dayAvailability(state.value, actorId.value, date),
+})));
+const selectedScheduleDate = ref('');
+const changePreview = ref(null);
+const changeDraft = ref(null);
+const selectedScheduleRow = computed(() => scheduleRows.value.find(row => row.date === selectedScheduleDate.value));
+const changesForDate = computed(() => state.value.changes.filter(change =>
+  change.personId === actorId.value && change.date === selectedScheduleDate.value,
+));
+const changeTasks = computed(() => state.value.tasks.filter(task => task.personId === actorId.value));
+const scheduleTotals = computed(() => {
+  if (!schedulePreview.value) return [];
+  const before = summary.value;
+  const after = period(schedulePreview.value.next, actorId.value, days.value);
+  return [{ label: 'Неделя', before, after }];
+});
+const changeMetrics = computed(() => {
+  if (!changePreview.value) return null;
+  const date = selectedScheduleDate.value;
+  const datesInWeek = dates(weekOf(date));
+  return [
+    { label: dateLabel(date), before: day(state.value, actorId.value, date), after: day(changePreview.value.next, actorId.value, date) },
+    { label: 'Неделя выбранной даты', before: period(state.value, actorId.value, datesInWeek), after: period(changePreview.value.next, actorId.value, datesInWeek) },
+  ];
+});
+function readSchedule() {
+  scheduleDraft.value = actor.value.schedule.map(ranges => ranges.map(([start, end]) => ({
+    start: clock(start), end: clock(end),
+  })));
+  schedulePreview.value = null;
+  editingDay.value = -1;
+}
+function openScheduleTemplate() {
+  clearDateChange();
+  readSchedule();
+  go('schedule-template');
+}
+function editTemplateDay(index) {
+  editingDay.value = index;
+  feedback.value = null;
+  nextTick(() => document.getElementById('template-day-title')?.focus());
+}
+function blankChange() {
+  return { id: '', kind: 'extra', taskId: '', fullDay: false, start: '', end: '' };
+}
+function clearDateChange() {
+  selectedScheduleDate.value = '';
+  changeDraft.value = null;
+  changePreview.value = null;
+}
+function openSchedule() {
+  clearDateChange();
+  go('schedule');
+}
+function openDateChange(date) {
+  if (route.value !== 'schedule') openSchedule();
+  if (date !== selectedScheduleDate.value) {
+    selectedScheduleDate.value = date;
+    changeDraft.value = changesForDate.value.length ? null : blankChange();
+    changePreview.value = null;
+    feedback.value = null;
+    notice.value = '';
+  }
+  nextTick(() => document.getElementById('change-title')?.focus());
+}
+function closeDateChange() {
+  const date = selectedScheduleDate.value;
+  clearDateChange();
+  feedback.value = null;
+  nextTick(() => document.getElementById('schedule-edit-' + date)?.focus());
+}
+function addInterval(index) {
+  scheduleDraft.value[index].push({ start: '', end: '' });
+}
+function draftHours(intervals) {
+  return intervals.reduce((total, interval) => total + Math.max(0, minute(interval.end) - minute(interval.start) || 0) / 60, 0);
+}
+watch(scheduleDraft, () => { schedulePreview.value = null; }, { deep: true });
+watch(changeDraft, () => { changePreview.value = null; }, { deep: true });
+function previewSchedule() {
+  run(() => {
+    const intervals = scheduleDraft.value.map(ranges => ranges.map(row => [minute(row.start), minute(row.end)]));
+    schedulePreview.value = prepared(replaceSchedule(state.value, actorId.value, intervals));
+  }, 'schedule');
+}
+function saveSchedule() {
+  run(() => {
+    confirmPreview(schedulePreview.value, 'Недельный шаблон сохранён.');
+    openSchedule();
+  }, 'schedule');
+}
+function previewChange() {
+  run(() => {
+    const form = changeDraft.value;
+    const change = {
+      ...form, date: selectedScheduleDate.value, id: form.id || uid(), personId: actorId.value,
+      taskId: form.taskId || null, fullDay: form.kind === 'absence' && form.fullDay,
+      start: minute(form.start), end: minute(form.end),
+    };
+    if (change.fullDay) {
+      change.start = 0;
+      change.end = 1440;
+    }
+    validateChange(state.value, change);
+    const next = clone(state.value);
+    next.changes = next.changes.filter(item => item.id !== change.id);
+    next.changes.push(change);
+    changePreview.value = prepared(next);
+  }, 'change');
+}
+function saveChange() {
+  run(() => {
+    confirmPreview(changePreview.value, 'Изменение на дату сохранено. Загрузка пересчитана.');
+    closeDateChange();
+  }, 'change');
+}
+function cancelChange() {
+  if (!changesForDate.value.length) {
+    closeDateChange();
+    return;
+  }
+  changeDraft.value = null;
+  changePreview.value = null;
+  feedback.value = null;
+  nextTick(() => document.getElementById('change-title')?.focus());
+}
+function editChange(change) {
+  changeDraft.value = change ? {
+    id: change.id, kind: change.kind, taskId: change.taskId || '', fullDay: change.fullDay,
+    start: clock(change.start ?? 0), end: clock(change.end ?? 1440),
+  } : blankChange();
+  changePreview.value = null;
+  feedback.value = null;
+  nextTick(() => document.getElementById('change-form-title')?.focus());
+}
+function changeInterval(change) {
+  return change.kind === 'absence' && change.fullDay ? 'Весь день' : clock(change.start) + '–' + clock(change.end);
+}
+function deleteChange(id) {
+  run(() => {
+    const next = clone(state.value);
+    next.changes = next.changes.filter(item => item.personId !== actorId.value || item.id !== id);
+    commit(next, 'Изменение на дату удалено. Загрузка пересчитана.');
+    changePreview.value = null;
+    if (!changesForDate.value.length || changeDraft.value?.id === id) {
+      changeDraft.value = null;
+      nextTick(() => document.getElementById('change-title')?.focus());
+    }
+  }, 'change');
+}
+
+const visibleTasks = computed(() => isAdmin.value ? [] : state.value.tasks.filter(task => isManager.value || task.personId === actorId.value));
+const blankFilters = () => ({ status: '', priority: '', due: '', personId: '' });
+const filters = ref(blankFilters());
+const filteredTasks = computed(() => visibleTasks.value.filter(task =>
+  (!filters.value.status || task.status === filters.value.status)
+  && (!filters.value.priority || task.priority === filters.value.priority)
+  && (!filters.value.due || task.due === filters.value.due)
+  && (!filters.value.personId || task.personId === filters.value.personId),
+));
+const taskDraft = ref(null);
+const taskReturn = ref('tasks');
+const newPlanDate = ref('');
+const creatingTask = ref(false);
+const taskPreview = ref(null);
+const estimate = ref(null);
+const existingTask = computed(() => state.value.tasks.find(task => task.id === taskDraft.value?.id));
+const taskDays = computed(() => {
+  const weekDates = days.value.slice(0, 5);
+  const otherDays = Object.keys(taskDraft.value?.plan || {}).filter(date => !weekDates.includes(date));
+  return [...weekDates, ...otherDays].sort();
+});
+const plannedHours = computed(() => Object.values(taskDraft.value?.plan || {}).reduce((sum, hours) => sum + (Number(hours) || 0), 0));
+const liveTaskPlan = computed(() => {
+  if (!taskDraft.value || !state.value.people.some(item => item.id === taskDraft.value.personId)) return null;
+  const task = taskDraft.value;
+  const next = replaceTask(state.value, task);
+  const total = period(next, task.personId, days.value);
+  const taskWeekHours = days.value.reduce((sum, date) => sum + (Number(task.plan[date]) || 0), 0);
+  const overloads = days.value.filter(date => Number(task.plan[date]) > 0)
+    .map(date => ({ date, load: day(next, task.personId, date) }))
+    .filter(row => row.load.deficit > 0).sort((a, b) => b.load.deficit - a.load.deficit);
+  const toDeadline = validDate(task.due) && task.due >= week.value ? rangeLoad(next, task.personId, week.value, task.due) : null;
+  return { total, share: metrics(total.capacity, taskWeekHours), toDeadline, overloads };
+});
+const comparison = computed(() => taskPreview.value ? compareTaskPlan(state.value, taskPreview.value.next, taskDraft.value) : []);
+watch(taskDraft, () => { taskPreview.value = null; }, { deep: true });
+function openTask(task = null, returnTo = 'tasks') {
+  if (task && !visibleTasks.value.some(item => item.id === task.id)) return;
+  notice.value = '';
+  taskReturn.value = returnTo;
+  creatingTask.value = !task;
+  taskDraft.value = task ? clone(task) : {
+    id: 'CHR-' + uid().slice(0, 6), title: '', description: '', estimate: 5,
+    due: days.value[4], priority: 'Средний', status: 'Запланирована', personId: actorId.value,
+    plan: Object.fromEntries(days.value.slice(0, 5).map(date => [date, 1])),
+  };
+  taskPreview.value = estimate.value = null;
+  newPlanDate.value = '';
+  go('task');
+}
+function cancelTask() {
+  taskDraft.value = taskPreview.value = estimate.value = null;
+  go(taskReturn.value);
+}
+function addPlanDate() {
+  run(() => {
+    if (!validDate(newPlanDate.value)) throw new Error('Выберите день для планирования.');
+    if (newPlanDate.value > taskDraft.value.due) throw new Error('Выберите день не позже срока задачи.');
+    taskDraft.value.plan[newPlanDate.value] ??= 0;
+    newPlanDate.value = '';
+  }, 'task');
+}
+function checkTaskAccess(task) {
+  if (!isManager.value && (task.personId !== actorId.value || (existingTask.value && existingTask.value.personId !== actorId.value))) {
+    throw new Error('Сотрудник может менять только свои задачи.');
+  }
+  if (!workingPeople.value.some(person => person.id === task.personId)) {
+    throw new Error('Выберите исполнителя с рабочей ролью.');
+  }
+  validateTask(task);
+}
+function previewTask() {
+  run(() => {
+    checkTaskAccess(taskDraft.value);
+    taskPreview.value = prepared(replaceTask(state.value, taskDraft.value));
+  }, 'task');
+}
+function saveTask() {
+  run(() => {
+    checkTaskAccess(taskDraft.value);
+    confirmPreview(taskPreview.value, 'Задача сохранена. Загрузка пересчитана.');
+    if (taskReturn.value === 'correction') {
+      proposal.value = null;
+      taskReturn.value = 'team';
+    }
+    cancelTask();
+  }, 'task');
+}
+function showEstimate() {
+  run(() => {
+    if (!taskDraft.value.description.trim()) throw new Error('Добавьте описание задачи для расчёта оценки.');
+    go('estimate');
+    requestEstimate();
+  }, 'task');
+}
+function requestEstimate() {
+  estimate.value = null;
+  feedback.value = null;
+  askDemoAI(() => {
+    const history = visibleTasks.value.filter(task => task.id !== taskDraft.value.id && task.status === 'Завершена' && facts(task) > 0);
+    const average = history.length ? history.reduce((sum, task) => sum + facts(task), 0) / history.length : 5;
+    const chosen = Math.max(0.25, Math.round(average * 4) / 4);
+    estimate.value = { min: Math.max(0.25, chosen - 1), max: chosen + 1, chosen, history: history.length > 0 };
+  }, 'Истекло время ожидания оценки. Вернитесь в карточку и укажите часы вручную.', 'estimate');
+}
+function takeEstimate() {
+  run(() => {
+    const selected = Number(estimate.value.chosen);
+    if (!Number.isFinite(selected) || selected <= 0 || selected * 4 % 1) {
+      throw new Error('Укажите положительную оценку с шагом 0,25 ч.');
+    }
+    taskDraft.value.estimate = selected;
+    closeEstimate();
+    notice.value = 'Оценка перенесена в черновик. Проверьте распределение по дням.';
+  }, 'estimate');
+}
+function closeEstimate() {
+  estimate.value = null;
+  go('task');
+}
+
+const teamPerson = ref(actorId.value);
+const teamDay = ref(week.value);
+const showAllMembers = ref(false);
+const showAllDays = ref(false);
+const teamRows = computed(() => workingPeople.value.map(person => ({ ...person, load: period(state.value, person.id, days.value) })));
+const shownPeople = computed(() => {
+  const activePeople = teamRows.value.filter(person => person.load.plan > 0 || person.id === teamPerson.value);
+  return showAllMembers.value ? teamRows.value : activePeople;
+});
+const teamDays = computed(() => makeDayRows(teamPerson.value));
+const overloadedDays = computed(() => teamDays.value.filter(row => row.load.deficit > 0));
+const shownTeamDays = computed(() => showAllDays.value || !overloadedDays.value.length ? teamDays.value : overloadedDays.value);
+const teamDayTasks = computed(() => tasksFor(teamPerson.value, teamDay.value));
+const proposalTaskId = ref('');
+const proposal = ref(null);
+const proposalTask = computed(() => teamDayTasks.value.find(item => item.id === proposalTaskId.value));
+const proposalCheck = computed(() => proposal.value ? checkProposal(state.value, proposal.value.task) : null);
+const largerDeficit = computed(() => proposalCheck.value?.rows?.find(row => row.after.deficit > row.before.deficit));
+function selectMember(id) {
+  teamPerson.value = id;
+  teamDay.value = overloadedDays.value[0]?.date || week.value;
+}
+function openCorrection(date = teamDay.value) {
+  teamDay.value = date;
+  if (!isManager.value || !teamDayTasks.value.length) return;
+  proposal.value = null;
+  proposalTaskId.value = teamDayTasks.value[0].id;
+  go('correction');
+}
+function makeProposal(kind) {
+  run(() => {
+    if (!isManager.value || !proposalTask.value) throw new Error('Выберите задачу для корректировки.');
+    const original = clone(proposalTask.value);
+    const source = teamDay.value;
+    const revision = state.value.revision;
+    proposal.value = null;
+    askDemoAI(() => {
+      const task = clone(original);
+      let title;
+      if (kind === 'move') {
+        const target = shift(source, 1);
+        const amount = Number(task.plan[source]);
+        task.plan[source] = 0;
+        task.plan[target] = (Number(task.plan[target]) || 0) + amount;
+        title = 'Перенести ' + hours(amount) + ' · ' + weekdays[weekday(source)].toLowerCase()
+          + ' → ' + weekdays[weekday(target)].toLowerCase();
+      } else {
+        const candidate = workingPeople.value.find(person => person.id !== task.personId
+          && checkProposal(state.value, { ...task, personId: person.id }).allowed);
+        if (!candidate) throw new Error('Подходящий исполнитель не найден. Откройте задачу для ручной правки.');
+        task.personId = candidate.id;
+        title = 'Передать ' + task.id + ' участнику ' + candidate.name;
+      }
+      proposal.value = { task, title, revision };
+    }, 'Истекло время ожидания рекомендации. Можно изменить задачу вручную.', 'correction');
+  }, 'correction');
+}
+function confirmProposal() {
+  run(() => {
+    if (!proposal.value || !proposalCheck.value.allowed) throw new Error('Сначала выберите допустимый вариант.');
+    const next = applyProposal(state.value, proposal.value, role.value);
+    commit(next, 'Изменение подтверждено. Загрузка участников пересчитана.');
+    proposal.value = null;
+    go('team');
+  }, 'correction');
+}
+
+const timeTask = ref('');
+const activeTimer = computed(() => state.value.timers[actorId.value]);
+const timeChoices = computed(() => state.value.tasks.filter(task => !isAdmin.value && (
+  isManager.value || task.personId === actorId.value || activeTimer.value?.taskId === task.id
+  || state.value.entries.some(entry => entry.personId === actorId.value && entry.taskId === task.id)
+)));
+const currentTimeTask = computed(() => timeChoices.value.find(task => task.id === timeTask.value));
+const canRecord = computed(() => visibleTasks.value.some(task => task.id === timeTask.value));
+const entryDraft = ref(blankEntry());
+const timeRows = computed(() => state.value.entries.filter(entry => entry.personId === actorId.value && entry.taskId === timeTask.value)
+  .sort((a, b) => a.start - b.start));
+const elapsed = computed(() => activeTimer.value ? Math.max(0, Math.floor((now.value - activeTimer.value.startedAt) / 1000)) : 0);
+const elapsedText = computed(() => [Math.floor(elapsed.value / 3600), Math.floor(elapsed.value / 60) % 60, elapsed.value % 60]
+  .map(unit => String(unit).padStart(2, '0')).join(':'));
+function facts(task) {
+  const wholeTask = isManager.value || task.personId === actorId.value;
+  return state.value.entries.filter(entry => entry.taskId === task.id && (wholeTask || entry.personId === actorId.value))
+    .reduce((sum, entry) => sum + (entry.end - entry.start) / 3600000, 0);
+}
+const currentFact = computed(() => currentTimeTask.value ? facts(currentTimeTask.value) : 0);
+function blankEntry() {
+  return { id: '', date: shift(week.value, 4), start: '13:00', end: '14:00', endDate: '' };
+}
+function openTime(taskId) {
+  timeTask.value = activeTimer.value?.taskId || [taskId, timeTask.value].find(id => timeChoices.value.some(task => task.id === id))
+    || timeChoices.value.find(task => task.personId === actorId.value)?.id || timeChoices.value[0]?.id || '';
+  entryDraft.value = blankEntry();
+  go('time');
+}
+function beginTimer() {
+  run(() => {
+    if (!canRecord.value) throw new Error('Выберите доступную задачу.');
+    if (activeTimer.value) return;
+    const startedAt = Date.now();
+    commit(startTimer(state.value, actorId.value, timeTask.value, startedAt), '');
+    now.value = startedAt;
+  }, 'timer');
+}
+function endTimer() {
+  run(() => {
+    if (activeTimer.value) commit(stopTimer(state.value, actorId.value), 'Таймер остановлен. Запись сохранена.');
+  }, 'timer');
+}
+function saveEntry() {
+  run(() => {
+    const form = entryDraft.value;
+    const previous = timeRows.value.find(entry => entry.id === form.id);
+    if (form.id ? !previous : !canRecord.value) throw new Error('Выберите свою запись или доступную задачу.');
+    const start = Date.parse(form.date + 'T' + form.start + ':00+04:00');
+    const endDate = form.endDate || form.date;
+    const end = Date.parse(endDate + 'T' + form.end + ':00+04:00');
+    if (!validDate(form.date) || !validDate(endDate) || !Number.isFinite(start) || !Number.isFinite(end) || end <= start) {
+      throw new Error('Укажите дату. Конец записи должен быть позже её начала.');
+    }
+    const next = clone(state.value);
+    const value = { id: form.id || uid(), personId: actorId.value, taskId: timeTask.value, start, end };
+    next.entries = next.entries.filter(entry => entry.id !== value.id);
+    next.entries.push(value);
+    commit(next, 'Запись сохранена. Факт пересчитан.');
+    entryDraft.value = blankEntry();
+  }, 'entry');
+}
+function editEntry(entry) {
+  const date = localDate(entry.start);
+  entryDraft.value = { id: entry.id, date, start: localTime(entry.start), end: localTime(entry.end),
+    endDate: localDate(entry.end) === date ? '' : localDate(entry.end) };
+  nextTick(() => document.querySelector('#manual-entry')?.scrollIntoView({ block: 'nearest' }));
+}
+function deleteEntry(id) {
+  run(() => {
+    const next = clone(state.value);
+    next.entries = next.entries.filter(entry => entry.id !== id || entry.personId !== actorId.value);
+    commit(next, 'Запись удалена. Факт пересчитан.');
+    if (entryDraft.value.id === id) entryDraft.value = blankEntry();
+  }, 'entry');
+}
+
+const invite = ref({ email: '', role: 'employee' });
+const showAllRoles = ref(false);
+const roleRows = computed(() => showAllRoles.value ? state.value.people : state.value.people.slice(0, 2));
+const editingPerson = ref('');
+const editedRole = ref('employee');
+function addInvite() {
+  run(() => {
+    const email = invite.value.email.trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new Error('Введите корректный email.');
+    if (state.value.invitations.some(item => item.email === email)
+        || state.value.people.some(person => person.email === email)) {
+      throw new Error('Этот адрес уже есть в списке участников или приглашений.');
+    }
+    const next = clone(state.value);
+    next.invitations.push({ ...invite.value, email, id: uid(), status: 'Ожидает принятия' });
+    commit(next, '');
+    invite.value.email = '';
+  }, 'invite');
+}
+function acceptInvite(id) {
+  run(() => {
+    const next = clone(state.value);
+    const item = next.invitations.find(invitation => invitation.id === id && invitation.status === 'Ожидает принятия');
+    if (!item) return;
+    item.status = 'Принято';
+    next.people.push({ id: uid(), name: item.email.split('@')[0], email: item.email, role: item.role,
+      schedule: Array.from({ length: 7 }, () => []) });
+    commit(next, 'Приглашение принято. Участник добавлен.');
+    showAllRoles.value = true;
+  }, 'invite');
+}
+function saveRole(id) {
+  run(() => {
+    const next = clone(state.value);
+    next.people.find(person => person.id === id).role = editedRole.value;
+    commit(next, 'Роль участника обновлена.');
+    editingPerson.value = '';
+  }, 'members');
+}
+function resetDemo() {
+  run(() => {
+    commit(seed(week.value), 'Учебный пример восстановлен.');
+    dayDetail.value = '';
+    teamPerson.value = primaryDemoMember;
+    teamDay.value = week.value;
+    filters.value = blankFilters();
+    editingPerson.value = '';
+    go(isAdmin.value ? 'members' : 'week');
+  });
+}
+watch(role, (current, previous) => {
+  if (!current && sessionId.value) signOut();
+  if (current && previous && current !== previous) go(isAdmin.value ? 'members' : 'week');
+});
+
+function navigate(screen) {
+  notice.value = '';
+  if (screen === 'schedule') return openSchedule();
+  if (screen === 'time') return openTime();
+  if (screen === 'team') {
+    const selected = workingPeople.value.some(person => person.id === teamPerson.value);
+    selectMember(selected ? teamPerson.value : actorId.value);
+    showAllDays.value = false;
+  }
+  go(screen);
+}
 </script>
-
 <template>
- <div class="demo">Учебный прототип · данные хранятся в браузере · ИИ имитируется · настоящей авторизации и отправки писем нет</div>
- <header class="top"><div class="actions"><button v-if="logged" class="menu" aria-label="Открыть меню" @click="menu=!menu">☰</button><div class="brand">chronos<em>.</em></div></div><div class="identity" v-if="logged"><span>Владимир · {{roleLabel(role)}}</span><button @click="logged=false;error=''">Выйти</button></div><small v-else>План по реальным часам</small></header>
- <section v-if="!logged" class="panel login"><small>Демонстрационная рабочая область</small><h1>Добро пожаловать</h1><p class="muted">Посмотрите, как личный график меняет план и помогает заранее увидеть перегрузку.</p><form @submit.prevent="signIn"><label>Email<input v-model="login.email" type="email" autocomplete="username"></label><label>Пароль<input v-model="login.password" type="password" autocomplete="current-password"></label><label>Демонстрационная роль<select v-model="login.role"><option value="employee">Сотрудник</option><option value="manager">Руководитель</option><option value="admin">Администратор</option></select></label><p class="muted">Учебные данные: vladimir@chronos.test / chronos</p><div v-if="error" class="notice error" role="alert">{{error}}</div><button class="primary">Войти в демо</button></form></section>
- <div v-else class="shell" :class="{open:menu}"><nav aria-label="Основная навигация"><button v-for="[key,label] in navigation" :key="key" :class="{active:route===key||(route==='task'&&key==='tasks')}" @click="go(key)">{{label}}</button><div class="section-gap"><small>Проверка ошибок</small><label class="checkbox section-gap"><input type="checkbox" v-model="networkError">Сбой сохранения</label><button class="section-gap" @click="reset">Сбросить демо</button></div></nav>
- <main><div v-if="toast" class="toast" role="status">{{toast}} <button class="link" @click="toast=''" aria-label="Скрыть сообщение">Закрыть</button></div><div class="heading"><div><h1>{{heading}}</h1><small v-if="!isAdmin">Неделя {{dateLabel(ds[0])}} — {{dateLabel(ds[6])}} · личный график</small></div><div class="actions" v-if="!isAdmin"><button @click="moveWeek(-1)" aria-label="Предыдущая неделя">←</button><button @click="moveWeek(1)" aria-label="Следующая неделя">→</button><button v-if="['week','tasks'].includes(route)" class="primary" @click="openTask()">Новая задача</button></div></div>
- <div v-if="error" class="notice error" role="alert" tabindex="-1">{{error}}</div>
+  <header class="topbar">
+    <div class="brand-group">
+      <button v-if="role" type="button" class="menu-button" aria-label="Меню" aria-controls="chronos-navigation" :aria-expanded="menu" @click="menu = !menu">
+        <span aria-hidden="true">☰</span>
+      </button>
+      <span class="brand">Chronos</span>
+    </div>
+    <div v-if="role" class="session">
+      <span class="session-person">{{ actor.name }}</span>
+      <span>{{ roles[role] }}</span>
+      <button class="text-button logout" aria-label="Выход" @click="signOut">Выход</button>
+    </div>
+    <span v-else class="header-note">Доступ по email</span>
+  </header>
 
- <template v-if="route==='week'">
-  <div class="stats"><div class="stat" v-for="[label,n] in [['Доступно',summary.capacity],['План',summary.plan],['Свободно за неделю',summary.free],['Дефицит недели',summary.deficit]]"><small>{{label}}</small><strong>{{format(n)}} ч</strong></div></div>
-  <div class="toolbar"><span class="pill" :class="summary.tone">{{percent(summary)}} · {{status(summary)}}</span><button @click="go('schedule')">Изменить доступность</button></div>
-  <div class="panel"><h2>Загрузка по дням</h2><p class="muted">Дневной дефицит показывается отдельно: {{format(summary.dailyDeficit)}} ч. Свободные часы другого дня его не отменяют.</p><table class="responsive-table"><thead><tr><th>День</th><th>Доступно</th><th>План</th><th>Дефицит</th><th>Загрузка</th></tr></thead><tbody><tr v-for="d in ds" :key="d" class="clickable" @click="selectedDay=d"><td data-label="День"><button class="link" @click.stop="selectedDay=d">{{dow(d)}} {{dateLabel(d)}}</button></td><td data-label="Доступно">{{format(day(state,personId,d).capacity)}} ч</td><td data-label="План">{{format(day(state,personId,d).plan)}} ч</td><td data-label="Дефицит">{{format(day(state,personId,d).deficit)}} ч</td><td data-label="Загрузка"><span class="pill" :class="day(state,personId,d).tone">{{percent(day(state,personId,d))}} · {{status(day(state,personId,d))}}</span></td></tr></tbody></table>
-  <div class="day-detail"><h3>{{dateLabel(selectedDay)}} · задачи дня</h3><div v-for="t in visibleTasks.filter(t=>t.personId===personId&&Number(t.plan[selectedDay])>0)" :key="t.id" class="toolbar"><button class="link" @click="openTask(t)">{{t.id}} · {{t.title}}</button><span>{{format(t.plan[selectedDay])}} ч</span></div><p v-if="!visibleTasks.some(t=>t.personId===personId&&Number(t.plan[selectedDay])>0)" class="muted">Плановых часов на эту дату нет.</p><button v-if="isManager" class="primary" @click="startAi">ИИ: проверить варианты</button><button v-else @click="go('tasks')">Скорректировать задачи вручную</button></div></div>
-  <div class="legend"><span class="pill green">Менее 50%</span><span class="pill yellow">50–100%</span><span class="pill red">Более 100% или план при 0 ч</span><span class="pill none">0 ч и нет плана</span></div>
- </template>
+  <main v-if="!role" class="login-layout">
+    <h1 class="screen-title">Вход в рабочую область</h1>
+    <form class="login-card" novalidate @submit.prevent="signIn">
+      <h2>Учётные данные</h2>
+      <label>Email
+        <input v-model="credentials.email" type="email" autocomplete="username" placeholder="vladimir@chronos.test">
+      </label>
+      <label>Пароль
+        <input v-model="credentials.password" type="password" autocomplete="current-password">
+      </label>
+      <button class="primary" :disabled="lockMinutes > 0">Войти</button>
+      <p v-if="feedback?.place === 'login'" class="message error" role="alert" tabindex="-1">{{ feedback.text }}</p>
+      <p v-if="lockMinutes" class="text-danger" role="status">До следующей попытки: {{ lockMinutes }} мин.</p>
+      <p v-if="notice" class="message" role="status">{{ notice }}</p>
+      <p class="muted login-help">Разделы откроются по роли учётной записи.<br>После пяти ошибок вход блокируется на 15 минут.</p>
+    </form>
+  </main>
 
- <template v-if="route==='schedule'">
-  <div class="panel"><h2>Недельный шаблон</h2><p class="muted">Отдельные интервалы через «;». Например: 09:00–11:00; 13:00–15:00. Пустое поле — нерабочий день.</p><div class="stack"><label v-for="(name,i) in ['Понедельник','Вторник','Среда','Четверг','Пятница','Суббота','Воскресенье']" :key="i">{{name}}<input v-model="schedule[i]" :aria-label="name" placeholder="Нет рабочих часов"></label></div><div class="actions section-gap"><button @click="previewSchedule">Проверить график</button><button :disabled="!schedulePreview" class="primary" @click="saveSchedule">Подтвердить график</button><button @click="loadSchedule">Отменить</button></div><div v-if="schedulePreview" class="notice">Неделя: {{format(summary.capacity)}} → {{format(period(schedulePreview,personId,ds).capacity)}} ч; дефицит {{format(summary.deficit)}} → {{format(period(schedulePreview,personId,ds).deficit)}} ч. Изменится повторяющийся шаблон.</div></div>
-  <div class="panel"><h2>Изменение только на дату</h2><div class="grid"><label>Дата<input type="date" v-model="change.date"></label><label>Тип<select v-model="change.kind"><option value="extra">Разовые рабочие часы</option><option value="absence">Отсутствие</option></select></label><label v-if="change.kind==='absence'" class="checkbox wide"><input type="checkbox" v-model="change.fullDay">Весь день</label><label v-if="!(change.kind==='absence'&&change.fullDay)">Начало<input type="time" step="900" v-model="change.start"></label><label v-if="!(change.kind==='absence'&&change.fullDay)">Конец<input type="time" step="900" v-model="change.end"></label></div><div class="actions section-gap"><button @click="previewChange">Предпросмотр</button><button class="primary" :disabled="!changePreview" @click="saveChange">Подтвердить изменение</button><button @click="changePreview=null;change.id=''">Отменить</button></div><div v-if="changePreview" class="notice">{{dateLabel(change.date)}}: доступно {{format(available(state,personId,change.date))}} → {{format(available(changePreview,personId,change.date))}} ч. Неделя {{format(summary.capacity)}} → {{format(period(changePreview,personId,ds).capacity)}} ч; дефицит {{format(summary.deficit)}} → {{format(period(changePreview,personId,ds).deficit)}} ч. Следующая неделя не изменяется.</div></div>
-  <div class="panel"><h2>Разовые изменения</h2><p v-if="!ownChanges.length" class="muted">Пока нет. Добавьте 3 часа на среду выбранной недели.</p><div class="entry" v-for="c in ownChanges" :key="c.id"><div class="toolbar"><span>{{dateLabel(c.date)}} · {{c.kind==='extra'?'Дополнительные часы':'Отсутствие'}} · {{c.fullDay&&c.kind==='absence'?'весь день':clock(c.start)+'–'+clock(c.end)}}</span><div class="actions"><button @click="editChange(c)">Изменить</button><button class="danger" @click="deleteChange(c)">Удалить</button></div></div></div></div>
- </template>
+  <div v-else class="workspace" :class="{ 'menu-open': menu }">
+    <aside id="chronos-navigation" class="sidebar">
+      <nav aria-label="Основная навигация">
+        <button v-for="[screen, label] in navigation" :key="screen" :class="{ active: navRoute === screen }"
+          :aria-current="navRoute === screen ? 'page' : undefined" @click="navigate(screen)">{{ label }}</button>
+      </nav>
+      <details class="demo-settings">
+        <summary>Демо-настройки</summary>
+        <label class="checkline"><input v-model="simulateTimeout" type="checkbox"> Тайм-аут ИИ</label>
+        <label class="checkline"><input v-model="networkError" type="checkbox"> Сбой сохранения</label>
+        <button @click="resetDemo">Сбросить демо</button>
+      </details>
+    </aside>
 
- <template v-if="route==='tasks'">
-  <div class="panel"><div class="filters"><label>Статус<select v-model="filter.status"><option value="">Все</option><option v-for="v in ['Запланирована','В работе','Завершена']">{{v}}</option></select></label><label>Приоритет<select v-model="filter.priority"><option value="">Все</option><option v-for="v in ['Высокий','Средний','Низкий']">{{v}}</option></select></label><label>Срок<input type="date" v-model="filter.due"></label><label>Исполнитель<select v-model="filter.personId"><option value="">Все доступные</option><option v-for="p in state.people.filter(p=>isManager||p.id===personId)" :value="p.id">{{p.name}}</option></select></label></div><button class="link section-gap" @click="filter={status:'',priority:'',due:'',personId:''}">Сбросить фильтры</button></div>
-  <div class="panel"><table class="responsive-table"><thead><tr><th>Задача</th><th>Исполнитель</th><th>Срок</th><th>Оценка / факт</th><th>Статус</th></tr></thead><tbody><tr v-for="t in filtered" :key="t.id"><td data-label="Задача" class="full"><button class="link" @click="openTask(t)">{{t.id}} · {{t.title}}</button></td><td data-label="Исполнитель">{{who(t.personId)}}</td><td data-label="Срок">{{dateLabel(t.due)}}</td><td data-label="Оценка / факт">{{format(t.estimate)}} / {{format(facts(t))}} ч</td><td data-label="Статус">{{t.status}}</td></tr></tbody></table><p v-if="!filtered.length">Задач по этим фильтрам нет.</p></div>
- </template>
+    <main class="main-area" :data-screen="route">
+      <h1 class="screen-title">{{ route === 'task' && creatingTask ? 'Новая задача' : heading }}</h1>
+      <div v-if="notice" class="message notice" role="status">
+        <span>{{ notice }}</span>
+        <button type="button" class="text-button" aria-label="Закрыть сообщение" @click="notice = ''">Закрыть</button>
+      </div>
+      <p v-if="feedback?.place === 'page'" class="message error" role="alert" tabindex="-1">{{ feedback.text }}</p>
 
- <template v-if="route==='task'&&draft">
-  <div class="panel"><div class="grid"><label class="wide">Название<input v-model="draft.title"></label><label class="wide">Описание<textarea v-model="draft.description"></textarea></label><label>Оценка, часы<input type="number" min=".25" step=".25" v-model.number="draft.estimate"></label><label>Срок<input type="date" v-model="draft.due"></label><label>Исполнитель<select v-model="draft.personId" :disabled="!isManager"><option v-for="p in state.people" :value="p.id">{{p.name}}</option></select></label><label>Приоритет<select v-model="draft.priority"><option v-for="v in ['Высокий','Средний','Низкий']">{{v}}</option></select></label><label>Статус<select v-model="draft.status"><option v-for="v in ['Запланирована','В работе','Завершена']">{{v}}</option></select></label></div></div>
-  <div class="panel"><div class="toolbar"><h2>Оценка с ИИ</h2><span class="pill none">Имитация</span></div><div class="actions"><label>Состояние ответа<select v-model="aiMode"><option value="success">Успех</option><option value="timeout">Тайм-аут</option></select></label><button @click="estimateAi" :disabled="aiBusy">{{aiBusy?'Ожидаем ответ…':'Получить диапазон'}}</button></div><div v-if="taskAi" class="notice"><h3>{{taskAi.min}}–{{taskAi.max}} часов</h3><p>{{taskAi.explanation}}</p><p>ИИ даёт ориентир; выбранную оценку можно исправить.</p><label>Выбранные часы<input type="number" min=".25" step=".25" v-model.number="taskAi.chosen"></label><div class="actions section-gap"><button class="primary" @click="acceptEstimate">В черновик задачи</button><button @click="taskAi=null">Отменить</button></div></div></div>
-  <div class="panel"><h2>Дневной план</h2><p class="muted">Сумма: {{format(Object.values(draft.plan).reduce((a,v)=>a+Number(v||0),0))}} ч из {{format(draft.estimate)}} ч. Даты не позже срока.</p><div class="dayplan"><label v-for="d in planDates" :key="d">{{dow(d)}} {{dateLabel(d)}}<input type="number" min="0" step=".25" v-model.number="draft.plan[d]"></label></div><p><span class="pill" :class="taskShare.tone">Доля задачи в выбранной неделе: {{percent(taskShare)}}</span></p><p class="muted">Оценка {{format(draft.estimate)}} ч; факт {{format(facts(draft))}} ч; отклонение {{format(facts(draft)-draft.estimate)}} ч ({{format((facts(draft)-draft.estimate)/draft.estimate*100)}}%). Факт не меняет план.</p><div class="actions"><button @click="previewTask">Проверить план</button><button class="primary" :disabled="!taskPreview" @click="saveTask">Подтвердить сохранение</button><button @click="go('tasks')">Отменить</button><button @click="timeTask=draft.id;go('time')" :disabled="!state.tasks.some(t=>t.id===draft.id)">Перейти к таймеру</button></div>
-  <div v-if="taskPreview" class="section-gap preview"><h3>Часы до и после</h3><div v-for="pid in [...new Set([state.tasks.find(t=>t.id===draft.id)?.personId,draft.personId].filter(Boolean))]" :key="pid"><p><strong>{{who(pid)}}</strong> · неделя {{format(period(state,pid,ds).plan)}} → {{format(period(taskPreview,pid,ds).plan)}} ч; дефицит {{format(period(state,pid,ds).deficit)}} → {{format(period(taskPreview,pid,ds).deficit)}} ч</p><p v-for="d in ds.filter(d=>Number(draft.plan[d])>0||day(state,pid,d).plan!==day(taskPreview,pid,d).plan)" :key="d"><span class="pill" :class="day(taskPreview,pid,d).tone">{{dateLabel(d)}}: план {{format(day(state,pid,d).plan)}} → {{format(day(taskPreview,pid,d).plan)}} ч; доступно {{format(day(taskPreview,pid,d).capacity)}} ч; дефицит {{format(day(taskPreview,pid,d).deficit)}} ч</span></p></div><div class="notice">Ручной план с перегрузкой допускается с этим предупреждением. Изменения применятся только по кнопке подтверждения.</div></div></div>
- </template>
+      <template v-if="route === 'week'">
+        <div class="week-head">
+          <div>
+            <strong>Выбранная неделя</strong>
+            <span class="muted week-range">{{ weekLabel }}</span>
+            <div class="week-switch">
+              <button class="text-button" @click="moveWeek(-1)">Предыдущая неделя</button>
+              <button class="text-button" @click="moveWeek(1)">Следующая неделя</button>
+            </div>
+          </div>
+          <div class="summary-mobile">
+            <h2>Итоги недели</h2>
+            <p>
+              Доступно {{ hours(summary.capacity) }} · план {{ hours(summary.plan) }}<br>
+              Свободно {{ hours(summary.free) }} · дефицит {{ hours(summary.deficit) }}<br>
+              Остаток недели {{ hours(summary.remaining) }}<br>
+              Загрузка недели {{ loadLabel(summary) }}
+            </p>
+          </div>
+          <button class="primary create-task" @click="openTask(null, 'week')">Создать задачу</button>
+        </div>
+        <section class="week-summary" aria-labelledby="week-summary-title">
+          <h2 id="week-summary-title">Итоги недели</h2>
+          <div class="stats">
+            <div v-for="[label, value] in [['Доступно по графику', summary.capacity], ['План задач', summary.plan], ['Свободно', summary.free], ['Дефицит', summary.deficit]]" :key="label" class="stat">
+              <span>{{ label }}</span><strong>{{ hours(value) }}</strong>
+            </div>
+          </div>
+          <p class="week-load">
+            <span>Остаток недели {{ hours(summary.remaining) }}</span>
+            <span>Загрузка недели <span class="load-label" :class="summary.tone">{{ loadLabel(summary) }}</span></span>
+          </p>
+        </section>
 
- <template v-if="route==='team'&&isManager">
-  <div class="panel"><h2>Каждый человек — свой график</h2><table class="responsive-table"><thead><tr><th>Участник</th><th>Доступно</th><th>План</th><th>Дефицит недели</th><th>Загрузка</th></tr></thead><tbody><tr v-for="p in state.people" :key="p.id"><td data-label="Участник"><button class="link" @click="personId=p.id;selectedDay=ds[2]">{{p.name}}</button></td><td data-label="Доступно">{{format(period(state,p.id,ds).capacity)}} ч</td><td data-label="План">{{format(period(state,p.id,ds).plan)}} ч</td><td data-label="Дефицит">{{format(period(state,p.id,ds).deficit)}} ч</td><td data-label="Загрузка"><span class="pill" :class="period(state,p.id,ds).tone">{{percent(period(state,p.id,ds))}}</span></td></tr></tbody></table></div>
-  <div class="panel"><h2>{{who(personId)}} · дни с перегрузкой</h2><p v-if="!ds.some(d=>day(state,personId,d).deficit>0)">Перегруженных дней нет.</p><div class="entry" v-for="d in ds.filter(d=>day(state,personId,d).deficit>0)" :key="d"><div class="toolbar"><span>{{dateLabel(d)}} · {{format(day(state,personId,d).capacity)}} ч доступно / {{format(day(state,personId,d).plan)}} ч план · дефицит {{format(day(state,personId,d).deficit)}} ч</span><button @click="selectedDay=d;startAi()">Проверить варианты</button></div></div></div>
- </template>
+        <DayLoadTable title="Загрузка по дням" :rows="weekRows" :selected="dayDetail" mobile-week @pick="showDay" @overload="showDay" />
+        <div v-if="!selectedDayRow" class="actions gap-top">
+          <button @click="openSchedule">Изменить доступные часы</button>
+        </div>
 
- <template v-if="route==='ai'&&isManager">
-  <div class="panel"><h2>{{who(personId)}} · {{dateLabel(selectedDay)}}</h2><p class="muted">Учебный ответ ИИ — предложение. Система проверяет все дни и обоих участников до подтверждения.</p><div class="grid"><label>Задача<select v-model="proposalTaskId" @change="proposal=null"><option v-for="t in dayTasks" :value="t.id">{{t.id}} · {{t.title}}</option></select></label><label>Состояние сервиса<select v-model="aiMode"><option value="success">Успех</option><option value="timeout">Тайм-аут</option></select></label></div><div class="actions section-gap"><button class="primary" :disabled="aiBusy||!dayTasks.length" @click="makeProposal('valid')">{{aiBusy?'Ожидаем…':'Предложить исполнителя'}}</button><button :disabled="aiBusy||!dayTasks.length" @click="makeProposal('invalid')">Проверить пример переноса</button><button :disabled="!dayTasks.length" @click="openTask(dayTasks.find(t=>t.id===proposalTaskId))">Изменить вручную</button></div></div>
-  <div v-if="proposal" class="panel"><h2>Предложенный вариант</h2><p>{{proposal.explanation}}</p><div class="notice" :class="{error:!proposalCheck.allowed}">{{proposalCheck.reason}}</div><div class="entry" v-for="r in proposalCheck.rows?.filter(r=>r.before.plan!==r.after.plan)" :key="r.personId+r.date"><strong>{{who(r.personId)}} · {{dateLabel(r.date)}}</strong><p>Доступно {{format(r.after.capacity)}} ч · план {{format(r.before.plan)}} → {{format(r.after.plan)}} ч · дефицит {{format(r.before.deficit)}} → {{format(r.after.deficit)}} ч</p><span class="pill" :class="r.after.tone">{{percent(r.after)}} · {{status(r.after)}}</span></div><div class="actions section-gap"><button class="primary" :disabled="!proposalCheck.allowed" @click="confirmProposal">Подтвердить изменение</button><button @click="proposal=null">Отменить</button></div></div>
- </template>
+        <section v-if="selectedDayRow" id="day-detail" class="inset gap-top">
+          <div class="section-line">
+            <h2>{{ selectedDayRow.load.deficit ? 'Причина перегрузки' : 'Загрузка дня' }} · {{ weekdays[weekday(dayDetail)] }}, {{ dateLabel(dayDetail) }}</h2>
+            <button @click="openDateChange(dayDetail)">Изменить доступные часы</button>
+          </div>
+          <p class="gap-small">
+            Доступно {{ hours(selectedDayRow.load.capacity) }} · план {{ hours(selectedDayRow.load.plan) }} · дефицит {{ hours(selectedDayRow.load.deficit) }}
+          </p>
+          <p v-if="!detailTasks.length" class="muted gap-small">На этот день ничего не запланировано.</p>
+          <table v-else class="sheet responsive-sheet gap-small">
+            <caption>Задачи, запланированные на этот день</caption>
+            <thead><tr><th scope="col">Задача</th><th scope="col">План, ч</th></tr></thead>
+            <tbody><tr v-for="task in detailTasks" :key="task.id">
+              <th scope="row"><button class="text-button" @click="openTask(task, 'week')">{{ task.id.toUpperCase() }} · {{ task.title }}</button></th>
+              <td data-label="План, ч">{{ format(task.plan[dayDetail]) }}</td>
+            </tr></tbody>
+          </table>
+        </section>
+      </template>
 
- <template v-if="route==='time'">
-  <div class="panel"><label>Задача<select v-model="timeTask"><option v-for="t in visibleTasks" :value="t.id">{{t.id}} · {{t.title}}</option></select></label><div class="toolbar section-gap"><div><div class="timer">{{elapsedText}}</div><small>{{active?'Активный таймер: '+active.taskId:'Таймер остановлен'}}</small></div><button v-if="active" class="primary" @click="endTimer">Остановить и сохранить</button><button v-else class="primary" @click="beginTimer">Запустить таймер</button></div><p v-if="currentTimeTask">Оценка {{format(currentTimeTask.estimate)}} ч · факт {{format(facts(currentTimeTask))}} ч · отклонение {{format(facts(currentTimeTask)-currentTimeTask.estimate)}} ч. <span v-if="active">Активный таймер ещё не включён в факт.</span></p></div>
-  <div class="panel"><h2>{{entry.id?'Изменить запись':'Ручная запись времени'}}</h2><p class="muted">Часовой пояс Europe/Samara (UTC+4).</p><div class="grid"><label>Дата<input type="date" v-model="entry.date"></label><label>Начало<input type="time" v-model="entry.start"></label><label>Конец<input type="time" v-model="entry.end"></label></div><div class="actions section-gap"><button class="primary" @click="saveEntry">Сохранить запись</button><button v-if="entry.id" @click="entry.id=''">Отменить правку</button></div></div>
-  <div class="panel"><h2>Мои записи по задаче</h2><p v-if="!timeEntries.length">Сохранённых записей пока нет.</p><div v-for="e in timeEntries" :key="e.id" class="entry"><div class="toolbar"><span>{{dateLabel(localDate(e.start))}} · {{localTime(e.start)}}–{{localTime(e.end)}} · {{format((e.end-e.start)/3600000)}} ч</span><div class="actions"><button @click="editEntry(e)">Изменить</button><button class="danger" @click="deleteEntry(e)">Удалить</button></div></div></div></div>
- </template>
+      <template v-else-if="route === 'schedule'">
+        <div class="week-head">
+          <div>
+            <strong>Выбранная неделя</strong>
+            <span class="muted week-range">{{ weekLabel }}</span>
+            <div class="week-switch">
+              <button class="text-button" @click="moveWeek(-1)">Предыдущая неделя</button>
+              <button class="text-button" @click="moveWeek(1)">Следующая неделя</button>
+            </div>
+          </div>
+          <button class="text-button" @click="openScheduleTemplate">Недельный шаблон</button>
+        </div>
 
- <template v-if="route==='members'&&isAdmin">
-  <div class="panel"><h2>Роли участников</h2><p class="muted">Администратор управляет доступом. Рабочие задачи и графики на этом экране недоступны.</p><div class="entry" v-for="p in state.people" :key="p.id"><div class="grid"><strong>{{p.name}}</strong><label>Роль<select :value="p.role" @change="changeRole(p.id,$event.target.value)"><option value="employee">Сотрудник</option><option value="manager">Руководитель</option><option value="admin">Администратор</option></select></label></div></div></div>
-  <div class="panel"><h2>Демонстрационное приглашение</h2><form @submit.prevent="addInvite"><div class="grid"><label>Email<input type="email" v-model="invite.email" required></label><label>Роль<select v-model="invite.role"><option value="employee">Сотрудник</option><option value="manager">Руководитель</option><option value="admin">Администратор</option></select></label></div><button class="primary section-gap">Создать приглашение</button></form><div class="entry section-gap" v-for="i in state.invitations" :key="i.id">{{i.email}} · {{roleLabel(i.role)}} · {{i.status}}</div></div>
- </template>
- <footer class="footer">Chronos · ЛР2 · Vue 3 · проектируемый сервер Laravel + PostgreSQL</footer>
- </main></div>
+        <table class="sheet schedule-table gap-top">
+          <caption>Доступность по дням</caption>
+          <thead>
+            <tr>
+              <th scope="col">День и дата</th><th scope="col">Рабочие интервалы</th>
+              <th scope="col">Доступно, ч</th><th scope="col">Действие</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="row in scheduleRows" :key="row.date" :class="{ selected: selectedScheduleDate === row.date }">
+              <th scope="row" :aria-label="row.weekday + ', ' + dateLabel(row.date)">
+                <span class="schedule-day-full">{{ row.weekday }}</span>
+                <span class="schedule-day-short">{{ row.short }}</span>
+                <time class="schedule-date muted" :datetime="row.date">{{ dateLabel(row.date) }}</time>
+              </th>
+              <td>
+                <span v-if="!row.intervals.length" class="muted">Нет интервалов</span>
+                <ul v-else class="schedule-ranges" role="list">
+                  <li v-for="[start, end] in row.intervals" :key="start">{{ clock(start) }}–{{ clock(end) }}</li>
+                </ul>
+              </td>
+              <td>{{ format(row.hours) }}</td>
+              <td>
+                <button :id="'schedule-edit-' + row.date" class="text-button"
+                  :aria-label="'Изменить доступность · ' + row.weekday + ', ' + dateLabel(row.date)"
+                  :aria-expanded="selectedScheduleDate === row.date" :aria-controls="selectedScheduleDate === row.date ? 'date-change' : undefined"
+                  @click="openDateChange(row.date)">Изменить</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <section v-if="selectedScheduleRow" id="date-change" class="inset spaced-section" aria-labelledby="change-title">
+          <div class="section-line">
+            <h2 id="change-title" tabindex="-1">Разовое изменение доступности</h2>
+            <button type="button" class="text-button" @click="closeDateChange">Закрыть правку</button>
+          </div>
+          <p>Дата изменения <strong><time :datetime="selectedScheduleDate">{{ selectedScheduleRow.weekday }}, {{ dateLabel(selectedScheduleDate) }}</time></strong></p>
+
+          <table v-if="changesForDate.length" class="sheet responsive-sheet gap-top">
+            <caption>Сохранённые изменения на эту дату</caption>
+            <thead>
+              <tr><th scope="col">Вид</th><th scope="col">Интервал</th><th scope="col">Связанная задача</th><th scope="col">Действия</th></tr>
+            </thead>
+            <tbody>
+              <tr v-for="change in changesForDate" :key="change.id">
+                <th scope="row">{{ change.kind === 'extra' ? 'Разовые часы' : 'Отсутствие' }}</th>
+                <td data-label="Интервал">{{ changeInterval(change) }}</td>
+                <td data-label="Связанная задача">{{ change.taskId || 'Без привязки' }}</td>
+                <td data-label="Действия"><div class="actions row-actions">
+                  <button class="text-button" :aria-label="'Редактировать запись за интервал ' + changeInterval(change)"
+                    @click="editChange(change)">Редактировать</button>
+                  <button class="text-button text-danger" :aria-label="'Удалить запись за интервал ' + changeInterval(change)"
+                    @click="deleteChange(change.id)">Удалить</button>
+                </div></td>
+              </tr>
+            </tbody>
+          </table>
+          <p v-else-if="!changeDraft" class="muted gap-small">На эту дату нет разовых изменений.</p>
+
+          <form v-if="changeDraft" novalidate class="gap-top" @submit.prevent="previewChange">
+            <h3 id="change-form-title" tabindex="-1">{{ changeDraft.id ? 'Правка записи' : 'Новое изменение' }}</h3>
+            <div class="form-grid date-change-fields gap-small">
+              <label>Вид изменения
+                <select v-model="changeDraft.kind" aria-label="Вид изменения">
+                  <option value="extra">Разовые часы</option><option value="absence">Отсутствие</option>
+                </select>
+              </label>
+              <label>Связанная задача (необязательно)
+                <select v-model="changeDraft.taskId" aria-label="Связанная задача (необязательно)">
+                  <option value="">Без привязки</option>
+                  <option v-if="changeDraft.taskId && !changeTasks.some(task => task.id === changeDraft.taskId)" :value="changeDraft.taskId">
+                    {{ changeDraft.taskId }} · ранее связанная
+                  </option>
+                  <option v-for="task in changeTasks" :key="task.id" :value="task.id">{{ task.id }} · {{ task.title }}</option>
+                </select>
+              </label>
+              <fieldset class="wide date-interval">
+                <legend>{{ changeDraft.kind === 'absence' ? 'Интервал отсутствия' : 'Разовый рабочий интервал' }}</legend>
+                <label v-if="changeDraft.kind === 'absence'" class="checkline whole-day"><input v-model="changeDraft.fullDay" type="checkbox"> Весь день</label>
+                <div v-if="changeDraft.kind !== 'absence' || !changeDraft.fullDay" class="form-grid interval-fields">
+                  <label>Начало<input v-model.trim="changeDraft.start" placeholder="ЧЧ:ММ" maxlength="5"></label>
+                  <label>Конец<input v-model.trim="changeDraft.end" placeholder="ЧЧ:ММ" maxlength="5"></label>
+                </div>
+              </fieldset>
+            </div>
+            <CapacitySummary v-if="changeMetrics" title="Сводка изменения по дате и неделе" :rows="changeMetrics" class="gap-top" />
+            <p v-if="feedback?.place === 'change'" class="message error gap-top" role="alert" tabindex="-1">{{ feedback.text }}</p>
+            <div class="actions gap-top">
+              <button>Сводка изменения</button>
+              <button type="button" class="primary" :disabled="!changePreview" @click="saveChange">Сохранить изменение на дату</button>
+              <button type="button" @click="cancelChange">Отменить правку</button>
+            </div>
+          </form>
+          <div v-else class="gap-top">
+            <p v-if="feedback?.place === 'change'" class="message error gap-small" role="alert" tabindex="-1">{{ feedback.text }}</p>
+            <button class="primary gap-small" @click="editChange()">Добавить изменение</button>
+          </div>
+        </section>
+      </template>
+
+      <template v-else-if="route === 'schedule-template'">
+        <button class="text-button" @click="openSchedule">Вернуться к моему графику</button>
+        <p class="muted gap-small">Интервалы шаблона повторяются каждую неделю.</p>
+        <table class="sheet responsive-sheet gap-top">
+          <caption>Рабочие интервалы по дням недели</caption>
+          <thead>
+            <tr>
+              <th scope="col">День недели</th><th scope="col">Рабочие интервалы</th>
+              <th scope="col">Часы, ч</th><th scope="col">Действие</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="(intervals, index) in scheduleDraft" :key="index" :class="{ selected: editingDay === index }">
+              <th scope="row">{{ weekdays[index] }}</th>
+              <td data-label="Рабочие интервалы">{{ intervals.map(range => range.start + '–' + range.end).join(' · ') || 'Нет интервалов' }}</td>
+              <td data-label="Часы, ч">{{ format(draftHours(intervals)) }}</td>
+              <td data-label="Действие">
+                <button class="text-button" :aria-label="'Изменить интервалы · ' + weekdays[index]"
+                  :aria-expanded="editingDay === index" :aria-controls="editingDay === index ? 'template-intervals' : undefined"
+                  @click="editTemplateDay(index)">Изменить интервалы</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <section v-if="editingDay !== -1" id="template-intervals" class="inset gap-top" aria-labelledby="template-day-title">
+          <h2 id="template-day-title" tabindex="-1">Интервалы · {{ weekdays[editingDay] }}</h2>
+          <div v-for="(interval, row) in scheduleDraft[editingDay]" :key="row" class="interval-row">
+            <label>Начало интервала
+              <input v-model.trim="interval.start" placeholder="ЧЧ:ММ" :aria-label="'Начало интервала ' + (row + 1)" maxlength="5">
+            </label>
+            <label>Конец интервала
+              <input v-model.trim="interval.end" placeholder="ЧЧ:ММ" :aria-label="'Конец интервала ' + (row + 1)" maxlength="5">
+            </label>
+            <button class="text-button text-danger" :aria-label="'Удалить интервал ' + (row + 1)"
+              @click="scheduleDraft[editingDay].splice(row, 1)">Удалить</button>
+          </div>
+          <button @click="addInterval(editingDay)">Добавить интервал</button>
+          <p class="muted small gap-small">Указывайте время с шагом в 15 минут.</p>
+        </section>
+        <CapacitySummary v-if="scheduleTotals.length" title="Сводка недельного графика до и после" :rows="scheduleTotals" class="gap-top" />
+        <p v-if="feedback?.place === 'schedule'" class="message error gap-top" role="alert" tabindex="-1">{{ feedback.text }}</p>
+        <div class="actions gap-top">
+          <button @click="previewSchedule">Сводка графика</button>
+          <button class="primary" :disabled="!schedulePreview" @click="saveSchedule">Сохранить недельный шаблон</button>
+          <button v-if="schedulePreview || editingDay !== -1" @click="openSchedule">Отменить правку шаблона</button>
+        </div>
+      </template>
+
+      <template v-else-if="route === 'tasks'">
+        <div class="task-list-head">
+          <button class="primary" @click="openTask()">Создать задачу</button>
+          <button class="text-button" @click="filters = blankFilters()">Сбросить фильтры</button>
+        </div>
+        <h2 class="gap-top">Фильтры задач</h2>
+        <div class="form-grid filters">
+          <label>Статус
+            <select v-model="filters.status" aria-label="Статус"><option value="">Все</option><option v-for="value in statuses" :key="value">{{ value }}</option></select>
+          </label>
+          <label>Приоритет
+            <select v-model="filters.priority" aria-label="Приоритет"><option value="">Все</option><option v-for="value in priorities" :key="value">{{ value }}</option></select>
+          </label>
+          <label>Срок<input v-model="filters.due" type="date"></label>
+          <label>Исполнитель
+            <select v-model="filters.personId" aria-label="Исполнитель">
+              <option value="">Все доступные</option>
+              <option v-for="person in (isManager ? workingPeople : [actor])" :key="person.id" :value="person.id">{{ person.name }}</option>
+            </select>
+          </label>
+        </div>
+        <table class="sheet responsive-sheet gap-top">
+          <caption>Доступные задачи</caption>
+          <thead>
+            <tr>
+              <th scope="col">Задача</th><th scope="col">Исполнитель</th><th scope="col">Срок</th>
+              <th scope="col">Оценка / факт</th><th scope="col">Приоритет</th><th scope="col">Статус</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="task in filteredTasks" :key="task.id">
+              <th scope="row"><button class="text-button" @click="openTask(task)">{{ task.id.toUpperCase() }} · {{ task.title }}</button></th>
+              <td data-label="Исполнитель">{{ who(task.personId) }}</td>
+              <td data-label="Срок">{{ dateLabel(task.due) }}</td>
+              <td data-label="Оценка / факт">{{ format(task.estimate) }} / {{ hours(facts(task)) }}</td>
+              <td data-label="Приоритет">{{ task.priority || '—' }}</td>
+              <td data-label="Статус">{{ task.status }}</td>
+            </tr>
+            <tr v-if="!filteredTasks.length"><td colspan="6">Задач по этим фильтрам нет.</td></tr>
+          </tbody>
+        </table>
+      </template>
+
+<template v-else-if="route === 'task' && taskDraft">
+        <section>
+          <h2>Основные сведения о задаче</h2>
+          <div class="form-grid task-fields">
+            <label class="wide">Название задачи<input v-model="taskDraft.title"></label>
+            <label class="wide">Описание задачи<textarea v-model="taskDraft.description" rows="2"></textarea></label>
+            <label>Срок выполнения<input v-model="taskDraft.due" type="date"></label>
+            <label>Исполнитель
+              <select v-model="taskDraft.personId" aria-label="Исполнитель" :disabled="!isManager">
+                <option v-if="!workingPeople.some(item => item.id === taskDraft.personId)" :value="taskDraft.personId" disabled>{{ who(taskDraft.personId) }}</option>
+                <option v-for="person in (isManager ? workingPeople : [actor])" :key="person.id" :value="person.id">{{ person.name }}</option>
+              </select>
+            </label>
+            <label>Приоритет
+              <select v-model="taskDraft.priority" aria-label="Приоритет"><option v-for="value in priorities" :key="value">{{ value }}</option></select>
+            </label>
+            <label>Статус задачи
+              <select v-model="taskDraft.status" aria-label="Статус задачи"><option v-for="value in statuses" :key="value">{{ value }}</option></select>
+            </label>
+          </div>
+        </section>
+
+        <section class="spaced-section">
+          <h2>Оценка трудоёмкости</h2>
+          <div class="form-grid estimate-choice">
+            <label>Оценка, ч<input v-model.number="taskDraft.estimate" type="number" min="0.25" step="0.25"></label>
+            <button class="ai-button at-bottom" @click="showEstimate">Оценить с ИИ</button>
+          </div>
+          <p class="muted small gap-small">Укажите часы с шагом 0,25. Рекомендацию можно изменить перед сохранением.</p>
+        </section>
+
+        <section class="spaced-section">
+          <h2 id="task-plan-title">Дневной план задачи</h2>
+          <p class="muted small">Распределите всю оценку по датам до срока включительно.</p>
+          <div class="task-plan gap-small" role="group" aria-labelledby="task-plan-title">
+            <div class="task-plan-label"><strong>Дата</strong><span>Часы по плану</span></div>
+            <label v-for="date in taskDays" :key="date" class="plan-cell">
+              <span :title="dateLabel(date)">{{ days.includes(date) ? shortWeekdays[weekday(date)] : dateLabel(date) }}</span>
+              <input v-model.number="taskDraft.plan[date]" type="number" min="0" step="0.25" :aria-label="'План на ' + dateLabel(date) + ', ч'">
+            </label>
+          </div>
+          <p class="gap-small"><strong>Распределено {{ format(plannedHours) }} из {{ hours(taskDraft.estimate) }}</strong></p>
+          <details class="plan-date-picker gap-small">
+            <summary>Добавить дату в дневной план</summary>
+            <div class="actions gap-small">
+              <label>Дата планирования<input v-model="newPlanDate" type="date" :max="taskDraft.due"></label>
+              <button class="at-bottom" @click="addPlanDate">Добавить дату</button>
+            </div>
+          </details>
+        </section>
+
+        <section v-if="liveTaskPlan" class="spaced-section task-metrics">
+          <h2>Загрузка исполнителя с этой задачей</h2>
+          <p>Доля задачи в неделе <span class="load-label" :class="liveTaskPlan.share.tone">{{ loadLabel(liveTaskPlan.share) }}</span></p>
+          <p>Общая загрузка недели <span class="load-label" :class="liveTaskPlan.total.tone">{{ loadLabel(liveTaskPlan.total) }}</span></p>
+          <p v-if="liveTaskPlan.toDeadline">
+            Остаток до срока с начала выбранной недели
+            <strong :class="{ 'text-danger': liveTaskPlan.toDeadline.remaining < 0 }">{{ hours(liveTaskPlan.toDeadline.remaining) }}</strong>
+          </p>
+          <p v-for="row in liveTaskPlan.overloads.slice(0, 1)" :key="row.date" class="text-danger">
+            {{ weekdays[weekday(row.date)] }} · доступно {{ hours(row.load.capacity) }}, план {{ hours(row.load.plan) }}. Есть перегрузка.
+          </p>
+        </section>
+        <section v-if="taskPreview" class="inset gap-top">
+          <h2>Сводка дневного плана</h2>
+          <PlanComparison title="Часы участников до и после изменения" :rows="comparison" :name-of="who" />
+          <p v-if="comparison.some(row => row.after.deficit)" class="text-danger gap-small">Ручной план можно сохранить с предупреждением о перегрузке.</p>
+        </section>
+        <p v-if="feedback?.place === 'task'" class="message error gap-top" role="alert" tabindex="-1">{{ feedback.text }}</p>
+        <div class="actions task-actions gap-top">
+          <button @click="previewTask">Сводка плана</button>
+          <button class="primary" :disabled="!taskPreview" @click="saveTask">Сохранить задачу и план</button>
+          <button @click="cancelTask">Отменить правку задачи</button>
+        </div>
+        <div v-if="existingTask" class="support-row gap-top">
+          <span class="muted">Сохранённая оценка {{ hours(existingTask.estimate) }} · факт {{ hours(facts(existingTask)) }}</span>
+          <button class="text-button" @click="openTime(existingTask.id)">Перейти к учёту времени</button>
+        </div>
+      </template>
+
+      <template v-else-if="route === 'estimate' && taskDraft">
+        <p class="section-intro">Задача {{ taskDraft.id.toUpperCase() }} · {{ taskDraft.title || 'Черновик задачи' }}</p>
+        <div v-if="aiPending" class="inset" role="status">Идёт оценка задачи…</div>
+        <template v-if="estimate">
+          <section class="inset estimate-result">
+            <h2>Рекомендация ИИ</h2>
+            <p class="estimate-range">Предлагаемый диапазон {{ format(estimate.min) }}–{{ format(estimate.max) }} ч</p>
+            <p>{{ estimate.history ? 'Демо-диапазон основан на учтённых часах доступных завершённых задач.' : 'Демо-диапазон учитывает реализацию и проверку. Истории завершённых задач с учтённым временем пока нет.' }}</p>
+          </section>
+          <section class="spaced-section">
+            <h2>Оценка для черновика</h2>
+            <div class="form-grid estimate-choice">
+              <label>Выбранная оценка, ч
+                <input v-model.number="estimate.chosen" type="number" min="0.25" step="0.25">
+              </label>
+              <button class="primary at-bottom" @click="takeEstimate">Перенести оценку в черновик</button>
+            </div>
+            <p class="muted gap-small">Шаг 0,25 ч. В карточке распределите оценку по датам и сохраните задачу вместе с планом.</p>
+          </section>
+        </template>
+        <p v-if="feedback?.place === 'estimate'" class="message error gap-top" role="alert" tabindex="-1">{{ feedback.text }}</p>
+        <div class="actions gap-top">
+          <button @click="closeEstimate">Вернуться в карточку задачи</button>
+          <button v-if="!estimate && !aiPending" @click="requestEstimate">Повторить запрос оценки</button>
+        </div>
+      </template>
+
+      <template v-else-if="route === 'team' && isManager">
+        <div class="section-line">
+          <p class="section-intro">Период · {{ weekLabel }}</p>
+          <div class="week-switch">
+            <button class="text-button" @click="moveWeek(-1)">Предыдущая неделя</button>
+            <button class="text-button" @click="moveWeek(1)">Следующая неделя</button>
+          </div>
+        </div>
+        <table class="sheet responsive-sheet">
+          <caption>Сводка загрузки команды за неделю</caption>
+          <thead>
+            <tr><th scope="col">Участник</th><th scope="col">Доступно, ч</th><th scope="col">План, ч</th>
+              <th scope="col">Остаток, ч</th><th scope="col">Дефицит, ч</th><th scope="col">Загрузка</th></tr>
+          </thead>
+          <tbody>
+            <tr v-for="person in shownPeople" :key="person.id" :class="{ selected: person.id === teamPerson }">
+              <th scope="row"><button class="text-button" @click="selectMember(person.id)">{{ person.name }}</button></th>
+              <td data-label="Доступно, ч">{{ format(person.load.capacity) }}</td>
+              <td data-label="План, ч">{{ format(person.load.plan) }}</td>
+              <td data-label="Остаток, ч">{{ format(person.load.remaining) }}</td>
+              <td data-label="Дефицит, ч">{{ format(person.load.deficit) }}</td>
+              <td data-label="Загрузка"><span class="load-label" :class="person.load.tone">{{ loadLabel(person.load) }}</span></td>
+            </tr>
+          </tbody>
+        </table>
+        <button v-if="showAllMembers || shownPeople.length < teamRows.length" class="text-button gap-small"
+          @click="showAllMembers = !showAllMembers">{{ showAllMembers ? 'Показать участников с задачами' : 'Показать всех участников' }}</button>
+        <section class="spaced-section">
+          <div class="section-line">
+            <p class="section-intro">Участник · {{ who(teamPerson) }}</p>
+            <button v-if="overloadedDays.length" class="text-button" @click="showAllDays = !showAllDays">
+              {{ showAllDays ? 'Только перегруженные дни' : 'Показать все дни' }}
+            </button>
+          </div>
+          <p v-if="!overloadedDays.length" class="muted gap-small">Перегруженных дней нет.</p>
+          <DayLoadTable title="Загрузка участника по дням" :rows="shownTeamDays" :selected="teamDay"
+            action-text="Разобрать перегрузку" @pick="teamDay = $event" @overload="openCorrection" />
+          <table v-if="teamDayTasks.length" class="sheet responsive-sheet gap-top">
+            <caption>Задачи за {{ dateLabel(teamDay) }}</caption>
+            <thead><tr><th scope="col">Задача</th><th scope="col">План, ч</th></tr></thead>
+            <tbody><tr v-for="task in teamDayTasks" :key="task.id">
+              <th scope="row"><button class="text-button" @click="openTask(task, 'team')">{{ task.id }} · {{ task.title }}</button></th>
+              <td data-label="План, ч">{{ format(task.plan[teamDay]) }}</td>
+            </tr></tbody>
+          </table>
+          <p v-else class="muted gap-small">На выбранный день нет задач.</p>
+        </section>
+      </template>
+
+      <template v-else-if="route === 'correction' && isManager">
+        <section>
+          <h2>Перегруженный день</h2>
+          <div class="form-grid correction-fields">
+            <div class="context-field"><strong>Исполнитель</strong><span>{{ who(teamPerson) }}</span></div>
+            <div class="context-field"><strong>Дата перегрузки</strong><span>{{ weekdays[weekday(teamDay)] }}, {{ dateLabel(teamDay) }}</span></div>
+            <label class="wide">Задача для корректировки
+              <select v-model="proposalTaskId" aria-label="Задача для корректировки" :disabled="aiPending" @change="proposal = null; feedback = null">
+                <option v-for="task in teamDayTasks" :key="task.id" :value="task.id">{{ task.id }} · {{ task.title }}</option>
+              </select>
+            </label>
+          </div>
+          <p v-if="proposalTask" class="muted gap-small">Срок задачи {{ dateLabel(proposalTask.due) }}. На этот день запланировано {{ hours(proposalTask.plan[teamDay]) }}.</p>
+        </section>
+        <section class="spaced-section">
+          <h2>Варианты изменения плана</h2>
+          <div class="actions even correction-options">
+            <button :disabled="aiPending || !proposalTask" @click="makeProposal('assign')">Предложить исполнителя</button>
+            <button class="primary" :disabled="aiPending || !proposalTask" @click="makeProposal('move')">Проверить перенос на следующий день</button>
+          </div>
+          <p v-if="aiPending" class="message gap-top" role="status">Рассчитываем вариант…</p>
+          <section v-if="proposal" class="inset proposal-result gap-top">
+            <h3>{{ proposal.title }}</h3>
+            <PlanComparison v-if="proposalCheck.rows?.length" title="Загрузка до и после предлагаемого изменения"
+              :rows="proposalCheck.rows.filter(row => row.before.plan !== row.after.plan)" :name-of="who" />
+            <p v-if="largerDeficit" class="gap-small text-danger">
+              Вариант отклонён. {{ weekdays[weekday(largerDeficit.date)] }} · дефицит увеличится с {{ format(largerDeficit.before.deficit) }} до {{ hours(largerDeficit.after.deficit) }}.
+            </p>
+            <p v-else class="gap-small" :class="proposalCheck.allowed ? 'text-success' : 'text-danger'">{{ proposalCheck.reason }}</p>
+          </section>
+          <p v-if="feedback?.place === 'correction'" class="message error gap-top" role="alert" tabindex="-1">{{ feedback.text }}</p>
+          <div class="actions gap-top">
+            <button class="primary" :disabled="!proposalCheck?.allowed || proposal.revision !== state.revision" @click="confirmProposal">Сохранить выбранный вариант</button>
+            <button :disabled="!proposalTask" @click="openTask(proposalTask, 'correction')">Редактировать задачу вручную</button>
+            <button @click="proposal = null; go('team')">Вернуться к сводке команды</button>
+          </div>
+        </section>
+      </template>
+
+      <template v-else-if="route === 'time'">
+        <label class="time-task-label">
+          <span>Задача для учёта времени</span>
+          <select v-model="timeTask" :disabled="!!activeTimer" @change="entryDraft = blankEntry(); feedback = null">
+            <option v-if="!timeChoices.length" value="">Нет доступных задач</option>
+            <option v-for="task in timeChoices" :key="task.id" :value="task.id">{{ task.id.toUpperCase() }} · {{ task.title }}</option>
+          </select>
+        </label>
+        <section class="inset timer-card gap-small">
+          <div class="timer-content">
+            <div>
+              <h2>Таймер задачи</h2>
+              <p>{{ activeTimer ? 'Идёт запись' : 'Таймер остановлен' }} · <strong class="timer-value">{{ elapsedText }}</strong></p>
+            </div>
+            <button v-if="activeTimer" class="primary" @click="endTimer">Остановить и записать</button>
+            <button v-else class="primary" :disabled="!canRecord" @click="beginTimer">Запустить таймер</button>
+          </div>
+          <p v-if="feedback?.place === 'timer'" class="message error gap-small" role="alert" tabindex="-1">{{ feedback.text }}</p>
+        </section>
+        <section v-if="currentTimeTask" class="gap-top">
+          <h2>Сводка времени по задаче</h2>
+          <dl class="time-metrics">
+            <div><dt>Оценка</dt><dd>{{ hours(currentTimeTask.estimate) }}</dd></div>
+            <div><dt>Учтено</dt><dd>{{ hours(currentFact) }}</dd></div>
+            <div>
+              <dt>Отклонение от оценки</dt>
+              <dd>
+                {{ hours(currentFact - currentTimeTask.estimate) }}
+                <span v-if="currentTimeTask.estimate > 0">({{ format((currentFact - currentTimeTask.estimate) / currentTimeTask.estimate * 100) }}%)</span>
+              </dd>
+            </div>
+          </dl>
+        </section>
+        <table class="sheet responsive-sheet gap-top">
+          <caption>Мои записи времени</caption>
+          <thead><tr><th scope="col">Дата</th><th scope="col">Начало и конец</th><th scope="col">Учтено, ч</th><th scope="col">Действия</th></tr></thead>
+          <tbody>
+            <tr v-for="entry in timeRows" :key="entry.id">
+              <th scope="row">{{ dateLabel(localDate(entry.start)) }}</th>
+              <td data-label="Начало и конец">
+                {{ localTime(entry.start) }}–{{ localTime(entry.end) }}
+                <span v-if="localDate(entry.end) !== localDate(entry.start)" class="muted"> · до {{ dateLabel(localDate(entry.end)) }}</span>
+              </td>
+              <td data-label="Учтено, ч">{{ format((entry.end - entry.start) / 3600000) }}</td>
+              <td data-label="Действия"><div class="actions row-actions">
+                <button class="text-button" @click="editEntry(entry)">Изменить</button>
+                <button class="text-button text-danger" @click="deleteEntry(entry.id)">Удалить</button>
+              </div></td>
+            </tr>
+            <tr v-if="!timeRows.length"><td colspan="4">Сохранённых записей пока нет.</td></tr>
+          </tbody>
+        </table>
+        <form id="manual-entry" novalidate class="spaced-section" @submit.prevent="saveEntry">
+          <h2>{{ entryDraft.id ? 'Редактирование записи времени' : 'Ручная запись времени' }}</h2>
+          <div class="form-grid time-fields">
+            <label>Дата<input v-model="entryDraft.date" type="date"></label>
+            <label>Начало<input v-model="entryDraft.start" type="time"></label>
+            <label>Конец<input v-model="entryDraft.end" type="time"></label>
+            <label v-if="entryDraft.endDate" class="wide">Дата окончания<input v-model="entryDraft.endDate" type="date"></label>
+          </div>
+          <p v-if="feedback?.place === 'entry'" class="message error gap-top" role="alert" tabindex="-1">{{ feedback.text }}</p>
+          <div class="actions even gap-top">
+            <button class="primary" :disabled="!canRecord && !entryDraft.id">{{ entryDraft.id ? 'Сохранить запись' : 'Добавить ручную запись' }}</button>
+            <button type="button" @click="entryDraft = blankEntry(); feedback = null">Отменить ввод</button>
+          </div>
+        </form>
+        <p class="muted gap-top">Сохранённые записи входят в фактическое время задачи.</p>
+      </template>
+
+      <template v-else-if="route === 'members' && isAdmin">
+        <table class="sheet responsive-sheet">
+          <caption>Участники команды</caption>
+          <thead><tr><th scope="col">Участник</th><th scope="col">Email</th><th scope="col">Роль</th><th scope="col">Действие</th></tr></thead>
+          <tbody>
+            <tr v-for="person in roleRows" :key="person.id">
+              <th scope="row">{{ person.name }}</th>
+              <td data-label="Email" class="email-cell">{{ person.email || '—' }}</td>
+              <td data-label="Роль">
+                <select v-if="editingPerson === person.id" v-model="editedRole" :aria-label="'Роль участника ' + person.name">
+                  <option v-for="(label, key) in roles" :key="key" :value="key">{{ label }}</option>
+                </select>
+                <template v-else>{{ roles[person.role] }}</template>
+              </td>
+              <td data-label="Действие"><div class="actions row-actions">
+                <template v-if="editingPerson === person.id">
+                  <button class="text-button" @click="saveRole(person.id)">Сохранить роль</button>
+                  <button class="text-button" @click="editingPerson = ''; feedback = null">Отменить смену роли</button>
+                </template>
+                <button v-else class="text-button" @click="editingPerson = person.id; editedRole = person.role">Изменить роль</button>
+              </div></td>
+            </tr>
+          </tbody>
+        </table>
+        <button v-if="state.people.length > 2" class="text-button gap-small" @click="showAllRoles = !showAllRoles">
+          {{ showAllRoles ? 'Свернуть список' : 'Показать всех участников' }}
+        </button>
+        <p v-if="feedback?.place === 'members'" class="message error gap-small" role="alert" tabindex="-1">{{ feedback.text }}</p>
+        <form class="spaced-section invite-form" novalidate @submit.prevent="addInvite">
+          <h2 class="wide">Новое приглашение</h2>
+          <label class="wide">Email приглашённого<input v-model="invite.email" type="email" placeholder="new@example.test"></label>
+          <label>Роль приглашённого
+            <select v-model="invite.role" aria-label="Роль приглашённого">
+              <option v-for="(label, key) in roles" :key="key" :value="key">{{ label }}</option>
+            </select>
+          </label>
+          <button class="primary at-bottom">Создать приглашение</button>
+          <p v-if="feedback?.place === 'invite'" class="message error wide" role="alert" tabindex="-1">{{ feedback.text }}</p>
+        </form>
+        <table class="sheet responsive-sheet gap-top">
+          <caption>Приглашения</caption>
+          <thead><tr><th scope="col">Email</th><th scope="col">Роль</th><th scope="col">Статус</th><th scope="col">Действие</th></tr></thead>
+          <tbody>
+            <tr v-for="item in state.invitations" :key="item.id">
+              <th scope="row" class="email-cell">{{ item.email }}</th>
+              <td data-label="Роль">{{ roles[item.role] }}</td>
+              <td data-label="Статус">{{ item.status }}</td>
+              <td data-label="Действие"><button v-if="item.status === 'Ожидает принятия'" class="text-button" @click="acceptInvite(item.id)">Принять в демо</button><span v-else>—</span></td>
+            </tr>
+            <tr v-if="!state.invitations.length"><td colspan="4">Приглашений пока нет.</td></tr>
+          </tbody>
+        </table>
+        <p class="muted gap-small">В демо принятие приглашения добавляет участника в список.</p>
+      </template>
+    </main>
+  </div>
 </template>

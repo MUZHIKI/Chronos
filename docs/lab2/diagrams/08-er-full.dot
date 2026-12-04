@@ -10,7 +10,7 @@ membership_roles [label="{Роль участника / membership_roles|PK/FK m
 invitations [label="{Приглашение / invitations|PK id\lFK team_id\lemail\ltoken_hash\lexpires_at\laccepted_at\l}"];
 invitation_roles [label="{Роль приглашения / invitation_roles|PK/FK invitation_id\lPK/FK role_code\l}"];
 weekly_intervals [label="{Рабочий интервал / weekly_intervals|PK id\lFK member_id\lweekday\lstart_minute\lend_minute\l}"];
-date_changes [label="{Изменение на дату / date_changes|PK id\lFK member_id\ldate, kind\lfull_day\lstart_minute\lend_minute\l}"];
+date_changes [label="{Изменение на дату / date_changes|PK id\lFK member_id\lFK task_id\ldate, kind\lfull_day\lstart_minute\lend_minute\l}"];
 tasks [label="{Задача / tasks|PK id\lFK team_id\lFK assignee_id\lFK priority_code\lFK status_code\ltitle, description\lestimate_minutes\ldue_date\l}"];
 priority_levels [label="{Уровень приоритета / priority_levels|PK code\lname\lsort_order\l}"];
 task_statuses [label="{Статус задачи / task_statuses|PK code\lname\l}"];
@@ -29,6 +29,7 @@ roles -> invitation_roles [arrowtail="teetee", arrowhead="crowodot", label="role
 memberships -> weekly_intervals [arrowtail="teetee", arrowhead="crowodot", label="member_id"];
 memberships -> date_changes [arrowtail="teetee", arrowhead="crowodot", label="member_id"];
 memberships -> tasks [arrowtail="teetee", arrowhead="crowodot", label="assignee_id"];
+tasks -> date_changes [arrowtail="odottee", arrowhead="crowodot", label="task_id"];
 teams -> tasks [arrowtail="teetee", arrowhead="crowodot", label="team_id"];
 task_statuses -> tasks [arrowtail="teetee", arrowhead="crowodot", label="status_code"];
 priority_levels -> tasks [arrowtail="teetee", arrowhead="crowodot", label="priority_code"];
