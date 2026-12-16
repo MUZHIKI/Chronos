@@ -36,20 +36,63 @@ php artisan serve --host=127.0.0.1 --port=8000
 
 ## Стенд HTTPS в Docker
 
-Задайте параметры и запустите Compose из корня репозитория.
+Запустите Docker Desktop с Linux-контейнерами или Docker Engine с Compose v2. Все команды выполняются из корня репозитория. При первом запуске создайте локальный `.env`.
+
+**Windows PowerShell**
+
+```powershell
+if (-not (Test-Path -LiteralPath .env)) {
+    $appKey = New-Object byte[] 32
+    $dbPassword = New-Object byte[] 24
+    $random = [System.Security.Cryptography.RandomNumberGenerator]::Create()
+    $random.GetBytes($appKey)
+    $random.GetBytes($dbPassword)
+    $random.Dispose()
+    @(
+        'CHRONOS_APP_ENV=local'
+        "CHRONOS_APP_KEY=base64:$([Convert]::ToBase64String($appKey))"
+        "CHRONOS_DB_PASSWORD=$([Convert]::ToBase64String($dbPassword))"
+        'CHRONOS_DEMO_PASSWORD=chronos'
+    ) | Set-Content -LiteralPath .env -Encoding ascii
+}
+```
+
+**macOS или Linux**
 
 ```sh
-export CHRONOS_APP_ENV=local
-export CHRONOS_APP_KEY="base64:$(openssl rand -base64 32)"
-export CHRONOS_DB_PASSWORD="$(openssl rand -hex 18)"
-export CHRONOS_DEMO_PASSWORD=chronos
-docker compose up --build -d
-docker compose exec app php artisan migrate --seed
+if [ ! -e .env ]; then
+    app_key=$(openssl rand -base64 32) && db_password=$(openssl rand -hex 24) && (
+        umask 077
+        printf '%s\n' 'CHRONOS_APP_ENV=local' "CHRONOS_APP_KEY=base64:$app_key" \
+            "CHRONOS_DB_PASSWORD=$db_password" 'CHRONOS_DEMO_PASSWORD=chronos' > .env
+    )
+fi
+```
+
+**Запуск и проверка**
+
+```text
+docker compose up --build --wait
 docker compose cp web:/data/caddy/pki/authorities/local/root.crt ./chronos-ca.crt
+```
+
+На macOS или Linux проверьте HTTPS командой ниже.
+
+```sh
 curl --cacert chronos-ca.crt https://localhost:8443/up
 ```
 
-Браузер открывает [https://localhost:8443](https://localhost:8443) с доверием к локальному CA Caddy. Порт опубликован на loopback. Пароли в Compose передаются через переменные окружения, cookie сессии имеют атрибут `Secure`. Для измерений из отчёта использовались те же Caddy, PHP-FPM и PostgreSQL, запущенные на macOS без контейнеров.
+Для встроенного `curl.exe` в Windows используйте команду с [проверкой отзыва Schannel](https://curl.se/docs/manpage.html#--ssl-revoke-best-effort), учитывающей отсутствие списка отзыва у локального CA.
+
+```powershell
+curl.exe --ssl-revoke-best-effort --cacert chronos-ca.crt https://localhost:8443/up
+```
+
+Для браузера добавьте `chronos-ca.crt` из своего контейнера в доверенные корневые сертификаты по [инструкции Caddy](https://caddyserver.com/docs/running#local-https-with-docker) и откройте [https://localhost:8443](https://localhost:8443).
+
+Compose автоматически применяет миграции. При `CHRONOS_APP_ENV=local` и заданном `CHRONOS_DEMO_PASSWORD` он также создаёт учебную команду и три учётные записи из таблицы выше. Пароль в примере — `chronos`. Данные PostgreSQL и сертификат Caddy хранятся в именованных томах. `docker compose down` останавливает стенд, а следующий `docker compose up --build --wait` использует тот же `.env` и данные.
+
+Если порт занят, добавьте в `.env` `CHRONOS_HTTPS_PORT=8444` и используйте этот порт в браузере и `curl`. Порт опубликован на loopback, cookie сессии имеют атрибут `Secure`. Для измерений из отчёта Caddy, PHP-FPM и PostgreSQL запускались непосредственно на macOS.
 
 ## Шлюз ИИ
 

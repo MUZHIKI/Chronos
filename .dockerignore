@@ -1,5 +1,6 @@
 **
 !prototype/
+prototype/*
 !prototype/index.html
 !prototype/package.json
 !prototype/package-lock.json
@@ -9,10 +10,12 @@
 !prototype/scripts/
 !prototype/scripts/**
 !server/
+server/*
 !server/app/
 !server/app/**
 !server/artisan
 !server/bootstrap/
+server/bootstrap/*
 !server/bootstrap/*.php
 !server/config/
 !server/config/**
@@ -21,8 +24,10 @@
 !server/database/
 !server/database/**
 !server/deploy/
+server/deploy/*
 !server/deploy/Caddyfile
 !server/public/
+server/public/*
 !server/public/index.php
 !server/routes/
 !server/routes/**

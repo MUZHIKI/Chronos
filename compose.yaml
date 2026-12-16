@@ -6,7 +6,7 @@ services:
       POSTGRES_USER: chronos
       POSTGRES_PASSWORD: ${CHRONOS_DB_PASSWORD:?Set CHRONOS_DB_PASSWORD}
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U chronos -d chronos"]
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "chronos", "-d", "chronos"]
       interval: 3s
       timeout: 2s
       retries: 20
@@ -20,7 +20,7 @@ services:
     environment:
       APP_ENV: ${CHRONOS_APP_ENV:-production}
       APP_KEY: ${CHRONOS_APP_KEY:?Set CHRONOS_APP_KEY}
-      APP_URL: https://localhost:8443
+      APP_URL: https://localhost:${CHRONOS_HTTPS_PORT:-8443}
       APP_DEBUG: "false"
       DB_HOST: db
       DB_DATABASE: chronos
@@ -32,6 +32,16 @@ services:
       CHRONOS_AI_URL: ${CHRONOS_AI_URL:-}
       CHRONOS_AI_MODEL: ${CHRONOS_AI_MODEL:-}
       CHRONOS_AI_TOKEN: ${CHRONOS_AI_TOKEN:-}
+    user: www-data
+    command:
+      - /bin/sh
+      - -ec
+      - |
+        php artisan migrate --force --no-interaction
+        if [ "$$APP_ENV" = local ] && [ -n "$$CHRONOS_DEMO_PASSWORD" ]; then
+          php artisan db:seed --force --no-interaction
+        fi
+        exec php-fpm
     depends_on:
       db:
         condition: service_healthy
@@ -43,7 +53,12 @@ services:
     depends_on:
       - app
     ports:
-      - "127.0.0.1:8443:8443"
+      - "127.0.0.1:${CHRONOS_HTTPS_PORT:-8443}:8443"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "-T", "3", "--no-check-certificate", "https://localhost:8443/up"]
+      interval: 3s
+      timeout: 4s
+      retries: 20
     volumes:
       - tlsdata:/data
 volumes:
