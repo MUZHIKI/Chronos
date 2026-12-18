@@ -8,7 +8,7 @@ skinparam sequence {
   ArrowColor #253D57
   ActorBorderColor #253D57
   LifeLineBorderColor #60758A
-  ParticipantBorderColor #253D57
+  ParticipantBorderColor #60758A
   ParticipantBackgroundColor #EAF1F7
   GroupBorderColor #6B8299
   GroupBackgroundColor #F4F7FA
@@ -16,43 +16,77 @@ skinparam sequence {
 actor Руководитель as Manager
 participant "Интерфейс\nVue" as Vue
 box "Laravel" #F5F8FB
-participant "Шлюз ИИ" as AI
-participant "PlanService" as Plan
-participant "Расчёт\nзагрузки" as Calc
+participant AiController as Controller
+participant PlanService as Plan
+participant CapacityCalculator as Calc
+participant AiGateway as Gateway
 end box
-database "PostgreSQL" as DB
+database PostgreSQL as DB
+participant "Провайдер ИИ" as Provider
 
-Manager -> Vue : Запросить рекомендацию
-Vue -> AI : POST /ai/plans\nзадача, дата, revision r
-AI -> DB : Прочитать контекст команды\nв пределах роли руководителя
-AI -> AI : Получить вариант из модели
-AI -> Plan : Предпросмотр варианта с r
-Plan -> Calc : Затронутые дни и исполнители
-Calc -> DB : График, изменения, дневной план
-Calc --> Plan : Доступность и план по дням
-Plan --> AI : Срок, дефицит до и после
-AI -> DB : Сохранить вариант с версией r
-AI --> Vue : 201, допустимость и пояснение
-Vue --> Manager : Сравнение по дням
+Manager -> Vue : Запросить вариант
+Vue -> Controller : POST /api/v1/ai/plans\nkind, task_id, date,\nexpected_revision
+Controller -> Controller : Проверить роль руководителя\nи параметры запроса
+Controller -> DB : Снимок команды\nПроверить версию, прочитать задачу\nи участников
+Controller -> Calc : Собрать загрузку\nдля контекста
+Calc -> DB : График и план по дням
+Calc --> Controller : Доступные и\nплановые часы
+Controller -> Gateway : Передать контекст
+Gateway -> Provider : HTTPS POST\nChat Completions
+Provider --> Gateway : Ответ модели
+Gateway --> Controller : Дата переноса или\nномер кандидата
+Controller -> Controller : Сформировать правку плана
+Controller -> Plan : Предпросмотр\nправки
+Plan -> DB : Сверить версию, прочитать задачу и план
+Plan -> Plan : Проверить срок и дневной план
+Plan -> Calc : Загрузка по дням\nу затронутых людей
+Calc -> DB : График и план по дням
+Calc --> Plan : Доступные и\nплановые часы
+Plan --> Controller : Допустимость и сравнение\nпо дням
+Controller -> DB : Сверить версию и записать\nпредложение на 15 минут
+Controller --> Vue : 201 · Вариант\nи результат проверки
+Vue --> Manager : Сводка или отказ
 
-opt руководитель подтвердил показанный вариант
-  Manager -> Vue : Сохранить выбранный вариант
-  Vue -> Plan : POST /ai/proposals/{id}/confirm\nconfirmed, expected_revision r
-  Plan -> DB : Начать транзакцию, заблокировать\nстроку команды FOR UPDATE
-  DB --> Plan : Текущая версия, роли
-  alt версия ≠ r или вариант просрочен
-    Plan --> Vue : 409, запросить свежий расчёт
-  else версия совпала, срок действия не истёк
-    Plan -> Calc : Повторить расчёт по дням
-    Calc -> DB : Прочитать данные под блокировкой
-    Calc --> Plan : Срок и дневные дефициты до/после
-    alt дата позже срока или дефицит вырос
-      Plan --> Vue : 422, вариант отклонён
-    else условия соблюдены
-      Plan -> DB : Записать задачу и дни,\nувеличить revision, COMMIT
-      Plan --> Vue : 200, задача и revision r+1
-      Vue --> Manager : Обновить сводку команды
-    end
+opt вариант допустим, версия в интерфейсе совпадает, руководитель подтверждает
+  Manager -> Vue : Сохранить вариант
+  Vue -> Controller : POST /api/v1/ai/proposals/\n{id}/confirm\nconfirmed, expected_revision
+  Controller -> Controller : Проверить роль, версию в запросе\nи наличие подтверждения
+  Controller -> Plan : Сохранить с обработчиком\nпредложения
+  Plan -> DB : BEGIN · FOR UPDATE по строке команды\nПрочитать текущую версию и роли
+  break текущая версия отличается от переданной
+    Plan -> DB : ROLLBACK
+    Plan --> Controller : 409 · План изменился
+    Controller --> Vue : 409 · Открыть свежую сводку
+  end
+  Plan -> Controller : Вызвать обработчик
+  Controller -> DB : Найти по ID, команде и автору
+  DB --> Controller : Сохранённое предложение
+  break предложение недоступно, просрочено или имеет другую версию
+    Controller --> Plan : 404 или 409
+    Plan -> DB : ROLLBACK
+    Plan --> Controller : Ошибка подтверждения
+    Controller --> Vue : 404 или 409
+  end
+  Controller --> Plan : Задача и правка
+  Plan -> DB : Прочитать текущую задачу и её план
+  Plan -> Plan : Проверить черновик, включая срок
+  break черновик не проходит проверку
+    Plan -> DB : ROLLBACK
+    Plan --> Controller : 422 · Ошибка проверки
+    Controller --> Vue : 422 · Причина отказа
+  end
+  Plan -> Calc : Повторить расчёт\nпо дням
+  Calc -> DB : График и план по дням
+  Calc --> Plan : Доступные и\nплановые часы
+  alt дневной дефицит вырос
+    Plan -> DB : ROLLBACK
+    Plan --> Controller : 422 · Дефицит вырос
+    Controller --> Vue : 422 · Причина отказа
+  else проверки пройдены
+    Plan -> DB : Сохранить задачу и её дневной план\nУвеличить версию команды, COMMIT
+    Plan --> Controller : Задача и новая версия
+    Controller --> Vue : 200 · Задача, версия
+    Vue --> Manager : Обновить сводку
   end
 end
 @enduml

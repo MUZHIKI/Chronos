@@ -8,7 +8,7 @@ skinparam sequence {
   ArrowColor #253D57
   ActorBorderColor #253D57
   LifeLineBorderColor #60758A
-  ParticipantBorderColor #253D57
+  ParticipantBorderColor #60758A
   ParticipantBackgroundColor #EAF1F7
   GroupBorderColor #6B8299
   GroupBackgroundColor #F4F7FA
@@ -16,38 +16,59 @@ skinparam sequence {
 actor Сотрудник as Staff
 participant "Интерфейс\nVue" as Vue
 box "Laravel" #F5F8FB
-participant "HTTP API\nи права" as API
-participant "TimeService" as Time
+participant TimeController as Controller
+participant TimeService as Time
 end box
-database "PostgreSQL" as DB
+database PostgreSQL as DB
 
-Staff -> Vue : Запустить таймер для задачи
-Vue -> API : POST /timers\ntask_id, Idempotency-Key
-API -> API : Проверить сессию, CSRF и роль
-API -> Time : start(участник, задача, ключ)
-Time -> DB : BEGIN, зафиксировать права команды,\nзаблокировать владельца FOR UPDATE
+Staff -> Vue : Запустить таймер
+Vue -> Controller : POST /api/v1/timers\ntask_id, Idempotency-Key
+Controller -> Controller : Проверить роль и формат\ntask_id и ключа
+Controller -> Time : Запустить с ключом
+Time -> DB : BEGIN · Проверить права команды\nЗаблокировать строку владельца FOR UPDATE
+Time -> DB : Найти таймер участника по ключу запуска
+DB --> Time : Таймер или пустой результат
 alt тот же ключ и задача
-  DB --> Time : Существующий таймер
-  Time --> API : Исходный результат запуска
-else таймер уже активен или ключ занят
-  Time --> API : 409, запуск отклонён
-else задача доступна и таймера нет
-  Time -> DB : Сохранить таймер и начало, COMMIT
-  Time --> API : Таймер сохранён
+  Time -> DB : COMMIT
+  Time --> Controller : Существующий таймер
+  Controller --> Vue : 201 · Таймер
+else ключ уже использован для другой задачи
+  Time -> DB : ROLLBACK
+  Time --> Controller : 409 · Конфликт ключа
+  Controller --> Vue : 409 · Запуск отклонён
+else новый ключ
+  Time -> DB : Проверить доступность задачи\nПроверить активный таймер пользователя
+  alt задача недоступна или таймер уже активен
+    Time -> DB : ROLLBACK
+    Time --> Controller : 404 или 409
+    Controller --> Vue : 404 или 409
+  else задача доступна и активного таймера нет
+    Time -> DB : Сохранить таймер и время начала\nCOMMIT
+    Time --> Controller : Новый таймер
+    Controller --> Vue : 201 · Таймер
+  end
 end
-API --> Vue : 201 или 409
 
 Staff -> Vue : Остановить и записать
-Vue -> API : POST /timers/{id}/stop\nIdempotency-Key
-API -> Time : stop(участник, timer_id)
-Time -> DB : BEGIN, заблокировать владельца,\nпрочитать таймер в текущей команде
-alt таймер уже остановлен
-  DB --> Time : Строка по уникальному timer_id
-else таймер активен
-  Time -> DB : Записать конец и факт, COMMIT
+loop запрос остановки и возможные повторы
+  Vue -> Controller : POST /api/v1/timers/{id}/stop\nIdempotency-Key
+  Controller -> Controller : Проверить роль\nи формат ключа
+  Controller -> Time : Остановить по ID
+  Time -> DB : BEGIN · Проверить права команды\nЗаблокировать владельца FOR UPDATE\nи найти таймер в текущей команде
+  DB --> Time : Таймер или пустой результат
+  break таймер не найден
+    Time -> DB : ROLLBACK
+    Time --> Controller : 404 · Таймер не найден
+    Controller --> Vue : 404
+  end
+  opt таймер ещё работает
+    Time -> DB : Записать время окончания\nСоздать строку факта с уникальным timer_id
+  end
+  Time -> DB : Прочитать запись факта по timer_id
   DB --> Time : Одна запись времени
+  Time -> DB : COMMIT
+  Time --> Controller : Запись с автором и длительностью
+  Controller --> Vue : 200 · Запись времени
 end
-Time --> API : Запись с автором и длительностью
-API --> Vue : 200 после фиксации результата
 Vue --> Staff : Обновить факт и отклонение
 @enduml
