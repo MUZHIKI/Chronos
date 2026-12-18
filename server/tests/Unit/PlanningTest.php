@@ -4,8 +4,6 @@ namespace Tests\Unit;
 
 use App\AI\AiGateway;
 use App\Planning\Load;
-use App\Planning\ManualPlan;
-use App\Planning\RecommendedPlan;
 use App\Planning\TaskDraft;
 use App\Schedule\Intervals;
 use App\Time\TimeService;
@@ -83,18 +81,6 @@ final class PlanningTest extends TestCase
         self::assertSame(180, $week['remaining_minutes']);
         self::assertSame(0, $week['deficit_minutes']);
         self::assertSame(60, $week['daily_deficit_minutes']);
-    }
-
-    public function test_recommendation_blocks_growth_on_one_day_while_manual_policy_warns(): void
-    {
-        $old = Load::of(240, 300);
-        $monday = Load::of(240, 240);
-        $tuesday = Load::of(240, 360);
-        $policy = new RecommendedPlan;
-        self::assertTrue($policy->allows($old, $monday));
-        self::assertTrue($policy->allows($old, $old));
-        self::assertFalse($policy->allows($old, $tuesday));
-        self::assertTrue((new ManualPlan)->allows($old, $tuesday));
     }
 
     public static function draftCases(): iterable

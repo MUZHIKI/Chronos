@@ -50,14 +50,14 @@ final readonly class TasksController
             'from' => 'sometimes|required|date_format:Y-m-d']);
         $from = $fields['from'] ?? null;
         $id = $fields['task_id'] ?? null;
-        return $this->plans->preview($actor, $id, $request->all(), $fields['expected_revision'], new ManualPlan, $from);
+        return $this->plans->preview($actor, $id, $request->all(), $fields['expected_revision'], $from);
     }
 
     public function save(Request $request, ?string $task = null)
     {
         $actor = Actor::working($request);
         $expected = $request->validate(['expected_revision' => 'required|integer|min:0'])['expected_revision'];
-        $result = $this->plans->apply($actor, $task, $request->all(), $expected, new ManualPlan);
+        $result = $this->plans->apply($actor, $task, $request->all(), $expected);
 
         return response()->json($result, $task ? 200 : 201);
     }

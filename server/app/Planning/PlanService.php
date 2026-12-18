@@ -13,29 +13,29 @@ final readonly class PlanService
     {
     }
 
-    public function preview(Actor $actor, ?string $id, array $input, int $expected, PlanPolicy $policy, ?string $from = null): array
+    public function preview(Actor $actor, ?string $id, array $input, int $expected, ?string $from = null, bool $isRecommendation = false): array
     {
-        return Team::snapshot($actor, function ($revision) use ($actor, $id, $input, $expected, $policy, $from) {
+        return Team::snapshot($actor, function ($revision) use ($actor, $id, $input, $expected, $from, $isRecommendation) {
             Team::verify($revision, $expected);
             $original = $this->find($actor, $id);
             $draft = TaskDraft::parse($actor, $input, $original);
 
-            return $this->compare($revision, $original, $draft, $policy, $from);
+            return $this->compare($revision, $original, $draft, $isRecommendation, $from);
         });
     }
 
-    public function apply(Actor $actor, ?string $id, array $input, int $expected, PlanPolicy $policy): array
+    public function apply(Actor $actor, ?string $id, array $input, int $expected): array
     {
-        return $this->write($actor, $expected, $policy, fn () => [$id, $input]);
+        return $this->write($actor, $expected, fn () => [$id, $input]);
     }
 
-    public function write(Actor $actor, int $expected, PlanPolicy $policy, Closure $resolve): array
+    public function write(Actor $actor, int $expected, Closure $resolve, bool $isRecommendation = false): array
     {
-        return Team::change($actor, $expected, function ($revision) use ($actor, $policy, $resolve) {
+        return Team::change($actor, $expected, function ($revision) use ($actor, $resolve, $isRecommendation) {
             [$id, $input] = $resolve();
             $original = $this->find($actor, $id);
             $draft = TaskDraft::parse($actor, $input, $original);
-            $preview = $this->compare($revision, $original, $draft, $policy);
+            $preview = $this->compare($revision, $original, $draft, $isRecommendation);
             if (!$preview['allowed']) {
                 throw new ApiError(422, 'growing_deficit', 'Рекомендация увеличивает дефицит одного из дней.');
             }
@@ -55,7 +55,7 @@ final readonly class PlanService
         return $id ? Task::visible($actor)->with('days')->findOrFail($id) : null;
     }
 
-    private function compare(int $revision, ?Task $original, array $draft, PlanPolicy $policy, ?string $from = null): array
+    private function compare(int $revision, ?Task $original, array $draft, bool $isRecommendation, ?string $from = null): array
     {
         $old = $original?->days->pluck('planned_minutes', 'date')->all() ?? [];
         $new = array_column($draft['days'], 'planned_minutes', 'date');
@@ -83,10 +83,12 @@ final readonly class PlanService
                 $added = $id === $member ? ($new[$date] ?? 0) : 0;
                 $before = Load::of($day['available_minutes'], $day['planned_minutes']);
                 $after = Load::of($day['available_minutes'], $day['planned_minutes'] - $removed + $added);
-                $accepted = $policy->allows($before, $after);
-                $allowed = $allowed && $accepted;
+                $blocked = $isRecommendation && $after['deficit_minutes'] > $before['deficit_minutes'];
+                if ($blocked) {
+                    $allowed = false;
+                }
                 if ($after['deficit_minutes'] > 0) {
-                    $warnings[] = ['member_id' => $id, 'date' => $date, 'code' => $accepted ? 'daily_deficit' : 'growing_deficit',
+                    $warnings[] = ['member_id' => $id, 'date' => $date, 'code' => $blocked ? 'growing_deficit' : 'daily_deficit',
                         'deficit_minutes' => $after['deficit_minutes']];
                 }
                 $rows[] = ['member_id' => $id, 'date' => $date, 'before' => $before, 'after' => $after];

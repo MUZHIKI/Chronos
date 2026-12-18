@@ -90,6 +90,13 @@ final class AiPlanTest extends TestCase
         $this->postJson(self::API.'/ai/proposals/'.$proposal->json('id').'/confirm', ['confirmed' => true, 'expected_revision' => 0])
             ->assertUnprocessable()->assertJsonPath('error.code', 'growing_deficit');
         $this->assertDatabaseHas('task_days', ['task_id' => $task, 'date' => $monday, 'planned_minutes' => 60]);
+
+        $patch = $proposal->json('patch');
+        $this->postJson(self::API.'/plan/preview', [...$patch, 'task_id' => $task, 'expected_revision' => 0])
+            ->assertOk()->assertJsonPath('allowed', true)->assertJsonPath('warnings.0.code', 'daily_deficit');
+        $this->patchJson(self::API.'/tasks/'.$task, [...$patch, 'expected_revision' => 0])
+            ->assertOk()->assertJsonPath('revision', 1);
+        $this->assertDatabaseHas('task_days', ['task_id' => $task, 'date' => $tuesday, 'planned_minutes' => 60]);
     }
 
     public function test_confirmation_rechecks_version_after_schedule_edit_and_allows_fresh_proposal(): void

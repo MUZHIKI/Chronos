@@ -8,10 +8,12 @@ import { clock, clone, dates, metrics, minute, shift, uid, validDate, weekday, w
 import { dateLabel, format, hours, loadLabel, priorities, roles, shortWeekdays, statuses, weekdays } from './presentation.mjs';
 import { calendarDate, changePayload, codeOf, compareRows, fromChange, fromEntry, fromTask, hoursFromLoad, priority,
   range, scheduleFrom, schedulePayload, status, taskPayload, taskRef, toInstant, wallClock } from './records.mjs';
+import { usePlanPreview } from './planPreview.mjs';
 
 const emptyWorkspace = () => ({ people: [], tasks: [], invitations: [], changes: [], schedule: scheduleFrom([]),
   capacities: {}, entries: [], timer: null, revision: 0 });
 const state = ref(emptyWorkspace());
+const planRevision = computed(() => state.value.revision);
 const session = ref(null);
 const actorId = computed(() => session.value?.member_id ?? '');
 const isManager = computed(() => session.value?.role_codes.includes('manager'));
@@ -251,15 +253,15 @@ function showDay(date) {
 
 const scheduleDraft = ref([]);
 const editingDay = ref(-1);
-const schedulePreview = ref(null);
+const schedulePreview = usePlanPreview(scheduleDraft, planRevision);
 const scheduleRows = computed(() => days.value.map((date, index) => {
   const row = daily(actorId.value, date);
   return { date, weekday: weekdays[index], short: shortWeekdays[index],
     intervals: row?.intervals || [], hours: (row?.available_minutes || 0) / 60 };
 }));
 const selectedScheduleDate = ref('');
-const changePreview = ref(null);
 const changeDraft = ref(null);
+const changePreview = usePlanPreview(changeDraft, planRevision);
 const selectedScheduleRow = computed(() => scheduleRows.value.find(row => row.date === selectedScheduleDate.value));
 const changesForDate = computed(() => state.value.changes.filter(change => change.date === selectedScheduleDate.value));
 const changeTasks = computed(() => state.value.tasks.filter(task => task.personId === actorId.value));
@@ -324,8 +326,6 @@ function draftHours(intervals) {
   return intervals.reduce((total, row) => total + Math.max(0, minute(row.end) - minute(row.start) || 0) / 60, 0);
 }
 
-watch(scheduleDraft, () => { schedulePreview.value = null; }, { deep: true });
-watch(changeDraft, () => { changePreview.value = null; }, { deep: true });
 function previewSchedule() {
   return run(async () => {
     const intervals = schedulePayload(scheduleDraft.value);
@@ -425,7 +425,7 @@ const taskDraft = ref(null);
 const taskReturn = ref('tasks');
 const newPlanDate = ref('');
 const creatingTask = ref(false);
-const taskPreview = ref(null);
+const taskPreview = usePlanPreview(taskDraft, planRevision);
 const estimate = ref(null);
 const aiPending = ref(false);
 const existingTask = computed(() => state.value.tasks.find(task => task.id === taskDraft.value?.id));
@@ -483,8 +483,6 @@ watch(() => [taskDraft.value?.personId, taskDraft.value?.due, week.value, state.
     if (request === deadlineRequest) deadlineBusy.value = false;
   }
 });
-watch(taskDraft, () => { taskPreview.value = null; }, { deep: true });
-
 function openTask(task = null, returnTo = 'tasks') {
   return run(async () => {
     const latest = task ? fromTask(await api('/tasks/' + task.id)) : null;

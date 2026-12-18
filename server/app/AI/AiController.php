@@ -7,7 +7,6 @@ use App\Data\ApiError;
 use App\Data\Team;
 use App\Planning\CapacityCalculator;
 use App\Planning\PlanService;
-use App\Planning\RecommendedPlan;
 use App\Planning\Task;
 use App\Time\TimeService;
 use DateTimeImmutable;
@@ -94,7 +93,7 @@ final readonly class AiController
         }
 
         try {
-            $validation = $this->plans->preview($actor, $id, $patch, $expected, new RecommendedPlan);
+            $validation = $this->plans->preview($actor, $id, $patch, $expected, isRecommendation: true);
         } catch (HttpExceptionInterface $error) {
             if ($error->getStatusCode() !== 422) {
                 throw $error;
@@ -124,7 +123,7 @@ final readonly class AiController
         $data = $request->validate(['expected_revision' => 'required|integer|min:0', 'confirmed' => 'required|accepted']);
         $expected = (int) $data['expected_revision'];
 
-        return $this->plans->write($actor, $expected, new RecommendedPlan, function () use ($actor, $proposal, $expected) {
+        return $this->plans->write($actor, $expected, function () use ($actor, $proposal, $expected) {
             $row = DB::table('plan_proposals')->where(['id' => $proposal, 'team_id' => $actor->team, 'member_id' => $actor->id])->first();
             abort_unless($row, 404);
             Team::verify($expected, $row->base_revision);
@@ -133,6 +132,6 @@ final readonly class AiController
             }
 
             return [$row->task_id, json_decode($row->patch, true, 16, JSON_THROW_ON_ERROR)];
-        });
+        }, isRecommendation: true);
     }
 }
